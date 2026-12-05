@@ -50,6 +50,17 @@ Use `--keep 2-5,9` instead of `--drop` to select only those pages. Page numbers 
 
 Check the output, especially where content touches the cut line or page sizes differ. This is a crop tool, not a general-purpose PDF sanitizer or redaction workflow.
 
+## Shrink a discard-mode PDF
+
+```shell
+python pdf_snip.py input.pdf out.pdf --units in --trim 0 0.75 0 0.5 --light
+python pdf_snip.py input.pdf out.pdf --units in --trim 0 0.75 0 0.5 --color mono --dpi 150
+```
+
+`--light` chooses 150 DPI grayscale. It keeps shades but drops color. `--color mono` writes a one-bit black-and-white image, best for clean text and line art. Check fine print and faint marks. Use grayscale for shaded figures; keep RGB when color carries information. Both profiles force discard mode, even without crop dimensions, in which case they re-encode the full visible page. Neither can be combined with `--compact`.
+
+On the 24-page synthetic text fixture, RGB at 200 DPI produced 7.79 MB, grayscale `--light` 3.37 MB, and 150 DPI mono 97 kB. Thirteen tests passed, including exact one-bit pixel comparisons.
+
 ## Verification
 
 Ten synthetic-PDF tests and automated Tk preview/picker checks passed on Windows. The tests cover rotated pages, offset crop boxes, scaled PDF units, actual off-box margin removal in discard mode, retained text in compact mode, and overwrite protection.
