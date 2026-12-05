@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -344,4 +345,36 @@ def test_mesh_triangle_validation_does_not_depend_on_translation(offset: float) 
     with pytest.raises(MeshError, match="degenerate triangle"):
         TriangularMesh(base + shift, faces)
     ####
+####
+
+
+
+@pytest.mark.parametrize("offset", [0.0, 1e9, -1e9])
+def test_triangulation_is_translation_invariant(offset: float) -> None:
+    # Clockwise input needs reversal even when raw products lose their precision.
+    square = np.asarray([[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0]])
+    polygon = Polygon2D(square + offset)
+    mesh = triangulate_polygon(polygon)
+
+    assert len(mesh.faces) == 2
+    assert signed_area(polygon.outer_boundary - offset) == pytest.approx(1.0)
+    assert sorted(signed_area(mesh.vertices[face, :2] - offset) for face in mesh.faces) == [
+        0.5, 0.5
+    ]
+####
+
+
+def test_glsl_export_preserves_small_vertex_offsets() -> None:
+    mesh = TriangularMesh(
+        vertices=np.asarray([[0.0, 0.0, -0.0], [1e-8, 0.0, 0.0], [0.0, -1e-8, 0.0]]),
+        faces=np.asarray([[0, 1, 2]]),
+    )
+
+    literals = re.findall(r"^  vec3\(([^)]+)\)", to_glsl(mesh), re.MULTILINE)
+    components = [part for row in literals for part in row.split(", ")]
+    assert len(components) == 9
+    pattern = r"-?\d+(?:\.\d+(?:[eE][+-]?\d+)?|[eE][+-]?\d+)"
+    assert all(re.fullmatch(pattern, part) for part in components)
+    rendered = np.asarray([float(part) for part in components]).reshape(3, 3)
+    np.testing.assert_array_equal(rendered, mesh.vertices)
 ####

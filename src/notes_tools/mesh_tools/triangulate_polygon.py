@@ -123,9 +123,21 @@ def _is_sequence(value: object) -> bool:
 ####
 
 
-def _signed_area(ring: FloatArray) -> float:
-    x_coordinates = ring[:, 0]
-    y_coordinates = ring[:, 1]
+def _normalized_signed_area(ring: FloatArray) -> float:
+    # Work near the origin and in units of the local extent: absolute offsets
+    # otherwise cancel in the shoelace sum, and squaring a large scale can overflow.
+    with np.errstate(over="ignore"):
+        local = ring - ring[0]
+    ####
+    scale = float(np.max(np.abs(local)))
+    if not np.isfinite(scale):
+        raise MeshError("Polygon coordinate extent is not representable.")
+    ####
+    if scale == 0.0:
+        return 0.0
+    ####
+    x_coordinates = local[:, 0] / scale
+    y_coordinates = local[:, 1] / scale
     return float(
         0.5
         * np.sum(
@@ -164,9 +176,8 @@ def _normalize_ring(
         raise MeshError(f"{name} requires at least three distinct vertices.")
     ####
 
-    signed_area = _signed_area(ring)
-    coordinate_scale = max(1.0, float(np.max(np.abs(ring))))
-    area_tolerance = np.finfo(np.float64).eps * coordinate_scale**2 * 32.0
+    signed_area = _normalized_signed_area(ring)
+    area_tolerance = np.finfo(np.float64).eps * 32.0
     if abs(signed_area) <= area_tolerance:
         raise MeshError(f"{name} has zero area.")
     ####
@@ -238,7 +249,7 @@ def triangulate_polygon(polygon_input: Polygon2D, *, z: float = 0.0) -> Triangul
             for x_coordinate, y_coordinate in coordinates
         )
         triangle_points = np.asarray(coordinates, dtype=np.float64)
-        if _signed_area(triangle_points) < 0.0:
+        if _normalized_signed_area(triangle_points) < 0.0:
             face = (face[0], face[2], face[1])
         ####
         faces.append(face)

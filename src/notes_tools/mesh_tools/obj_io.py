@@ -110,9 +110,10 @@ def to_glsl(mesh: TriangularMesh) -> str:
     ]
     for index, vertex in enumerate(mesh.vertices):
         suffix = "," if index + 1 < len(mesh.vertices) else ""
+        # Python float repr keeps small values and emits a decimal point or exponent.
         x, y, z = (float(coordinate) for coordinate in vertex)
         lines.append(
-            f"  vec3({x:.7f}, {y:.7f}, {z:.7f}){suffix}"
+            f"  vec3({x!r}, {y!r}, {z!r}){suffix}"
         )
     ####
     lines.extend([");", "", "const ivec3 triangles[NUM_TRIANGLES] = ivec3[]("])
