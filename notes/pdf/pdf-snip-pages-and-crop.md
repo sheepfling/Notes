@@ -5,49 +5,55 @@
 > Updated: 2026-12-05
 > Tags: pdf, python, document-tools
 
-Use `pdf_snip.py` to remove whole pages, crop the retained pages, or do both in one pass. It writes a separate PDF and refuses to overwrite an existing output. The original stays unchanged.
+PDF Snip drops or keeps whole pages and applies the same crop to every retained page. It writes a new PDF and refuses to overwrite an existing file.
 
 ## Setup
 
-Run these commands from the folder containing the PDF Snip script. Python 3.14 and PyMuPDF 1.28.2 were tested. Tkinter is needed only for the visual picker.
+Run these commands from the directory containing `pdf_snip.py`. Python 3.14 and PyMuPDF 1.28.2 were tested. The visual picker and preview require Tkinter.
 
 ```shell
 python -m pip install PyMuPDF==1.28.2
 python pdf_snip.py --help
 ```
 
-## Choose pages and a crop
+## Find the right crop without rewriting the PDF
 
 ```shell
-# Remove original pages 1 and 4–6; keep searchable text.
-python pdf_snip.py input.pdf selected.pdf --drop 1,4-6
-
-# Keep only original pages 2–5 and 9.
-python pdf_snip.py input.pdf selected.pdf --keep 2-5,9
-
-# Remove pages and draw the keep box on original page 2.
-python pdf_snip.py input.pdf cropped.pdf --drop 1,4-6 --pick-page 2
-
-# Remove 54 points from the top and 36 from the bottom of each page.
-python pdf_snip.py input.pdf cropped.pdf --trim 0 54 0 36
-
-# Keep an explicit rectangle, at 300 DPI.
-python pdf_snip.py input.pdf cropped.pdf --box 36 54 576 738 --dpi 300
+python pdf_snip.py input.pdf --preview 2
+python pdf_snip.py input.pdf --preview 2 --units in --trim 0 0.75 0 0.5
 ```
 
-Page numbers are one-based and always refer to the input PDF. Ranges are inclusive, and retained pages stay in their original order. `--keep` and `--drop` are alternatives. Omit both to retain all pages.
+Drag around what to **keep** and use **Preview kept area** to see the cropped result. The picker shows the page dimensions and four margins as you drag. When you close it, copy the printed box flags to reuse the selection. Preview mode does not write a PDF.
 
-The box encloses the area to **keep**, not what to delete. For `--box`, coordinates are `X0 Y0 X1 Y1` from the displayed upper-left, even on rotated pages. A single box must fit every retained page. `--trim LEFT TOP RIGHT BOTTOM` measures in from each page edge, which is useful for mixed page sizes. All measurements are in points (72 points per inch).
+`--trim LEFT TOP RIGHT BOTTOM` measures inward from each edge. The example above trims ¾ inch off the top and ½ inch off the bottom. `--box X0 Y0 X1 Y1` takes coordinates from the displayed upper-left, even on rotated pages. Numeric input defaults to points; specify `--units in` or `--units mm` explicitly. One inch is 72 points. For mixed sizes, prefer margins to a fixed box.
 
-## What the output preserves
+## Export
 
-- **Page selection only:** retained text stays searchable and vector content stays sharp.
-- **With cropping:** PDF Snip renders only the chosen area into a fresh, image-only PDF. It does not just set a PDF crop box and leave the original content behind. Selectable text, interactive links, and forms are not retained. The default is 200 DPI; try 300 for small print.
+```shell
+# Drop original pages 1 and 4–6 without cropping.
+python pdf_snip.py input.pdf selected.pdf --drop 1,4-6
 
-Check the output before sharing it. In particular, inspect pages with different sizes or content close to the cut line. This is a crop tool, not a general-purpose PDF sanitizer or redaction workflow. If the cut is wrong, rerun from the original using a fresh output name.
+# Draw a box on original page 2 and export a fast visual crop.
+python pdf_snip.py input.pdf cropped.pdf --drop 1,4-6 --pick-page 2 --compact
+
+# Actually discard the top/bottom outside the retained area.
+python pdf_snip.py input.pdf cropped.pdf --units in --trim 0 0.75 0 0.5 --discard --dpi 150
+```
+
+Use `--keep 2-5,9` instead of `--drop` to select only those pages. Page numbers are one-based, inclusive, and refer to the original PDF. Output stays in original page order.
+
+| Mode | What you get |
+| --- | --- |
+| Page selection only | Retained text stays searchable and vectors stay sharp. |
+| `--compact` | Fast visual crop, searchable text, and no conversion to page images. **The hidden margins remain in the PDF and can be recovered. Not for confidential removal.** |
+| `--discard` (crop default) | Only the rasterized kept area is embedded in a new PDF. Text is not selectable or searchable. The default is 200 DPI; try 150 for a smaller result, or `--jpeg-quality 85` for lossy compression on scans. |
+
+Check the output, especially where content touches the cut line or page sizes differ. This is a crop tool, not a general-purpose PDF sanitizer or redaction workflow.
 
 ## Verification
 
-On Windows, seven tests passed using synthetic PDFs, including checks of rotated pages, retained page order, searchable text in page-only mode, removal of colored margins from the embedded output images, and overwrite protection. A separate automated Tk drag exercised the visual picker.
+Ten synthetic-PDF tests and automated Tk preview/picker checks passed on Windows. The tests cover rotated pages, offset crop boxes, scaled PDF units, actual off-box margin removal in discard mode, retained text in compact mode, and overwrite protection.
 
-See the [PyMuPDF page rendering API](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_pixmap) for the clipping and resolution options used by the tool.
+For a 24-page synthetic text PDF, compact mode took 0.17 s and produced 219 kB. The original image-only mode took 1.63 s and produced 7.78 MB on the same input. File size and timing will vary with the document.
+
+See the [PyMuPDF page rendering API](https://pymupdf.readthedocs.io/en/latest/page.html#Page.get_pixmap) for the clip and resolution parameters.
