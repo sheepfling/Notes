@@ -330,3 +330,18 @@ def test_both_command_line_scripts_work(tmp_dir: Path) -> None:
     assert display_result.returncode == 0, display_result.stderr
     assert (image_directory / "example_mesh.png").is_file()
 ####
+
+
+@pytest.mark.parametrize("offset", [0.0, 1e9])
+def test_mesh_triangle_validation_does_not_depend_on_translation(offset: float) -> None:
+    base = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+    shift = np.array([offset, offset, 0.0])
+    faces = np.array([[0, 1, 2]])
+    mesh = TriangularMesh(base + shift, faces)
+    np.testing.assert_array_equal(mesh.vertices, base + shift)
+
+    base[2] = [2.0, 0.0, 0.0]
+    with pytest.raises(MeshError, match="degenerate triangle"):
+        TriangularMesh(base + shift, faces)
+    ####
+####

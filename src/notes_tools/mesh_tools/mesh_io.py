@@ -106,16 +106,26 @@ class TriangularMesh:
         ####
 
         triangles = vertices[faces]
-        doubled_areas = np.linalg.norm(
-            np.cross(
-                triangles[:, 1] - triangles[:, 0],
-                triangles[:, 2] - triangles[:, 0],
-            ),
+        # Normalize each face using local edge differences. This is invariant to
+        # translation and avoids squaring the absolute coordinate magnitude.
+        with np.errstate(over="ignore"):
+            edge_a = triangles[:, 1] - triangles[:, 0]
+            edge_b = triangles[:, 2] - triangles[:, 0]
+        ####
+
+        scale = np.max(np.maximum(np.abs(edge_a), np.abs(edge_b)), axis=1)
+        if not np.isfinite(scale).all():
+            raise MeshError("faces contain unrepresentable edge differences.")
+        ####
+        if np.any(scale == 0):
+            raise MeshError("faces contain a degenerate triangle.")
+        ####
+
+        normalized_area = np.linalg.norm(
+            np.cross(edge_a / scale[:, None], edge_b / scale[:, None]),
             axis=1,
         )
-        scale = max(1.0, float(np.max(np.abs(vertices))))
-        area_tolerance = np.finfo(np.float64).eps * scale * scale * 32.0
-        if np.any(doubled_areas <= area_tolerance):
+        if np.any(normalized_area <= np.finfo(np.float64).eps * 32.0):
             raise MeshError("faces contain a degenerate triangle.")
         ####
 
