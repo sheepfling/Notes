@@ -32,13 +32,13 @@ build directory after confirming it contains no source files.
 
 For package search problems, enable CMake’s find debugging:
 
-```
+```shell
 cmake -S . -B build -DCMAKE_FIND_DEBUG_MODE=ON
 ```
 
 The command-line debug switches are useful when tracing a particular configure:
 
-```
+```shell
 cmake --debug-find -S . -B build
 cmake --trace-source=CMakeLists.txt --trace-expand -S . -B build
 ```
@@ -77,7 +77,7 @@ error. They can make a broken package appear usable while leaving link failures 
 
 For a short diagnostic snapshot, inspect the cache and selected variables:
 
-```
+```shell
 cmake -LAH -N build
 ```
 
@@ -98,7 +98,7 @@ paths.
 
 Configure, build, and run the smallest relevant test target:
 
-```
+```shell
 cmake --build build --verbose
 ctest --test-dir build --output-on-failure
 ```
