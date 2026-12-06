@@ -364,6 +364,22 @@ def test_triangulation_is_translation_invariant(offset: float) -> None:
 ####
 
 
+@pytest.mark.parametrize("offset", [0.0, 1e9, -1e9])
+def test_triangulation_preserves_fractional_area_at_large_offsets(offset: float) -> None:
+    points = np.asarray([[0.0, 0.0], [1.1, 0.0], [0.0, 1.3]]) + offset
+    polygon = Polygon2D(points)
+    mesh = triangulate_polygon(polygon)
+
+    # Subtract the actual input origin to account for float64 input rounding.
+    expected_area = signed_area(points - points[0])
+    triangles = mesh.vertices[mesh.faces, :2]
+    assert len(triangles) == 1
+    assert signed_area(triangles[0] - triangles[0, 0]) == pytest.approx(
+        expected_area, abs=1e-12, rel=1e-10
+    )
+####
+
+
 def test_glsl_export_preserves_small_vertex_offsets() -> None:
     mesh = TriangularMesh(
         vertices=np.asarray([[0.0, 0.0, -0.0], [1e-8, 0.0, 0.0], [0.0, -1e-8, 0.0]]),

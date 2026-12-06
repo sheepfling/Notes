@@ -284,16 +284,12 @@ def triangulate_polygon(polygon_input: Polygon2D, *, z: float = 0.0) -> Triangul
     )
 
     triangle_points = mesh.vertices[mesh.faces, :2]
-    triangle_areas = np.abs(
-        0.5
-        * (
-            triangle_points[:, 0, 0]
-            * (triangle_points[:, 1, 1] - triangle_points[:, 2, 1])
-            + triangle_points[:, 1, 0]
-            * (triangle_points[:, 2, 1] - triangle_points[:, 0, 1])
-            + triangle_points[:, 2, 0]
-            * (triangle_points[:, 0, 1] - triangle_points[:, 1, 1])
-        )
+    # Local edge differences avoid cancellation for translated polygons.
+    first_edges = triangle_points[:, 1] - triangle_points[:, 0]
+    second_edges = triangle_points[:, 2] - triangle_points[:, 0]
+    triangle_areas = 0.5 * np.abs(
+        first_edges[:, 0] * second_edges[:, 1]
+        - first_edges[:, 1] * second_edges[:, 0]
     )
     if not np.isclose(
         float(np.sum(triangle_areas)),
