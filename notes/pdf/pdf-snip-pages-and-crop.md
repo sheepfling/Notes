@@ -47,8 +47,10 @@ python -m notes.pdf.pdf_snip input.pdf --preview 2
 This opens original page 2. Drag around what you want to **keep**. The window
 shows the left, top, right, and bottom margins as you drag. Click **Preview kept
 area** to see the result without committing to an export. When you close the
-picker, the terminal prints reusable box flags. Tkinter is needed for the
-picker, but not for numeric crops.
+picker, the terminal prints reusable box flags in PDF points, regardless of the
+picker display units. This preserves the selected boundaries when you paste the
+flags back into the CLI. Tkinter is needed for the picker, but not for numeric
+crops.
 
 You can preview specific numbers too:
 

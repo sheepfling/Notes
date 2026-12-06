@@ -1,13 +1,16 @@
 """Disposable fixtures; run from the repo root with python -m pytest tests/pdf."""
+import io
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 import pymupdf
 
-from notes.pdf.pdf_snip import drag_box, page_numbers
+from notes.pdf.pdf_snip import drag_box, main, page_numbers
 
 CLI = ("-m", "notes.pdf.pdf_snip")
 
@@ -64,6 +67,26 @@ class Tests(unittest.TestCase):
         result = self.command("--keep", "1-2", "--box", "10", "50", "190", "250", "--dpi", "72")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assert_cropped(2)
+
+    def test_picker_flags_round_trip_at_page_edges(self):
+        cases = (
+            ("in", 1, [0.0, 0.0, 200.0, 300.0], (200, 300)),
+            ("mm", 4, [0.0, 50.0, 200.0, 250.0], (200, 200)),
+        )
+        for units, page, box, size in cases:
+            with self.subTest(units=units, page=page):
+                stdout = io.StringIO()
+                with patch("notes.pdf.pdf_snip.pick_box", return_value=box) as picker, redirect_stdout(stdout):
+                    status = main([str(self.source), "--preview", str(page), "--units", units])
+                self.assertEqual(status, 0)
+                self.assertEqual(picker.call_args.kwargs["unit"], units)
+                flags = stdout.getvalue().split("Reuse ", 1)[1].split()
+                output = self.output.with_stem(f"round trip {page}")
+                result = self.command("--keep", str(page), "--dpi", "72", *flags, output=output)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                with pymupdf.open(output) as doc:
+                    self.assertEqual((doc[0].rect.width, doc[0].rect.height), size)
+                self.assertEqual(self.source.read_bytes(), self.before)
 
     def test_pages_only_keeps_searchable_text_and_order(self):
         result = self.command("--keep", "3,1,3")

@@ -237,9 +237,10 @@ def write_new_pdf(result: pymupdf.Document, path: Path) -> None:
         temporary.unlink(missing_ok=True)
 
 
-def format_box(box: list[float], unit: str) -> str:
-    values = " ".join(f"{v / POINTS_PER_UNIT[unit]:.10g}" for v in box)
-    return f"--units {unit} --box {values}"
+def format_box(box: list[float]) -> str:
+    """Serialize the picker geometry without rounding or unit conversion."""
+    values = " ".join(repr(v) for v in box)
+    return f"--units pt --box {values}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -321,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
                            if args.box is not None or args.trim is not None else None)
                 picked = pick_box(page, args.preview, unit=args.units or "in", initial=initial, preview_only=True)
                 if picked is not None:
-                    print("No PDF written. Reuse " + format_box(picked, args.units or "in"))
+                    print("No PDF written. Reuse " + format_box(picked))
                 return 0
             chosen = set(range(len(source)))
             if args.keep is not None:
@@ -336,7 +337,7 @@ def main(argv: list[str] | None = None) -> int:
                     raise ValueError(f"--pick-page must be between 1 and {len(source)}.")
                 args.box = pick_box(source[args.pick_page - 1], args.pick_page, unit=args.units or "in")
                 assert args.box is not None
-                print("Selected " + format_box(args.box, args.units or "in"))
+                print("Selected " + format_box(args.box))
             cropping = args.box is not None or args.trim is not None
             if (args.compact or args.discard) and not cropping:
                 raise ValueError("Choose a crop with --box, --trim, or --pick-page.")
