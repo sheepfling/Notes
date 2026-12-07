@@ -63,6 +63,11 @@ of maintaining a single undifferentiated list.
 
 ## Browse by subject
 
+### Code and documents
+
+- [Print source code you can read back](notes/code_print/print-source-code.md)
+  - readable print packets, scan recovery, and checksums
+
 ### Graphic design
 
 - [Graphic design terminology](notes/graphic-design/graphic-design-terminology.md)
