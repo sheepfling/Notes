@@ -61,7 +61,10 @@ The **transcript SHA-256** checks the displayed code, before visual wrapping:
 tabs expand to spaces, trailing ASCII spaces are ignored, and line delimiters
 are canonicalized. Leading whitespace and blank logical lines still count. A
 match does not establish the original encoding, byte-for-byte whitespace, or
-newline style. Unicode control characters show as bracketed code points.
+newline style. It also does not prove that the recovered code runs the same:
+a tab can be required by a Make recipe, and a trailing space can be part of
+a Python triple-quoted string. Unicode control characters show as bracketed
+code points.
 
 The separate **original-bytes SHA-256** is for checking an original file, not
 OCR output. On PowerShell, use `Get-FileHash -Algorithm SHA256 -LiteralPath 'file.py'`.
