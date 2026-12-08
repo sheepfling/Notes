@@ -80,6 +80,9 @@ of maintaining a single undifferentiated list.
 
 ### Windows
 
+- [Debugging stalled Scoop updates](notes/windows/debug-scoop-updates.md)
+  — distinguish remote sign-in from local Git changes
+
 The earlier index listed notes about setting Git Bash as the Windows Terminal
 default and shrinking a WSL2 virtual disk, but those files are not present in
 this branch.

@@ -1,5 +1,10 @@
 # When `scoop update` stalls: check the Git buckets
 
+> Type: troubleshooting
+> Status: needs-review
+> Updated: 2026-12-08
+> Tags: windows, scoop, git
+
 If a Scoop update stops at a sign-in prompt or says local changes would be
 overwritten, diagnose the bucket first. Scoop's buckets are Git repositories,
 so the fix may be a URL, an access change, or a working-tree cleanup. These are
