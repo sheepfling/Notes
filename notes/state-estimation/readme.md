@@ -36,6 +36,8 @@ Compare [three worked lab process models](10-three-process-models.md)
 with the same noise injection and different deterministic drift.
 The [hypothetical Shuttle receiver vignette](11-a-receiver-on-a-shuttle.md)
 ties the experiments together, without treating them as flight models.
+Then run the [shared position-fix replay](12-one-position-fix-replay.md)
+to compare prior errors and uncertainty with regular and missing fixes.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
