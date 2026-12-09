@@ -124,7 +124,7 @@ def draw_svg(
     """Make a standalone, browser-readable SVG from finite monotonically ordered data."""
     xmin, xmax = min(min(c.xs) for c in curves), max(max(c.xs) for c in curves)
     ymin = min(0.0, min(min(c.ys) for c in curves))
-    ymax = max(max(c.ys) for c in curves) * 1.08
+    ymax = max(0.0, max(max(c.ys) for c in curves)) * 1.08
     if ymin == ymax:
         ymax = ymin + 1.0
     left, top, width, height = 102, 92, 556, 224

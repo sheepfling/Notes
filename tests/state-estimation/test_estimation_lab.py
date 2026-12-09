@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples" / "state-estimation"
 sys.path.insert(0, str(EXAMPLE))
 from estimation_lab import (
+    Curve,
     bias_update,
+    draw_svg,
     gain_variance,
     offset_noise,
     posterior_particles,
@@ -92,3 +94,18 @@ def test_public_cli(tmp_path: Path) -> None:
         root = ET.parse(svg).getroot()
         assert root.tag == "{http://www.w3.org/2000/svg}svg"
         assert root.findall("{*}g/{*}polyline")
+
+
+def test_all_negative_chart_shows_zero_and_contains_curve(tmp_path: Path) -> None:
+    path = tmp_path / "negative.svg"
+    draw_svg(
+        path, "Example", "", "x", "y", [Curve("negative", "#123456", (0, 1), (-2, -1))]
+    )
+    ns = "{http://www.w3.org/2000/svg}"
+    root = ET.parse(path).getroot()
+    assert any(
+        t.text == "0" and t.attrib.get("text-anchor") == "end"
+        for t in root.iter(f"{ns}text")
+    )
+    points = next(root.iter(f"{ns}polyline")).attrib["points"].split()
+    assert all(92 <= float(p.split(",")[1]) <= 316 for p in points)
