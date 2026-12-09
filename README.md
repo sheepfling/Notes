@@ -73,6 +73,11 @@ of maintaining a single undifferentiated list.
 - [Quaternion performance in Python](notes/quaternions/quaternion-performance.md)
   — six-way benchmark and reproduction
 
+### State estimation
+
+- [Estimating what you can’t measure](notes/state-estimation/readme.md)
+  — five worked examples, a public reading list, and a research backlog
+
 ### Thermal
 
 - [Should You Add Creamer Now or Later?](notes/thermal/coffee-choice-problem.md)
