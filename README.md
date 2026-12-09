@@ -83,3 +83,6 @@ of maintaining a single undifferentiated list.
 The earlier index listed notes about setting Git Bash as the Windows Terminal
 default and shrinking a WSL2 virtual disk, but those files are not present in
 this branch.
+
+- [When PowerShell 7 breaks a Windows PowerShell child process](notes/windows/powershell-child-module-path.md)
+  — diagnose inherited module paths without changing execution policy
