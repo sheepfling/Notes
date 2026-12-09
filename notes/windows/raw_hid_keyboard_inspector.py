@@ -9,6 +9,8 @@ import sys
 from ctypes import wintypes as wt
 from typing import Final
 
+from .app_commands import describe_app_command
+
 
 if sys.platform != "win32":
     raise SystemExit("Raw HID Keyboard Inspector requires Windows.")
@@ -39,27 +41,6 @@ GIDC_REMOVAL: Final = 2
 WS_OVERLAPPEDWINDOW: Final = 0x00CF0000
 SW_SHOW: Final = 5
 COLOR_WINDOW: Final = 5
-
-APPCOMMAND_NAMES: Final = {
-    1: "BROWSER_BACK",
-    2: "BROWSER_FORWARD",
-    3: "BROWSER_REFRESH",
-    4: "BROWSER_STOP",
-    5: "BROWSER_SEARCH",
-    6: "BROWSER_FAVORITES",
-    7: "BROWSER_HOME",
-    8: "VOLUME_MUTE",
-    9: "VOLUME_DOWN",
-    10: "VOLUME_UP",
-    11: "MEDIA_NEXT_TRACK",
-    12: "MEDIA_PREV_TRACK",
-    13: "MEDIA_STOP",
-    14: "MEDIA_PLAY_PAUSE",
-    15: "LAUNCH_MAIL",
-    16: "LAUNCH_MEDIA_SELECT",
-    17: "LAUNCH_APP1",
-    18: "LAUNCH_APP2",
-}
 
 HANDLE = ct.c_void_p
 HWND = ct.c_void_p
@@ -333,18 +314,9 @@ def window_proc(hwnd: int, message: int, wparam: int, lparam: int) -> int:
         return 0
 
     if message == WM_APPCOMMAND:
-        packed = _pointer_value(lparam)
-        command = (packed >> 16) & 0x0FFF
-        source_code = packed & 0xF000
-        source = {0x0000: "MOUSE", 0x1000: "OEM", 0x8000: "KEY"}.get(
-            source_code, f"0x{source_code:04X}"
-        )
-        name = APPCOMMAND_NAMES.get(command, "UNKNOWN")
-        print(
-            f"APP COMMAND | Code={command} ({name}) | Source={source}",
-            flush=True,
-        )
-        return 1
+        print(describe_app_command(lparam), flush=True)
+        # Logging is observational; let Windows handle the command as usual.
+        return user32.DefWindowProcW(hwnd, message, wparam, lparam)
 
     if message == WM_DESTROY:
         user32.PostQuitMessage(0)

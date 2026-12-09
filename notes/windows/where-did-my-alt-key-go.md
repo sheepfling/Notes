@@ -39,12 +39,12 @@ structure][win4]
 
 ## Try the test in this order
 
-Run the [companion script](raw_hid_keyboard_inspector.py) from the repository
+Run the [inspector module](raw_hid_keyboard_inspector.py) from the repository
 root in a Windows terminal. It requires Python 3.12 or later and has no
 third-party dependencies:
 
 ```powershell
-py -3.12 -m notes.windows.raw_hid_keyboard_inspector
+py -m notes.windows.raw_hid_keyboard_inspector
 ```
 
 1. Click the inspector window. Press and release a known-good key, then Left Alt
@@ -64,6 +64,11 @@ py -3.12 -m notes.windows.raw_hid_keyboard_inspector
 4. Try one media button. A `HID` line is useful even without a decoded button
    name. An `APP COMMAND` line tells you the translated action. Don’t count the
    two lines as two separate presses.
+
+The module prints the command and forwards it to Windows for normal handling.
+The command names and source masks follow [WM_APPCOMMAND][win2]. You can test
+the decoder without a Windows device using `python -m pytest tests/windows`
+after installing pytest.
 
 ## What counts as a useful result
 
