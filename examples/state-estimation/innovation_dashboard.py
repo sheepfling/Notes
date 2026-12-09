@@ -33,6 +33,7 @@ class Diagnostic:
     error: float
     innovation: float | None
     standardized: float | None
+    prior_sd: float
 
 
 def diagnostic(index: int, fix: Fix, prior: Prediction, ref: float) -> Diagnostic:
@@ -45,7 +46,12 @@ def diagnostic(index: int, fix: Fix, prior: Prediction, ref: float) -> Diagnosti
         None if innovation is None else innovation / sqrt(prior.variance_m2 + R)
     )
     return Diagnostic(
-        fix.time_s, phase, prior.position_m - ref, innovation, standardized
+        fix.time_s,
+        phase,
+        prior.position_m - ref,
+        innovation,
+        standardized,
+        sqrt(prior.variance_m2),
     )
 
 

@@ -39,7 +39,9 @@ ties the experiments together, without treating them as flight models.
 Then run the [shared position-fix replay](12-one-position-fix-replay.md)
 to compare prior errors and uncertainty with regular and missing fixes.
 The [phase innovation dashboard](13-innovations-by-phase.md) separates
-truth-based prior error from actual measurement innovations.
+truth-based prior error from actual measurement innovations. The
+[statistical consistency lab](14-four-questions-of-consistency.md) adds
+clock-aware lag one, prior coverage, and independent-trial intervals.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ truth-based prior error from actual measurement innovations.
 | Multiple models | Mixture moments and finite-state intuition | IMM, deterministic switching, and parallel estimators |
 | Particle methods | Likelihood weights and zero evidence | Propagation, systematic resampling, and density estimates |
 | Batch initialization | Whitened residuals and rank | Irregular multi-epoch fits and derivative verification |
-| Verification | Analytic fixtures and reproducible plots | Cross-backend tolerances and statistical calibration |
+| Verification | Analytic fixtures, reproducible plots, and trial-based uncertainty diagnostics | Cross-backend tolerances and calibration under an exact simulated model |
 
 ## Research backlog
 
