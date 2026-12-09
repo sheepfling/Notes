@@ -56,6 +56,8 @@ APPCOMMAND_NAMES: Final = {
     50: "MEDIA_REWIND",
     51: "MEDIA_CHANNEL_UP",
     52: "MEDIA_CHANNEL_DOWN",
+    53: "DELETE",
+    54: "DWM_FLIP3D",
 }
 
 

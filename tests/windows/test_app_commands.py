@@ -20,7 +20,7 @@ def test_source_is_from_high_word(source_bits: int, source: str) -> None:
 @pytest.mark.parametrize(
     ("command", "name"),
     [(46, "MEDIA_PLAY"), (47, "MEDIA_PAUSE"), (49, "MEDIA_FAST_FORWARD"),
-     (50, "MEDIA_REWIND"), (0x0FFF, "UNKNOWN")],
+     (50, "MEDIA_REWIND"), (53, "DELETE"), (54, "DWM_FLIP3D"), (0x0FFF, "UNKNOWN")],
 )
 def test_media_and_unrecognized_command_names(command: int, name: str) -> None:
     assert describe_app_command(command << 16) == (

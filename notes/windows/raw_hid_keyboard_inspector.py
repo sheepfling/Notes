@@ -4,12 +4,12 @@
 from __future__ import annotations
 
 import ctypes as ct
-import struct
 import sys
 from ctypes import wintypes as wt
 from typing import Final
 
 from .app_commands import describe_app_command
+from .raw_packets import describe_payload
 
 
 if sys.platform != "win32":
@@ -26,13 +26,6 @@ WM_DESTROY: Final = 0x0002
 RID_INPUT: Final = 0x10000003
 RIDI_DEVICENAME: Final = 0x20000007
 UINT_ERROR: Final = 0xFFFFFFFF
-
-RIM_TYPEKEYBOARD: Final = 1
-RIM_TYPEHID: Final = 2
-
-RI_KEY_BREAK: Final = 0x0001
-RI_KEY_E0: Final = 0x0002
-RI_KEY_E1: Final = 0x0004
 
 RIDEV_DEVNOTIFY: Final = 0x00002000
 GIDC_ARRIVAL: Final = 1
@@ -68,17 +61,6 @@ class RawInputHeader(ct.Structure):
         ("size", wt.DWORD),
         ("device", HANDLE),
         ("wparam", WPARAM),
-    ]
-
-
-class RawKeyboard(ct.Structure):
-    _fields_ = [
-        ("make_code", wt.USHORT),
-        ("flags", wt.USHORT),
-        ("reserved", wt.USHORT),
-        ("virtual_key", wt.USHORT),
-        ("message", wt.UINT),
-        ("extra_information", wt.UINT),
     ]
 
 
@@ -253,42 +235,7 @@ def read_raw_input(raw_handle: int) -> str:
     device = _device_label(header.device)
     payload = packet[header_size:]
 
-    if header.device_type == RIM_TYPEKEYBOARD:
-        if len(payload) < ct.sizeof(RawKeyboard):
-            raise ValueError("Keyboard input packet is incomplete.")
-        key = RawKeyboard.from_buffer_copy(payload)
-        state = "UP" if key.flags & RI_KEY_BREAK else "DOWN"
-        if key.flags & RI_KEY_E1:
-            prefix = "E1:"
-        elif key.flags & RI_KEY_E0:
-            prefix = "E0:"
-        else:
-            prefix = ""
-        return (
-            f"KEYBOARD | {state:4} | Scan={prefix}{key.make_code:02X} | "
-            f"VK=0x{key.virtual_key:02X} | Device={device}"
-        )
-
-    if header.device_type == RIM_TYPEHID:
-        if len(payload) < 8:
-            raise ValueError("HID input packet is incomplete.")
-        report_size, count = struct.unpack_from("<II", payload)
-        expected = report_size * count
-        report_data = payload[8 : 8 + expected]
-        details = f"Size={report_size} | Count={count}"
-        if report_size and count:
-            chunks = [
-                report_data[i : i + report_size]
-                for i in range(0, len(report_data), report_size)
-            ]
-            details += " | Data=" + " / ".join(
-                chunk.hex(" ").upper() for chunk in chunks
-            )
-        if len(report_data) < expected:
-            details += f" | Truncated={len(report_data)}/{expected} bytes"
-        return f"HID | {details} | Device={device}"
-
-    return f"OTHER | Type={header.device_type} | Device={device}"
+    return describe_payload(header.device_type, payload, device)
 
 
 @WNDPROC
