@@ -34,6 +34,8 @@ and changing noise](08-dynamics-and-noise.md). Finish with the
 state-dependent diffusion and a calibration noise floor.
 Compare [three worked lab process models](10-three-process-models.md)
 with the same noise injection and different deterministic drift.
+The [hypothetical Shuttle receiver vignette](11-a-receiver-on-a-shuttle.md)
+ties the experiments together, without treating them as flight models.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
