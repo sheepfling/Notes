@@ -29,7 +29,9 @@ Start with [conditional integration](06-conditional-integration.md). Use
 the [estimation lab](lab.md) to regenerate the plots or change inputs.
 Then compare [CWCV, CWCA, and held-noise models](07-wiener-motion-models.md)
 on the same noisy lab-stage data, followed by [curved drift, known inputs,
-and changing noise](08-dynamics-and-noise.md).
+and changing noise](08-dynamics-and-noise.md). Finish with the
+[derivation from SDE to process covariance](09-derive-the-noise.md), including
+state-dependent diffusion and a calibration noise floor.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
