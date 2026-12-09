@@ -26,14 +26,17 @@ non-Gaussian inference, or part 5 for calibration.
 ## Part II: Beyond the baseline
 
 Start with [conditional integration](06-conditional-integration.md). Use
-the [estimation lab](lab.md) to regenerate the five plots or change inputs.
+the [estimation lab](lab.md) to regenerate the plots or change inputs.
+Then compare [CWCV, CWCA, and held-noise models](07-wiener-motion-models.md)
+on the same noisy lab-stage data, followed by [curved drift, known inputs,
+and changing noise](08-dynamics-and-noise.md).
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
 | Numerical foundations | Covariance and QR intuition | Rank-aware factors, conditioning, and log-density edge cases |
 | Gaussian filters | Linear update and EKF comparison | Discrete versus continuous-discrete, covariance and square-root updates |
 | Nonlinear integration | Axis rules, Hermite, conditional moments | Scaled unscented and higher-order rules; correlated and rotated reductions |
-| Dynamics and observations | Scalar drift, interval noise, calibration | Process-noise conventions, coordinate frames and wrapped residuals |
+| Dynamics and observations | Scalar drift, CWCV/CWCA, held versus continuous noise, known inputs, orbit drift, changing diffusion | Orbit-filter replay, coordinate frames, wrapped residuals |
 | Multiple models | Mixture moments and finite-state intuition | IMM, deterministic switching, and parallel estimators |
 | Particle methods | Likelihood weights and zero evidence | Propagation, systematic resampling, and density estimates |
 | Batch initialization | Whitened residuals and rank | Irregular multi-epoch fits and derivative verification |

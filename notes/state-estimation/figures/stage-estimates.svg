@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>Estimating a moving lab stage</title><desc>Every filter sees the same noisy position readings.</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">Estimating a moving lab stage</text>
+<text x="34" y="65">Every filter sees the same noisy position readings.</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">-0.209</text>
+<text x="102.00" y="340" text-anchor="middle">0</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">4.54</text>
+<text x="241.00" y="340" text-anchor="middle">2.5</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">9.3</text>
+<text x="380.00" y="340" text-anchor="middle">5</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">14</text>
+<text x="519.00" y="340" text-anchor="middle">7.5</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">18.8</text>
+<text x="658.00" y="340" text-anchor="middle">10</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">Time (s)</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">Position (m)</text>
+<polyline points="102.00,313.54 124.24,311.18 152.04,308.24 174.28,305.72 213.20,299.99 352.20,265.37 380.00,255.79 407.80,245.34 435.60,233.99 463.40,221.77 491.20,208.66 519.00,194.66 546.80,179.78 574.60,164.02 602.40,147.38 630.20,129.85 658.00,111.43" fill="none" stroke="#334155" stroke-width="3"/>
+<path d="M690 119h27" stroke="#334155" stroke-width="3"/>
+<text x="728" y="124">Synthetic truth</text>
+<polyline points="102.00,314.42 124.24,315.99 152.04,304.81 174.28,307.18 213.20,300.82 352.20,266.98 380.00,260.67 407.80,248.70 435.60,239.59 463.40,226.52 491.20,214.72 519.00,199.68 546.80,184.27 574.60,163.95 602.40,149.02 630.20,133.09 658.00,111.60" fill="none" stroke="#0369a1" stroke-width="3"/>
+<path d="M690 153h27" stroke="#0369a1" stroke-width="3"/>
+<text x="728" y="158">CV Wiener</text>
+<polyline points="102.00,314.42 124.24,315.99 152.04,304.82 174.28,307.17 213.20,300.83 352.20,267.08 380.00,260.64 407.80,248.68 435.60,239.57 463.40,226.56 491.20,214.76 519.00,199.73 546.80,184.31 574.60,163.98 602.40,149.03 630.20,133.08 658.00,111.60" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M690 187h27" stroke="#0f766e" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="728" y="192">CV held</text>
+<polyline points="102.00,314.42 124.24,316.00 152.04,304.21 174.28,307.46 213.20,300.37 352.20,265.45 380.00,259.39 407.80,246.05 435.60,237.20 463.40,223.43 491.20,212.01 519.00,196.61 546.80,181.16 574.60,159.80 602.40,145.98 630.20,130.71 658.00,108.41" fill="none" stroke="#b45309" stroke-width="3"/>
+<path d="M690 221h27" stroke="#b45309" stroke-width="3"/>
+<text x="728" y="226">CA Wiener</text>
+<polyline points="102.00,314.42 124.24,316.00 152.04,304.21 174.28,307.46 213.20,300.37 352.20,265.45 380.00,259.38 407.80,246.06 435.60,237.20 463.40,223.44 491.20,212.01 519.00,196.61 546.80,181.17 574.60,159.82 602.40,145.98 630.20,130.70 658.00,108.41" fill="none" stroke="#be185d" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M690 255h27" stroke="#be185d" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="728" y="260">CA held</text>
+</g></svg>
