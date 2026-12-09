@@ -90,14 +90,23 @@ def dynamics(model: Model, k: int, q: float) -> tuple[Matrix, Matrix, list[float
 
 
 def replay(
-    model: Model, stream: tuple[Fix, ...], *, q: float = 0.06
+    model: Model,
+    stream: tuple[Fix, ...],
+    *,
+    q: float = 0.06,
+    start_step: int = 0,
+    initial_position_m: float = 0.25,
+    initial_position_variance_m2: float = 1.0,
 ) -> tuple[Prediction, ...]:
-    """Record prior estimates before each position update, even at missing fixes."""
+    """Record priors before each fix; start_step is the absolute initial time index."""
+    if start_step < 0 or initial_position_variance_m2 <= 0:
+        raise ValueError("invalid initial state or clock step")
     n = 3 if model == "CWCA" else 2
-    x = [0.25, *repeat(0.0, n - 1)]
+    x = [initial_position_m, *repeat(0.0, n - 1)]
     p = [[float(i == j) for j in range(n)] for i in range(n)]
+    p[0][0] = initial_position_variance_m2
     out = []
-    for k, fix in enumerate(stream, 1):
+    for k, fix in enumerate(stream, start_step + 1):
         if fix.time_s != k * DT:
             raise ValueError(
                 "this teaching replay requires a uniform clock with explicit missing rows"

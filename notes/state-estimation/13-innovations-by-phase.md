@@ -64,3 +64,48 @@ signed mean standardized innovation, mean NIS, and the fraction outside
 ±2. The figures show a single seed; the CSV aggregates the configured
 trials. It reports what this synthetic benchmark did, not a formal test
 of whiteness, model identification, or a flight-duration claim.
+
+## A joined display is not a continuous run
+
+The Shuttle vignette motivates two analysis protocols. For historical
+segments from different sources, start each segment separately and do
+not score a made-up transition. In a controlled continuous experiment,
+score through changes in the process model, carrying the previous state
+and covariance forward. The experiment below exercises both protocols on
+the **same synthetic bench**. It does not score STS-118.
+
+The continuous protocol carries state through the phase boundaries. The
+independent protocol initializes each window from its first available
+position fix, with position variance `R`, zero initial velocity and
+acceleration, and unit variance for the unobserved components. A missing
+fix cannot initialize a window, and the initializing fix is not scored in
+either protocol. Both runs use the same observations, phase clocks,
+process noise values, and scored rows. Tuning is frozen from the regular
+continuous run, not re-optimized separately for each protocol.
+
+| Gapped bench phase | Scheduled model carry RMSE | Scheduled model reset RMSE |
+| --- | ---: | ---: |
+| Driven stage | 0.22 m | 0.22 m |
+| Free spring | 0.09 m | 0.42 m |
+| Damped return | 0.12 m | 0.93 m |
+
+Each row uses 768 prior predictions over 32 trials. This example starts
+both later phases with useful carried state in the correctly specified
+scheduled model. Carrying state is not always better: CWCV spring RMSE
+was 4.64 m carried versus 3.99 m reset in these trials. Use the CSV to
+compare phase-specific innovation counts and NIS on the same fixes, not
+to declare a universal winner.
+
+[Gapped bench: driven stage](figures/bench-replay-protocol-1.svg) ·
+[free spring](figures/bench-replay-protocol-2.svg) ·
+[damped return](figures/bench-replay-protocol-3.svg).
+The three panels use phase-specific vertical scales.
+
+~~~shell
+python3 examples/state-estimation/replay_protocols.py --out /tmp/replay-protocols
+~~~
+
+The command writes three SVGs and `phase-protocols.csv`. The historical
+playlist would use the independent-window rules once a source provides
+usable positions and timestamps; the current historical exhibit is a
+mission chronology and source inventory, not a positional replay.
