@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>Near-identical inputs cannot pin down gain</title><desc>Two synthetic readings with independent unit-variance noise.</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">Near-identical inputs cannot pin down gain</text>
+<text x="34" y="65">Two synthetic readings with independent unit-variance noise.</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">0</text>
+<text x="102.00" y="340" text-anchor="middle">0.25</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">2.16</text>
+<text x="241.00" y="340" text-anchor="middle">0.75</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">4.32</text>
+<text x="380.00" y="340" text-anchor="middle">1.25</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">6.48</text>
+<text x="519.00" y="340" text-anchor="middle">1.75</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">8.64</text>
+<text x="658.00" y="340" text-anchor="middle">2.25</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">Half-spacing of calibration inputs</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">Gain variance</text>
+<polyline points="102.00,108.59 108.95,144.59 115.90,171.97 122.85,193.27 129.80,210.18 136.75,223.82 143.70,234.98 150.65,244.23 157.60,251.99 164.55,258.55 171.50,264.15 178.45,268.97 185.40,273.15 192.35,276.79 199.30,279.99 206.25,282.81 213.20,285.32 220.15,287.55 227.10,289.54 234.05,291.34 241.00,292.95 247.95,294.42 254.90,295.75 261.85,296.95 268.80,298.06 275.75,299.07 282.70,300.00 289.65,300.85 296.60,301.64 303.55,302.36 310.50,303.04 317.45,303.66 324.40,304.24 331.35,304.78 338.30,305.29 345.25,305.76 352.20,306.20 359.15,306.61 366.10,307.00 373.05,307.36 380.00,307.70 386.95,308.03 393.90,308.33 400.85,308.62 407.80,308.89 414.75,309.14 421.70,309.39 428.65,309.62 435.60,309.83 442.55,310.04 449.50,310.24 456.45,310.43 463.40,310.60 470.35,310.77 477.30,310.94 484.25,311.09 491.20,311.24 498.15,311.38 505.10,311.51 512.05,311.64 519.00,311.77 525.95,311.89 532.90,312.00 539.85,312.11 546.80,312.21 553.75,312.31 560.70,312.41 567.65,312.50 574.60,312.59 581.55,312.68 588.50,312.76 595.45,312.84 602.40,312.92 609.35,312.99 616.30,313.06 623.25,313.13 630.20,313.20 637.15,313.26 644.10,313.32 651.05,313.38 658.00,313.44" fill="none" stroke="#163d8f" stroke-width="3"/>
+<path d="M690 119h27" stroke="#163d8f" stroke-width="3"/>
+<text x="728" y="124">Variance of fitted gain</text>
+</g></svg>

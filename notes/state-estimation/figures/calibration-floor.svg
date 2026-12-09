@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>More readings cannot average away one bias</title><desc>Across independent trials, a fixed in-trial bias leaves an uncertainty floor.</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">More readings cannot average away one bias</text>
+<text x="34" y="65">Across independent trials, a fixed in-trial bias leaves an uncertainty floor.</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">0</text>
+<text x="102.00" y="340" text-anchor="middle">0</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">0.0749</text>
+<text x="241.00" y="340" text-anchor="middle">3</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">0.15</text>
+<text x="380.00" y="340" text-anchor="middle">6</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">0.225</text>
+<text x="519.00" y="340" text-anchor="middle">9</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">0.299</text>
+<text x="658.00" y="340" text-anchor="middle">12</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">log₂(number of readings)</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">SD of average (°C)</text>
+<polyline points="102.00,108.59 148.33,118.54 194.67,123.71 241.00,126.34 287.33,127.68 333.67,128.35 380.00,128.68 426.33,128.85 472.67,128.93 519.00,128.98 565.33,129.00 611.67,129.01 658.00,129.01" fill="none" stroke="#0369a1" stroke-width="3"/>
+<path d="M690 119h27" stroke="#0369a1" stroke-width="3"/>
+<text x="728" y="124">Offset held per trial</text>
+<polyline points="102.00,108.59 148.33,169.34 194.67,212.30 241.00,242.67 287.33,264.15 333.67,279.34 380.00,290.07 426.33,297.67 472.67,303.04 519.00,306.83 565.33,309.52 611.67,311.42 658.00,312.76" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M690 153h27" stroke="#b45309" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="728" y="158">Offset redrawn</text>
+</g></svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>How uncertain is the fitted position?</title><desc>Posterior values at reading times; lines only connect samples.</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">How uncertain is the fitted position?</text>
+<text x="34" y="65">Posterior values at reading times; lines only connect samples.</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">0</text>
+<text x="102.00" y="340" text-anchor="middle">0</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">0.0806</text>
+<text x="241.00" y="340" text-anchor="middle">2.5</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">0.161</text>
+<text x="380.00" y="340" text-anchor="middle">5</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">0.242</text>
+<text x="519.00" y="340" text-anchor="middle">7.5</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">0.322</text>
+<text x="658.00" y="340" text-anchor="middle">10</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">Time (s)</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">Position σ (m)</text>
+<polyline points="102.00,116.38 124.24,137.92 152.04,132.64 174.28,147.62 213.20,143.90 352.20,117.52 380.00,156.61 407.80,167.05 435.60,168.39 463.40,167.92 491.20,167.81 519.00,168.12 546.80,168.53 574.60,168.84 602.40,169.01 630.20,169.09 658.00,169.11" fill="none" stroke="#0369a1" stroke-width="3"/>
+<path d="M690 119h27" stroke="#0369a1" stroke-width="3"/>
+<text x="728" y="124">CV Wiener</text>
+<polyline points="102.00,116.38 124.24,137.94 152.04,132.67 174.28,147.66 213.20,144.10 352.20,118.13 380.00,156.81 407.80,168.01 435.60,169.70 463.40,169.03 491.20,168.55 519.00,168.59 546.80,168.85 574.60,169.10 602.40,169.26 630.20,169.34 658.00,169.36" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M690 153h27" stroke="#0f766e" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="728" y="158">CV held</text>
+<polyline points="102.00,116.38 124.24,137.38 152.04,128.05 174.28,135.55 213.20,121.31 352.20,108.59 380.00,144.07 407.80,147.23 435.60,146.21 463.40,147.11 491.20,148.91 519.00,150.31 546.80,150.96 574.60,151.07 602.40,151.00 630.20,150.98 658.00,151.03" fill="none" stroke="#b45309" stroke-width="3"/>
+<path d="M690 187h27" stroke="#b45309" stroke-width="3"/>
+<text x="728" y="192">CA Wiener</text>
+<polyline points="102.00,116.38 124.24,137.38 152.04,128.06 174.28,135.56 213.20,121.31 352.20,108.60 380.00,144.28 407.80,147.43 435.60,146.34 463.40,147.32 491.20,149.24 519.00,150.71 546.80,151.33 574.60,151.34 602.40,151.17 630.20,151.08 658.00,151.11" fill="none" stroke="#be185d" stroke-width="3" stroke-dasharray="5 4"/>
+<path d="M690 221h27" stroke="#be185d" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="728" y="226">CA held</text>
+</g></svg>

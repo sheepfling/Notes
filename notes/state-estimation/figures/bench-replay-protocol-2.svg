@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>Carry or reset? Free spring</title><desc>Synthetic bench only. Dashed: independent window. Solid: continuous state.</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">Carry or reset? Free spring</text>
+<text x="34" y="65">Synthetic bench only. Dashed: independent window. Solid: continuous state.</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">0</text>
+<text x="102.00" y="340" text-anchor="middle">5.4</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">2.72</text>
+<text x="241.00" y="340" text-anchor="middle">6.55</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">5.44</text>
+<text x="380.00" y="340" text-anchor="middle">7.7</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">8.16</text>
+<text x="519.00" y="340" text-anchor="middle">8.85</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">10.9</text>
+<text x="658.00" y="340" text-anchor="middle">10</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">Bench clock (seconds)</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">Prior position RMSE (m)</text>
+<polyline points="102.00,306.77 126.17,304.19 150.35,304.04 174.52,293.46 198.70,279.58 222.87,263.00 247.04,244.36 271.22,224.37 295.39,203.78 319.57,183.36 343.74,163.87 367.91,146.05 392.09,130.54 416.26,117.90 440.43,108.59 464.61,299.57 488.78,296.22 512.96,300.74 537.13,303.05 561.30,302.95 585.48,304.87 609.65,303.90 633.83,305.62 658.00,306.62" fill="none" stroke="#0369a1" stroke-width="3"/>
+<path d="M690 119h27" stroke="#0369a1" stroke-width="3"/>
+<text x="728" y="124">CWCV carry</text>
+<polyline points="102.00,311.51 126.17,309.56 150.35,307.90 174.52,299.60 198.70,287.86 222.87,273.38 247.04,256.84 271.22,238.93 295.39,220.41 319.57,202.07 343.74,184.64 367.91,168.87 392.09,155.40 416.26,144.79 440.43,137.48 464.61,300.53 488.78,297.31 512.96,301.31 537.13,303.29 561.30,303.02 585.48,304.86 609.65,303.86 633.83,305.59 658.00,306.61" fill="none" stroke="#0369a1" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M690 153h27" stroke="#0369a1" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="728" y="158">CWCV reset</text>
+<polyline points="102.00,305.24 126.17,303.56 150.35,305.87 174.52,298.82 198.70,290.14 222.87,280.32 247.04,269.91 271.22,259.45 295.39,249.48 319.57,240.42 343.74,232.54 367.91,225.83 392.09,219.83 416.26,213.49 440.43,205.17 464.61,289.34 488.78,299.25 512.96,306.33 537.13,307.80 561.30,308.50 585.48,308.26 609.65,307.84 633.83,307.18 658.00,306.26" fill="none" stroke="#b45309" stroke-width="3"/>
+<path d="M690 187h27" stroke="#b45309" stroke-width="3"/>
+<text x="728" y="192">CWCA carry</text>
+<polyline points="102.00,311.51 126.17,309.87 150.35,307.98 174.52,299.58 198.70,287.78 222.87,273.31 247.04,256.83 271.22,239.04 295.39,220.69 319.57,202.56 343.74,185.39 367.91,169.89 392.09,156.69 416.26,146.32 440.43,139.20 464.61,288.12 488.78,298.45 512.96,306.15 537.13,307.83 561.30,308.60 585.48,308.10 609.65,307.80 633.83,307.12 658.00,306.23" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M690 221h27" stroke="#b45309" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="728" y="226">CWCA reset</text>
+<polyline points="102.00,313.65 126.17,313.55 150.35,313.70 174.52,313.83 198.70,314.03 222.87,314.27 247.04,314.53 271.22,314.77 295.39,314.92 319.57,314.92 343.74,314.78 367.91,314.54 392.09,314.28 416.26,314.04 440.43,313.84 464.61,313.64 488.78,313.70 512.96,314.21 537.13,314.17 561.30,314.34 585.48,314.36 609.65,314.17 633.83,313.80 658.00,313.66" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M690 255h27" stroke="#0f766e" stroke-width="3"/>
+<text x="728" y="260">Scheduled bench carry</text>
+<polyline points="102.00,311.36 126.17,309.27 150.35,310.06 174.52,308.04 198.70,306.12 222.87,304.48 247.04,303.23 271.22,302.43 295.39,302.14 319.57,302.36 343.74,303.08 367.91,304.26 392.09,305.85 416.26,307.74 440.43,309.76 464.61,312.98 488.78,312.96 512.96,312.64 537.13,311.46 561.30,311.60 585.48,311.94 609.65,312.30 633.83,312.08 658.00,312.44" fill="none" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M690 289h27" stroke="#0f766e" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="728" y="294">Scheduled bench reset</text>
+</g></svg>

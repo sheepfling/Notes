@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>A tangent and an orbit part ways</title><desc>Unit circular orbit; no measurements and no process noise.</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">A tangent and an orbit part ways</text>
+<text x="34" y="65">Unit circular orbit; no measurements and no process noise.</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">0</text>
+<text x="102.00" y="340" text-anchor="middle">0</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">0.483</text>
+<text x="241.00" y="340" text-anchor="middle">0.5</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">0.965</text>
+<text x="380.00" y="340" text-anchor="middle">1</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">1.45</text>
+<text x="519.00" y="340" text-anchor="middle">1.5</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">1.93</text>
+<text x="658.00" y="340" text-anchor="middle">2</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">Dimensionless time</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">Position disagreement</text>
+<polyline points="102.00,316.00 129.80,315.42 157.60,313.68 185.40,310.79 213.20,306.76 241.00,301.60 268.80,295.32 296.60,287.96 324.40,279.52 352.20,270.05 380.00,259.58 407.80,248.13 435.60,235.74 463.40,222.47 491.20,208.34 519.00,193.42 546.80,177.74 574.60,161.37 602.40,144.34 630.20,126.73 658.00,108.59" fill="none" stroke="#0369a1" stroke-width="3"/>
+<path d="M690 119h27" stroke="#0369a1" stroke-width="3"/>
+<text x="728" y="124">Tangent error</text>
+</g></svg>
