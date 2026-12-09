@@ -41,6 +41,11 @@ before attempting OCR.
 
 ## Read and check the scan
 
+For a structured gutter-and-text transcription, use the
+[reconstruction walkthrough](reconstruct-transcript.md) to rejoin and
+verify the complete packet before writing recovered files. The original
+manual recovery steps are below.
+
 1. Sort by **Page X / Y**. For each file, check that all numbered lines are
    present and that its **END FILE** matches the index. Check **END PACKET**
    against the totals. These are completeness checks, not proof of correct OCR.

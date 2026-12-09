@@ -1,0 +1,34 @@
+{
+  "tabsize": 4,
+  "pages": [
+    {
+      "number": 1,
+      "total": 2,
+      "rows": [
+        {"kind": "header", "index": 1, "total": 1, "name": "example.txt", "lines": 1},
+        {"kind": "fragment", "gutter": "1", "text": "aaaaaaaaaaaaaaaa"}
+      ]
+    },
+    {
+      "number": 2,
+      "total": 2,
+      "rows": [
+        {"kind": "header", "index": 1, "total": 1, "name": "example.txt", "lines": 1},
+        {"kind": "fragment", "gutter": "1+ S2", "text": "bbbbbbbbbb"},
+        {
+          "kind": "trailer",
+          "index": 1,
+          "total": 1,
+          "name": "example.txt",
+          "lines": 1,
+          "wraps": 1,
+          "original_bytes": 29,
+          "ending": "final newline",
+          "original_sha256": "1f57c40c1e52b8123b591d7cb91125d44407027570c3cd95b111c0256532f8fe",
+          "transcript_sha256": "1f57c40c1e52b8123b591d7cb91125d44407027570c3cd95b111c0256532f8fe"
+        },
+        {"kind": "packet_end", "files": 1, "lines": 1, "wraps": 1, "original_bytes": 29}
+      ]
+    }
+  ]
+}
