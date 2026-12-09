@@ -1,0 +1,342 @@
+#!/usr/bin/env python3
+"""Show foreground keyboard, HID, and application-command input on Windows."""
+
+from __future__ import annotations
+
+import ctypes as ct
+import sys
+from ctypes import wintypes as wt
+from typing import Final
+
+from .app_commands import describe_app_command
+from .raw_packets import describe_payload
+
+
+if sys.platform != "win32":
+    raise SystemExit("Raw HID Keyboard Inspector requires Windows.")
+if sys.version_info < (3, 12):
+    raise SystemExit("Raw HID Keyboard Inspector requires Python 3.12 or newer.")
+
+
+WM_INPUT: Final = 0x00FF
+WM_APPCOMMAND: Final = 0x0319
+WM_INPUT_DEVICE_CHANGE: Final = 0x00FE
+WM_DESTROY: Final = 0x0002
+
+RID_INPUT: Final = 0x10000003
+RIDI_DEVICENAME: Final = 0x20000007
+UINT_ERROR: Final = 0xFFFFFFFF
+
+RIDEV_DEVNOTIFY: Final = 0x00002000
+GIDC_ARRIVAL: Final = 1
+GIDC_REMOVAL: Final = 2
+
+WS_OVERLAPPEDWINDOW: Final = 0x00CF0000
+SW_SHOW: Final = 5
+COLOR_WINDOW: Final = 5
+
+HANDLE = ct.c_void_p
+HWND = ct.c_void_p
+WPARAM = ct.c_size_t
+LPARAM = ct.c_ssize_t
+LRESULT = ct.c_ssize_t
+WNDPROC = ct.WINFUNCTYPE(LRESULT, HWND, wt.UINT, WPARAM, LPARAM)
+
+user32 = ct.WinDLL("user32", use_last_error=True)
+kernel32 = ct.WinDLL("kernel32", use_last_error=True)
+
+
+class RawInputDevice(ct.Structure):
+    _fields_ = [
+        ("usage_page", wt.USHORT),
+        ("usage", wt.USHORT),
+        ("flags", wt.DWORD),
+        ("target", HWND),
+    ]
+
+
+class RawInputHeader(ct.Structure):
+    _fields_ = [
+        ("device_type", wt.DWORD),
+        ("size", wt.DWORD),
+        ("device", HANDLE),
+        ("wparam", WPARAM),
+    ]
+
+
+class Point(ct.Structure):
+    _fields_ = [("x", wt.LONG), ("y", wt.LONG)]
+
+
+class Message(ct.Structure):
+    _fields_ = [
+        ("hwnd", HWND),
+        ("message", wt.UINT),
+        ("wparam", WPARAM),
+        ("lparam", LPARAM),
+        ("time", wt.DWORD),
+        ("point", Point),
+        ("private", wt.DWORD),
+    ]
+
+
+class WindowClass(ct.Structure):
+    _fields_ = [
+        ("style", wt.UINT),
+        ("window_proc", WNDPROC),
+        ("class_extra", ct.c_int),
+        ("window_extra", ct.c_int),
+        ("instance", HANDLE),
+        ("icon", HANDLE),
+        ("cursor", HANDLE),
+        ("background", HANDLE),
+        ("menu_name", wt.LPCWSTR),
+        ("class_name", wt.LPCWSTR),
+    ]
+
+
+user32.RegisterRawInputDevices.argtypes = [
+    ct.POINTER(RawInputDevice),
+    wt.UINT,
+    wt.UINT,
+]
+user32.RegisterRawInputDevices.restype = wt.BOOL
+
+user32.GetRawInputData.argtypes = [
+    HANDLE,
+    wt.UINT,
+    ct.c_void_p,
+    ct.POINTER(wt.UINT),
+    wt.UINT,
+]
+user32.GetRawInputData.restype = wt.UINT
+
+user32.GetRawInputDeviceInfoW.argtypes = [
+    HANDLE,
+    wt.UINT,
+    ct.c_void_p,
+    ct.POINTER(wt.UINT),
+]
+user32.GetRawInputDeviceInfoW.restype = wt.UINT
+
+kernel32.GetModuleHandleW.argtypes = [wt.LPCWSTR]
+kernel32.GetModuleHandleW.restype = HANDLE
+user32.RegisterClassW.argtypes = [ct.POINTER(WindowClass)]
+user32.RegisterClassW.restype = wt.ATOM
+user32.CreateWindowExW.argtypes = [
+    wt.DWORD,
+    wt.LPCWSTR,
+    wt.LPCWSTR,
+    wt.DWORD,
+    ct.c_int,
+    ct.c_int,
+    ct.c_int,
+    ct.c_int,
+    HWND,
+    HANDLE,
+    HANDLE,
+    ct.c_void_p,
+]
+user32.CreateWindowExW.restype = HWND
+user32.DefWindowProcW.argtypes = [HWND, wt.UINT, WPARAM, LPARAM]
+user32.DefWindowProcW.restype = LRESULT
+user32.SetWindowTextW.argtypes = [HWND, wt.LPCWSTR]
+user32.SetWindowTextW.restype = wt.BOOL
+user32.ShowWindow.argtypes = [HWND, ct.c_int]
+user32.ShowWindow.restype = wt.BOOL
+user32.UpdateWindow.argtypes = [HWND]
+user32.UpdateWindow.restype = wt.BOOL
+user32.GetMessageW.argtypes = [ct.POINTER(Message), HWND, wt.UINT, wt.UINT]
+user32.GetMessageW.restype = ct.c_int
+user32.TranslateMessage.argtypes = [ct.POINTER(Message)]
+user32.TranslateMessage.restype = wt.BOOL
+user32.DispatchMessageW.argtypes = [ct.POINTER(Message)]
+user32.DispatchMessageW.restype = LRESULT
+user32.PostQuitMessage.argtypes = [ct.c_int]
+user32.DestroyWindow.argtypes = [HWND]
+user32.DestroyWindow.restype = wt.BOOL
+
+
+_device_names: dict[int, str] = {}
+
+
+def _pointer_value(value: int | None) -> int:
+    """Return a pointer-sized unsigned value from an LPARAM or handle."""
+    return int(value or 0) & ((1 << (ct.sizeof(ct.c_void_p) * 8)) - 1)
+
+
+def _device_label(device: int | None) -> str:
+    value = _pointer_value(device)
+    if not value:
+        return "0x0 (unknown device)"
+
+    name = _device_names.get(value)
+    if name is None:
+        size = wt.UINT()
+        handle = HANDLE(value)
+        result = user32.GetRawInputDeviceInfoW(
+            handle, RIDI_DEVICENAME, None, ct.byref(size)
+        )
+        if result != UINT_ERROR and size.value:
+            buffer = ct.create_unicode_buffer(size.value)
+            result = user32.GetRawInputDeviceInfoW(
+                handle,
+                RIDI_DEVICENAME,
+                ct.cast(buffer, ct.c_void_p),
+                ct.byref(size),
+            )
+            if result != UINT_ERROR:
+                name = buffer.value
+        if not name:
+            name = "device name unavailable"
+        _device_names[value] = name
+
+    return f"0x{value:X} ({name})"
+
+
+def register_devices(hwnd: int) -> None:
+    # Generic Desktop/Keyboard, Consumer/Consumer Control, and
+    # Generic Desktop/System Control top-level collections.
+    devices = (RawInputDevice * 3)(
+        RawInputDevice(0x01, 0x06, RIDEV_DEVNOTIFY, hwnd),
+        RawInputDevice(0x0C, 0x01, RIDEV_DEVNOTIFY, hwnd),
+        RawInputDevice(0x01, 0x80, RIDEV_DEVNOTIFY, hwnd),
+    )
+    if not user32.RegisterRawInputDevices(
+        devices, len(devices), ct.sizeof(RawInputDevice)
+    ):
+        raise ct.WinError(ct.get_last_error())
+
+
+def read_raw_input(raw_handle: int) -> str:
+    size = wt.UINT()
+    header_size = ct.sizeof(RawInputHeader)
+    handle = HANDLE(_pointer_value(raw_handle))
+
+    result = user32.GetRawInputData(
+        handle, RID_INPUT, None, ct.byref(size), header_size
+    )
+    if result == UINT_ERROR:
+        raise ct.WinError(ct.get_last_error())
+    if size.value < header_size:
+        raise ValueError(f"Raw input packet is too small ({size.value} bytes).")
+
+    buffer = ct.create_string_buffer(size.value)
+    result = user32.GetRawInputData(
+        handle, RID_INPUT, buffer, ct.byref(size), header_size
+    )
+    if result == UINT_ERROR:
+        raise ct.WinError(ct.get_last_error())
+    if result < header_size:
+        raise ValueError(f"Raw input packet is incomplete ({result} bytes).")
+
+    packet = buffer.raw[:result]
+    header = RawInputHeader.from_buffer_copy(packet)
+    device = _device_label(header.device)
+    payload = packet[header_size:]
+
+    return describe_payload(header.device_type, payload, device)
+
+
+@WNDPROC
+def window_proc(hwnd: int, message: int, wparam: int, lparam: int) -> int:
+    if message == WM_INPUT:
+        try:
+            event = read_raw_input(lparam)
+            print(event, flush=True)
+            # Keep the caption readable when a device path is very long.
+            user32.SetWindowTextW(hwnd, event[:180])
+        except Exception as exc:
+            print(f"ERROR reading input: {exc}", flush=True)
+        # Required by Windows for foreground WM_INPUT cleanup.
+        return user32.DefWindowProcW(hwnd, message, wparam, lparam)
+
+    if message == WM_INPUT_DEVICE_CHANGE:
+        device = _pointer_value(lparam)
+        _device_names.pop(device, None)
+        if wparam == GIDC_ARRIVAL:
+            print(f"DEVICE | ARRIVAL | Handle=0x{device:X}", flush=True)
+        elif wparam == GIDC_REMOVAL:
+            print(f"DEVICE | REMOVAL | Handle=0x{device:X}", flush=True)
+        return 0
+
+    if message == WM_APPCOMMAND:
+        print(describe_app_command(lparam), flush=True)
+        # Logging is observational; let Windows handle the command as usual.
+        return user32.DefWindowProcW(hwnd, message, wparam, lparam)
+
+    if message == WM_DESTROY:
+        user32.PostQuitMessage(0)
+        return 0
+
+    return user32.DefWindowProcW(hwnd, message, wparam, lparam)
+
+
+def main() -> None:
+    instance = kernel32.GetModuleHandleW(None)
+    class_name = "RawHIDKeyboardInspectorWindow"
+    window_class = WindowClass(
+        style=0,
+        window_proc=window_proc,
+        class_extra=0,
+        window_extra=0,
+        instance=instance,
+        icon=None,
+        cursor=None,
+        background=HANDLE(COLOR_WINDOW + 1),
+        menu_name=None,
+        class_name=class_name,
+    )
+
+    if not user32.RegisterClassW(ct.byref(window_class)):
+        raise ct.WinError(ct.get_last_error())
+
+    hwnd = user32.CreateWindowExW(
+        0,
+        class_name,
+        "Raw HID Keyboard Inspector - focus this window and press keys",
+        WS_OVERLAPPEDWINDOW,
+        100,
+        100,
+        900,
+        220,
+        None,
+        None,
+        instance,
+        None,
+    )
+    if not hwnd:
+        raise ct.WinError(ct.get_last_error())
+
+    try:
+        register_devices(hwnd)
+    except Exception:
+        user32.DestroyWindow(hwnd)
+        raise
+
+    user32.ShowWindow(hwnd, SW_SHOW)
+    user32.UpdateWindow(hwnd)
+
+    print("Raw HID Keyboard Inspector", flush=True)
+    print("Focus the inspector window and press keys.", flush=True)
+    print("Input is foreground-only; close the window to exit.", flush=True)
+    print("Device names are queried from Windows; no input is written to a file.", flush=True)
+    print("-" * 90, flush=True)
+
+    message = Message()
+    while True:
+        status = user32.GetMessageW(ct.byref(message), None, 0, 0)
+        if status == 0:
+            break
+        if status == -1:
+            raise ct.WinError(ct.get_last_error())
+        user32.TranslateMessage(ct.byref(message))
+        user32.DispatchMessageW(ct.byref(message))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except OSError as exc:
+        print(f"Windows API error: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
