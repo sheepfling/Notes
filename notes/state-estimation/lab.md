@@ -18,6 +18,7 @@ python3 examples/state-estimation/estimation_lab.py --out /tmp/estimation-varian
 python3 examples/state-estimation/wiener_lab.py --out /tmp/stage
 python3 examples/state-estimation/dynamics_lab.py --out /tmp/dynamics-lab
 python3 examples/state-estimation/noise_lab.py --out /tmp/noise-lab
+python3 examples/state-estimation/process_models_lab.py --out /tmp/process-models
 python3 -m pytest tests/state-estimation
 ```
 

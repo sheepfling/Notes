@@ -32,6 +32,8 @@ on the same noisy lab-stage data, followed by [curved drift, known inputs,
 and changing noise](08-dynamics-and-noise.md). Finish with the
 [derivation from SDE to process covariance](09-derive-the-noise.md), including
 state-dependent diffusion and a calibration noise floor.
+Compare [three worked lab process models](10-three-process-models.md)
+with the same noise injection and different deterministic drift.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
