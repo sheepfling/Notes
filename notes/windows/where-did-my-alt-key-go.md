@@ -6,9 +6,10 @@
 > Tags: windows, keyboard, raw-input, python
 
 Left Alt stopped working. Before pulling a switch or resetting the keyboard, I
-wanted a simpler answer: does Windows see the key at all, or is the application
-just ignoring it? A small foreground-only Python inspector makes that
-distinction visible.
+wanted to see whether Windows delivered the key to an independent app. A
+foreground-only Python inspector can show that delivery. Silence only means the
+inspector saw no matching event: a driver, profile, or remapper can suppress a
+key before it reaches Raw Input.
 
 ## Three ways a button can show up
 
@@ -44,8 +45,10 @@ root in a Windows terminal. It requires Python 3.12 or later and has no
 third-party dependencies:
 
 ```powershell
-py -m notes.windows.raw_hid_keyboard_inspector
+py -3.12 -m notes.windows.raw_hid_keyboard_inspector
 ```
+
+Substitute your installed version if it is newer, for example `py -3.13`.
 
 1. Click the inspector window. Press and release a known-good key, then Left Alt
    and Right Alt separately. Compare the `DOWN` and `UP` lines and make sure
