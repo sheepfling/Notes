@@ -1,8 +1,8 @@
 # 1. What one noisy reading should change
 
-> Type: reference  
-> Status: needs-review  
-> Updated: 2026-12-09  
+> Type: reference
+> Status: needs-review
+> Updated: 2026-12-09
 > Tags: state-estimation, applied-math
 
 [Series index](readme.md) · [Next: nonlinear measurements](02-nonlinear-measurements.md)

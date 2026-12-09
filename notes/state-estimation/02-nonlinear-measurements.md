@@ -1,8 +1,8 @@
 # 2. A nonlinear reading can change uncertainty without moving the mean
 
-> Type: reference  
-> Status: needs-review  
-> Updated: 2026-12-09  
+> Type: reference
+> Status: needs-review
+> Updated: 2026-12-09
 > Tags: state-estimation, applied-math
 
 [Series index](readme.md) · [Next: continuous time](03-continuous-time.md)

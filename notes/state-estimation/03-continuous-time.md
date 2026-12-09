@@ -1,8 +1,8 @@
 # 3. How much uncertainty accumulates between readings?
 
-> Type: reference  
-> Status: needs-review  
-> Updated: 2026-12-09  
+> Type: reference
+> Status: needs-review
+> Updated: 2026-12-09
 > Tags: state-estimation, applied-math
 
 [Series index](readme.md) · [Next: mixtures and particles](04-mixtures-and-particles.md)
@@ -31,7 +31,8 @@ through the later transition before adding the later interval contribution.
 ## Read and investigate
 
 - [Van Loan (1978), *Computing Integrals Involving the Matrix Exponential*](https://doi.org/10.1109/TAC.1978.1101743):
-  the [Cornell technical report](https://ecommons.cornell.edu/entities/publication/cba38b2e-6ad4-45e6-8109-0a019fe5114c) is an open alternative. Derive a block-exponential discretization, then check it against the scalar
+  the [Cornell technical report](https://ecommons.cornell.edu/entities/publication/cba38b2e-6ad4-45e6-8109-0a019fe5114c) is an open alternative.
+  Derive a block-exponential discretization, then check it against the scalar
   case and the interval-composition identity.
 - [Särkkä and Svensson, continuous-time dynamic models](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf):
   compare drift integration with uncertainty propagation for nonlinear models.

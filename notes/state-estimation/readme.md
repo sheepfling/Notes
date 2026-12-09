@@ -1,8 +1,8 @@
 # Estimating what you can’t measure: a five-part reading series
 
-> Type: reference  
-> Status: needs-review  
-> Updated: 2026-12-09  
+> Type: reference
+> Status: needs-review
+> Updated: 2026-12-09
 > Tags: state-estimation, applied-math
 
 A temperature probe reads a number. It does not tell you whether the room

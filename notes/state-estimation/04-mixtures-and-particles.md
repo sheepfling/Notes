@@ -1,8 +1,8 @@
 # 4. When one mean is not a useful answer
 
-> Type: reference  
-> Status: needs-review  
-> Updated: 2026-12-09  
+> Type: reference
+> Status: needs-review
+> Updated: 2026-12-09
 > Tags: state-estimation, applied-math
 
 [Series index](readme.md) · [Next: batch estimation](05-batch-estimation-and-tests.md)

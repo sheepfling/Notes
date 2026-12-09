@@ -1,8 +1,8 @@
 # 5. Can the readings identify what you’re fitting?
 
-> Type: reference  
-> Status: needs-review  
-> Updated: 2026-12-09  
+> Type: reference
+> Status: needs-review
+> Updated: 2026-12-09
 > Tags: state-estimation, applied-math
 
 [Series index](readme.md)
