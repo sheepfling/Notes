@@ -8,6 +8,7 @@ RIM_TYPEHID: Final = 2
 RI_KEY_BREAK: Final = 0x01
 RI_KEY_E0: Final = 0x02
 RI_KEY_E1: Final = 0x04
+KEYBOARD_OVERRUN_MAKE_CODE: Final = 0xFF
 
 # RAWKEYBOARD has four USHORTs followed by two UINTs. RAWHID starts with
 # two DWORDs followed by the opaque reports.
@@ -21,6 +22,8 @@ def describe_payload(device_type: int, payload: bytes, device: str) -> str:
         if len(payload) < _KEYBOARD.size:
             raise ValueError("Keyboard input packet is incomplete.")
         scan, flags, _, virtual_key, _, _ = _KEYBOARD.unpack_from(payload)
+        if scan == KEYBOARD_OVERRUN_MAKE_CODE:
+            return f"KEYBOARD | OVERRUN | Device={device}"
         state = "UP" if flags & RI_KEY_BREAK else "DOWN"
         prefix = "E1:" if flags & RI_KEY_E1 else "E0:" if flags & RI_KEY_E0 else ""
         return (

@@ -32,3 +32,9 @@ def test_hid_multiple_reports_and_truncation() -> None:
 def test_short_payloads_fail_cleanly(device_type: int, label: str) -> None:
     with pytest.raises(ValueError, match=f"{label} input packet is incomplete"):
         describe_payload(device_type, b"\x00", "fixture")
+
+def test_keyboard_overrun_is_not_a_key_event() -> None:
+    data = pack("<HHHHII", 0xFF, 0, 0, 0, 0, 0)
+    assert describe_payload(1, data, "fixture") == (
+        "KEYBOARD | OVERRUN | Device=fixture"
+    )
