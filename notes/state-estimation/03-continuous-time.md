@@ -28,6 +28,8 @@ Split the 3 s into 1 s and 2 s and obtain the same total. In the matrix
 case that composition also transforms the earlier interval covariance
 through the later transition before adding the later interval contribution.
 
+[Open the plot](figures/interval-noise.svg) · [Regenerate or change inputs](lab.md)
+
 ## Read and investigate
 
 - [Van Loan (1978), *Computing Integrals Involving the Matrix Exponential*](https://doi.org/10.1109/TAC.1978.1101743):

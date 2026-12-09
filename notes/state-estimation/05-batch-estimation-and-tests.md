@@ -23,6 +23,8 @@ diag(1/2, 1/2) under known noise variance. Repeat both measurements at x = 0:
 the data still inform a, but contain no information about b. A numerical
 answer for b is not evidence that the experiment identified it.
 
+[Open the plot](figures/calibration-spacing.svg) · [Regenerate or change inputs](lab.md)
+
 ## Read and investigate
 
 - [Moré (1978), *The Levenberg–Marquardt Algorithm: Implementation and Theory*](https://doi.org/10.1007/BFb0067700):

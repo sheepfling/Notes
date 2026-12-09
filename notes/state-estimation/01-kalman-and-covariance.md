@@ -43,6 +43,8 @@ For a regression suite, add a singular **prior** with nonsingular S
 (which is still a valid update) and a singular **innovation** without an
 explicit support-aware update rule (which should not silently succeed).
 
+[Open the plot](figures/kalman-coupling.svg) · [Regenerate or change inputs](lab.md)
+
 ## Read and investigate
 
 - [Kalman (1960), *A New Approach to Linear Filtering and Prediction Problems*](https://doi.org/10.1115/1.3662552):

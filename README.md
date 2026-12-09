@@ -76,7 +76,7 @@ of maintaining a single undifferentiated list.
 ### State estimation
 
 - [Estimating what you can’t measure](notes/state-estimation/readme.md)
-  — five worked examples, a public reading list, and a research backlog
+  — worked derivations, public references, and a runnable visualization lab
 
 ### Thermal
 

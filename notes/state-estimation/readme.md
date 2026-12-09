@@ -1,4 +1,4 @@
-# Estimating what you can’t measure: a five-part reading series
+# Estimating what you can’t measure: a state estimation reading series
 
 > Type: reference
 > Status: needs-review
@@ -22,6 +22,22 @@ The best general reading companion is Särkkä and Svensson,
 [*Bayesian Filtering and Smoothing*, 2nd ed.](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf).
 Read parts 1–2 first, then choose part 3 for time modeling, part 4 for
 non-Gaussian inference, or part 5 for calibration.
+
+## Part II: Beyond the baseline
+
+Start with [conditional integration](06-conditional-integration.md). Use
+the [estimation lab](lab.md) to regenerate the five plots or change inputs.
+
+| Area | Covered here | Still to write |
+| --- | --- | --- |
+| Numerical foundations | Covariance and QR intuition | Rank-aware factors, conditioning, and log-density edge cases |
+| Gaussian filters | Linear update and EKF comparison | Discrete versus continuous-discrete, covariance and square-root updates |
+| Nonlinear integration | Axis rules, Hermite, conditional moments | Scaled unscented and higher-order rules; correlated and rotated reductions |
+| Dynamics and observations | Scalar drift, interval noise, calibration | Process-noise conventions, coordinate frames and wrapped residuals |
+| Multiple models | Mixture moments and finite-state intuition | IMM, deterministic switching, and parallel estimators |
+| Particle methods | Likelihood weights and zero evidence | Propagation, systematic resampling, and density estimates |
+| Batch initialization | Whitened residuals and rank | Irregular multi-epoch fits and derivative verification |
+| Verification | Analytic fixtures and reproducible plots | Cross-backend tolerances and statistical calibration |
 
 ## Research backlog
 

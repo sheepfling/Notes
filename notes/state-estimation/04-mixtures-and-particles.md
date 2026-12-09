@@ -26,6 +26,8 @@ are 1/5 and 4/5, the mean is 7/5, and the population variance is 36/25.
 Normalize in log space for tiny nonzero likelihoods. All-zero likelihoods mean
 the posterior under that model is undefined; equal weights would conceal it.
 
+[Open the plot](figures/two-modes.svg) · [Regenerate or change inputs](lab.md)
+
 ## Read and investigate
 
 - [Särkkä and Svensson, *Bayesian Filtering and Smoothing*](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf):
