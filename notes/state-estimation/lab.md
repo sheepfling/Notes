@@ -20,6 +20,7 @@ python3 examples/state-estimation/dynamics_lab.py --out /tmp/dynamics-lab
 python3 examples/state-estimation/noise_lab.py --out /tmp/noise-lab
 python3 examples/state-estimation/process_models_lab.py --out /tmp/process-models
 python3 examples/state-estimation/position_fix_replay.py --out /tmp/bench-replay
+python3 examples/state-estimation/innovation_dashboard.py --out /tmp/phase-replay
 python3 -m pytest tests/state-estimation
 ```
 

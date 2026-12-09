@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="265" viewBox="0 0 970 265" role="img">
+  <title>Shuttle phase map — evidence, not a flight trajectory</title>
+  <desc>Six mission milestones from the pad to rollout. Only the orbital archive is identified as a possible measured-position reference; it has not been ingested. There is no numerical launch-to-landing truth in this series.</desc>
+  <rect width="970" height="265" rx="14" fill="#f7fafc"/>
+  <g font-family="system-ui,sans-serif" fill="#172033">
+    <text x="32" y="39" font-size="24" font-weight="700">One observer, from pad to rollout</text>
+    <text x="32" y="67" font-size="14">Phase order, not a time or distance scale. A position fix has the same meaning throughout.</text>
+    <path d="M85 123H877" stroke="#94a3b8" stroke-width="3"/>
+    <g fill="#64748b" stroke="#f7fafc" stroke-width="3">
+      <circle cx="85" cy="123" r="10"/><circle cx="244" cy="123" r="10"/>
+      <circle cx="402" cy="123" r="10" fill="#007c74"/>
+      <circle cx="561" cy="123" r="10"/><circle cx="719" cy="123" r="10"/><circle cx="877" cy="123" r="10"/>
+    </g>
+    <g text-anchor="middle" font-size="14" font-weight="650">
+      <text x="85" y="104">Pad</text><text x="244" y="104">Powered ascent</text>
+      <text x="402" y="104">Orbital coast</text><text x="561" y="104">Deorbit</text>
+      <text x="719" y="104">Atmospheric entry</text><text x="877" y="104">Touchdown / rollout</text>
+    </g>
+    <path d="M402 135v18" stroke="#007c74" stroke-width="1.4"/>
+    <text x="402" y="171" text-anchor="middle" font-size="13" fill="#00665f">NASA orbital source identified; not imported</text>
+    <rect x="32" y="192" width="906" height="48" rx="8" fill="#e7edf4"/>
+    <text x="46" y="213" font-size="13" font-weight="650">No verified continuous Shuttle position record in this draft.</text>
+    <text x="46" y="231" font-size="12">The numerical innovation plots use a separate synthetic bench; they are not flight results.</text>
+  </g>
+</svg>

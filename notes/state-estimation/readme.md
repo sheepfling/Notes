@@ -38,6 +38,8 @@ The [hypothetical Shuttle receiver vignette](11-a-receiver-on-a-shuttle.md)
 ties the experiments together, without treating them as flight models.
 Then run the [shared position-fix replay](12-one-position-fix-replay.md)
 to compare prior errors and uncertainty with regular and missing fixes.
+The [phase innovation dashboard](13-innovations-by-phase.md) separates
+truth-based prior error from actual measurement innovations.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |

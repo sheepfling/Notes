@@ -39,6 +39,15 @@ flowchart LR
 | Atmospheric entry | The environment varies. A constant process-noise assumption need not represent each part of the story equally well. | [Time-varying versus state-dependent diffusion](08-dynamics-and-noise.md#lab-instrument-noise-that-changes-with-conditions) and [its Itô counterpart](09-derive-the-noise.md#2-derive-one-state-dependent-noise-example-exactly) |
 | Glide, touchdown, rollout | Unpowered does not mean constant velocity. Contact with the runway changes the nature of the motion again; a fix alone does not label the transition. | [Drive on versus off in a damped stage](10-three-process-models.md#c-damped-stage-driven-and-unpowered-cases) |
 
+[Open the mission phase and evidence map](figures/shuttle-phase-evidence.svg).
+NASA's [Earth Observations archive](https://eol.jsc.nasa.gov/FAQ/#vector-cycles-used-for-shuttle-missions)
+lists STS-118 among the missions with ground-derived orbital history
+vectors. These are not onboard receiver fixes. This draft has not imported
+those vectors or found a verified continuous reference from launch through
+touchdown. Do not bridge a gap in those records and label it measured truth.
+The [innovation dashboard](13-innovations-by-phase.md) demonstrates how to
+report sample counts and availability using a separate synthetic benchmark.
+
 ## What remains the same
 
 For this thought experiment, imagine the same interface at each phase:
