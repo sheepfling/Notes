@@ -11,8 +11,9 @@ Imagine a little GPS receiver riding inside an orbiter. On the pad it
 reports roughly the same position every time. After liftoff, successive
 fixes move rapidly. Later, in orbit, the vehicle is still moving quickly,
 so the question becomes how close the new fix is to the predicted
-curved path rather than how far it is from the previous fix. On the way back, the atmosphere and
-then the runway change what to expect between fixes. From the receiver’s
+curved path rather than how far it is from the previous fix. On the way
+back, the atmosphere and then the runway change what to expect between
+fixes. From the receiver’s
 perspective, every available fix still looks like a timestamp and a
 position. What changed was the system being observed.
 
@@ -23,7 +24,9 @@ order of events, not their duration or a trajectory.
 
 ~~~mermaid
 flowchart LR
-  Pad["Pad<br/>stationary reference"] --> Ascent["Powered ascent<br/>known input vs uncertainty"]
+  Pad["Pad<br/>stationary reference"]
+  Ascent["Powered ascent<br/>known input vs uncertainty"]
+  Pad --> Ascent
   Ascent --> Orbit["Orbital coast<br/>curved drift"]
   Orbit --> Deorbit["Deorbit<br/>short commanded event"]
   Deorbit --> Entry["Atmospheric entry<br/>changing environment"]
@@ -40,13 +43,57 @@ flowchart LR
 | Glide, touchdown, rollout | Unpowered does not mean constant velocity. Contact with the runway changes the nature of the motion again; a fix alone does not label the transition. | [Drive on versus off in a damped stage](10-three-process-models.md#c-damped-stage-driven-and-unpowered-cases) |
 
 [Open the mission phase and evidence map](figures/shuttle-phase-evidence.svg).
+
+## STS-118: what the historical record establishes
+
+Endeavour gives the story a real setting. The selected milestones below
+come from NASA's postflight [STS-118 mission
+summary](https://www.nasa.gov/mission/sts-118/) and the [ISS visiting
+vehicle chronology](https://www.nasa.gov/international-space-station/space-station-visiting-vehicles/)
+under Expedition 15. Dates and times, where shown, are as reported.
+These are event markers, not samples from a flight path.
+
+| Date (2007) | Historical milestone | What this establishes |
+| --- | --- | --- |
+| Aug. 8, 6:36 p.m. EDT | Liftoff from Kennedy Space Center | The start of the flight, not an ascent position series. |
+| Aug. 9 | Crew inspected Endeavour's heat shielding in orbit | Orbital activity before docking; not an uninterrupted coast interval. |
+| Aug. 10 | Docked with the International Space Station | Beginning of the docked period. Mark this separately from free flight. |
+| Aug. 19 | Undocked from the station | Beginning of the free-flight return period, not the start of atmospheric entry. |
+| Aug. 21 | Returned to Kennedy after deorbit | The postflight summary establishes the sequence, but this exhibit does not locate an entry boundary in a position series. |
+| Aug. 21, 12:32:16–12:33:20 p.m. EDT | Main gear touchdown through wheel stop | Two distinct events about a minute apart, not a sequence of runway position fixes. |
+
+The [NASA entry-navigation technical
+report](https://ntrs.nasa.gov/citations/20080014095) identifies STS-118
+as the first Shuttle flight with three GPS receivers replacing its three
+legacy TACAN units. That is evidence about the configuration and use
+during entry, not a public time series of receiver fixes across the
+mission. The [broader navigation
+overview](https://ntrs.nasa.gov/citations/20100039589) describes multiple
+onboard and ground systems, rather than the one receiver in the story.
+
 NASA's [Earth Observations archive](https://eol.jsc.nasa.gov/FAQ/#vector-cycles-used-for-shuttle-missions)
 lists STS-118 among the missions with ground-derived orbital history
-vectors. These are not onboard receiver fixes. This draft has not imported
-those vectors or found a verified continuous reference from launch through
-touchdown. Do not bridge a gap in those records and label it measured truth.
-The [innovation dashboard](13-innovations-by-phase.md) demonstrates how to
-report sample counts and availability using a separate synthetic benchmark.
+vectors and describes a typical archive cadence of about 40 vector
+samples per day. That is not a verified count for this flight. The
+vectors are not onboard GPS observations or a position reference across
+every flight phase. This exhibit has not imported them or verified a
+launch-to-touchdown reference.
+
+## Two comparisons, two different questions
+
+| Route | What to do at the boundary | What the result can say |
+| --- | --- | --- |
+| Independently sourced segments | Preserve each segment's source, time basis, and coordinate frame. Reset the estimate and covariance at each join under the same initialization rules for every model. Report the reset and leave any gap unscored. | Model performance within the recorded windows. It says nothing about crossing the joins. |
+| One continuous synthetic lab run | Generate one reference and pass every model the same noisy fixes and gaps. Carry the estimate and covariance across the scripted phase changes; do not reset them from truth. | Whether model differences persist through transitions and observation gaps in this controlled experiment. It is not flight performance. |
+
+A date in the timeline is not a reference position. An orbital archive
+is not a set of innovations. If an archival segment is added later,
+record its coverage, gaps, time basis, coordinate frame, and units
+before using it as a reference. Report an innovation only where an
+observation arrived. Report a prior position error only where there is
+a reference from the same time and frame. The [bench
+dashboard](13-innovations-by-phase.md) shows those distinctions on its
+own synthetic data.
 
 ## What remains the same
 
@@ -64,14 +111,3 @@ change the dynamics while keeping the forcing fixed, and then do the
 reverse. The stage and sensor experiments are runnable; this mission
 vignette does not supply onboard flight models, mission parameters,
 guidance logic, or an operational navigation replay.
-
-## An actual historical footnote
-
-NASA documents [Endeavour STS-118](https://www.nasa.gov/mission/sts-118/)
-and its GPS-for-landing upgrade. The [NASA technical account of
-operational GPS on entry](https://ntrs.nasa.gov/citations/20080014095)
-identifies STS-118 as the first Shuttle flight with three GPS receivers
-replacing its three TACAN units. Earlier configurations varied. The
-[historical navigation overview](https://ntrs.nasa.gov/citations/20100039589)
-describes multiple onboard and ground systems, so this one-receiver
-narrative should not be read as a description of the real avionics.
