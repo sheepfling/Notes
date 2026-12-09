@@ -80,6 +80,9 @@ of maintaining a single undifferentiated list.
 
 ### Windows
 
+- [Where Did My Alt Key Go?](notes/windows/where-did-my-alt-key-go.md)
+  — foreground Raw Input diagnostics for missing keys and media controls
+
 The earlier index listed notes about setting Git Bash as the Windows Terminal
 default and shrinking a WSL2 virtual disk, but those files are not present in
 this branch.
