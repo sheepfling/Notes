@@ -145,8 +145,11 @@ solution were:
 These are illustrative, not tolerance targets. At the smallest spacing,
 forming the normal matrix loses numerical rank, so the baseline refuses
 to report an estimate rather than returning an unreliable covariance.
-QR doesn't make an
-unidentifiable problem identifiable, and it doesn't fix bad assumptions
+The QR number in the table is for the **mean solve**. At that spacing the
+precision factor still works for the solve, but converting it to a dense
+covariance can lose the weak covariance eigenvalue to rounding; the lab
+rejects that materialization. QR doesn't make an unidentifiable problem
+identifiable, and it doesn't fix bad assumptions
 about independence. Keep those failures separate when comparing results.
 
 ## Reproduce and try it

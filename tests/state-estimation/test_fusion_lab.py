@@ -115,6 +115,21 @@ def test_ci_accepts_moderately_ill_conditioned_normal_output() -> None:
     np.testing.assert_allclose(result.covariance, estimate.covariance, rtol=1e-9)
 
 
+def test_materialization_rejects_covariance_lost_to_roundoff() -> None:
+    eps = 1e-9
+    design = np.array([[1.0, 1.0 - eps], [1.0, 1.0], [1.0, 1.0 + eps]])
+    truth = np.array([1.0, -1.0])
+    factor, rhs = qr_information(design @ truth, design, np.eye(3))
+    np.testing.assert_allclose(np.linalg.solve(factor, rhs), truth, atol=1e-5)
+    with pytest.raises(np.linalg.LinAlgError, match="estimate covariance"):
+        from_factor(factor, rhs)
+
+
+def test_normal_rhs_overflow_is_not_a_valid_estimate() -> None:
+    with pytest.raises(np.linalg.LinAlgError, match="right side"):
+        information_fusion(np.array([1e308]), np.array([[2.0]]), np.eye(1))
+
+
 def test_conditioning_and_reproducible_outputs(tmp_path: Path) -> None:
     condition, normal_error, qr_error = conditioning_demo(1e-9)
     assert condition > 1e9

@@ -54,6 +54,20 @@ def whiten(
     )
 
 
+def _checked_estimate(mean: FloatArray, covariance: FloatArray) -> Estimate:
+    if not np.isfinite(mean).all() or not np.isfinite(covariance).all():
+        raise np.linalg.LinAlgError("estimate is not finite")
+    diagonal = np.diag(covariance)
+    if np.any(diagonal <= 0):
+        raise np.linalg.LinAlgError("estimate covariance is not positive definite")
+    scale = np.sqrt(diagonal)
+    normalized = (covariance / scale[:, None]) / scale[None, :]
+    eigenvalues = np.linalg.eigvalsh(0.5 * normalized + 0.5 * normalized.T)
+    if eigenvalues[0] <= mean.size * np.finfo(np.float64).eps * eigenvalues[-1]:
+        raise np.linalg.LinAlgError("estimate covariance lost numerical positive definiteness")
+    return Estimate(mean, covariance)
+
+
 def information_fusion(
     values: FloatArray, design: FloatArray, covariance: FloatArray
 ) -> Estimate:
@@ -69,9 +83,11 @@ def information_fusion(
     estimated_covariance = np.linalg.solve(precision, np.eye(a.shape[1]))
     # A general solve can add skew even when the input precision is symmetric.
     estimated_covariance = 0.5 * estimated_covariance + 0.5 * estimated_covariance.T
-    if not np.isfinite(estimated_covariance).all() or np.linalg.eigvalsh(estimated_covariance)[0] <= 0:
-        raise np.linalg.LinAlgError("normal equations produced invalid covariance")
-    return Estimate(np.linalg.solve(precision, a.T @ b), estimated_covariance)
+    with np.errstate(over="ignore", invalid="ignore"):
+        rhs = a.T @ b
+    if not np.isfinite(rhs).all():
+        raise np.linalg.LinAlgError("normal-equation right side is not finite")
+    return _checked_estimate(np.linalg.solve(precision, rhs), estimated_covariance)
 
 
 def qr_information(
@@ -103,7 +119,9 @@ def update_factor(
 def from_factor(r: FloatArray, rhs: FloatArray) -> Estimate:
     """Recover the mean and materialize covariance for comparison only."""
     r_inverse = np.linalg.solve(r, np.eye(r.shape[0]))
-    return Estimate(np.linalg.solve(r, rhs), r_inverse @ r_inverse.T)
+    with np.errstate(over="ignore", invalid="ignore"):
+        covariance = r_inverse @ r_inverse.T
+    return _checked_estimate(np.linalg.solve(r, rhs), covariance)
 
 
 def covariance_intersection(first: Estimate, second: Estimate, weight: float) -> Estimate:
