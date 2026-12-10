@@ -39,7 +39,24 @@ ties the experiments together, without treating them as flight models.
 Then run the [shared position-fix replay](12-one-position-fix-replay.md)
 to compare prior errors and uncertainty with regular and missing fixes.
 The [phase innovation dashboard](13-innovations-by-phase.md) separates
-truth-based prior error from actual measurement innovations.
+truth-based prior error from actual measurement innovations. The
+[statistical consistency lab](14-four-questions-of-consistency.md) adds
+clock-aware lag one, prior coverage, and independent-trial intervals.
+[What persists?](15-what-persists.md) compares holding acceleration with
+holding a physical coefficient and derives the resulting process covariance.
+It is the worked follow-on to the [Shuttle launch-to-landing study](11-a-receiver-on-a-shuttle.md#follow-on-what-persists-from-launch-to-landing).
+[One clock, three regimes](16-one-clock-three-regimes.md) runs the extended
+bench with shared fixes, carried state, and an explicit reset control.
+[Friendship 7: what the next fix can tell us](17-mercury-coast.md) uses the
+Mercury narrative to compare gravity-only coast against CWCV and CWCA.
+[When a good innovation score hides a bad prediction](18-mercury-consistency.md)
+compares NIS and position NEES over a grid of coast scenarios.
+The [Mercury engineering view](mercury-engineering.md) adds epoch diagnostics,
+phase coverage, and a larger crossed scenario grid.
+[Scalar and vector gains](19-scalar-and-vector-gains.md) tests which added
+coefficients improve held-out prediction on a three-axis bench.
+[Nonlinear stiffness](20-nonlinear-process-covariance.md) derives the local
+SDE, transition, and accumulated covariance on a nonlinear spring bench.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
@@ -50,7 +67,7 @@ truth-based prior error from actual measurement innovations.
 | Multiple models | Mixture moments and finite-state intuition | IMM, deterministic switching, and parallel estimators |
 | Particle methods | Likelihood weights and zero evidence | Propagation, systematic resampling, and density estimates |
 | Batch initialization | Whitened residuals and rank | Irregular multi-epoch fits and derivative verification |
-| Verification | Analytic fixtures and reproducible plots | Cross-backend tolerances and statistical calibration |
+| Verification | Analytic fixtures, reproducible plots, and trial-based uncertainty diagnostics | Cross-backend tolerances and calibration under an exact simulated model |
 
 ## Research backlog
 

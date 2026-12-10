@@ -2,7 +2,7 @@
 
 > Type: reference
 > Status: needs-review
-> Updated: 2026-12-09
+> Updated: 2026-12-10
 > Tags: state-estimation, process-models, gps, aerospace-history
 
 [Series index](readme.md) · [Process-model derivations](10-three-process-models.md)
@@ -94,6 +94,43 @@ observation arrived. Report a prior position error only where there is
 a reference from the same time and frame. The [bench
 dashboard](13-innovations-by-phase.md) shows those distinctions on its
 own synthetic data.
+
+## Follow-on: what persists from launch to landing?
+
+The [continuous bench replay](16-one-clock-three-regimes.md) runs all three
+bench regimes on one clock, with shared fixes and a reset control. It is
+an executable comparison for the process-model lesson, not a Shuttle
+trajectory replay.
+
+[Chapter 15, Beyond Constant Acceleration](15-what-persists.md), is the
+worked follow-on to this case study. Read it after the process-noise
+derivation and the consistency lab. Its question applies across the
+mission narrative: when the operating conditions change, what should
+remain the same in the *model*?
+
+| Mission window | Question to carry into the follow-on | Runnable teaching analogue |
+| --- | --- | --- |
+| Pad and powered ascent | Which changes belong to a known drive, and which remain unexplained after accounting for it? | [Driven lab stage](10-three-process-models.md#a-driven-stage-constant-commanded-acceleration) |
+| Orbital coast | If the expected path curves without a disturbance, would a straight-line baseline just explain away curvature as noise? | [Curved drift with noise turned off](08-dynamics-and-noise.md#civilian-orbit-nonlinear-drift-even-with-noise-turned-off) |
+| Atmospheric return | If an effective coefficient persists but the environment changes, why should acceleration and its uncertainty change? | [Changing gain on the test rail](15-what-persists.md#match-once-then-change-the-experiment) |
+| Touchdown and rollout | Which comparisons end when contact changes the physical assumptions? | [Carried state versus independent windows](13-innovations-by-phase.md#a-joined-display-is-not-a-continuous-run) |
+
+On the rail, two models agree at one gain. When the gain doubles, the
+coefficient model's *added* position variance quadruples while CWCA's
+stays flat. That result comes from an exact bench calculation. It
+illustrates the modeling question for return; it is not an estimate of
+Shuttle uncertainty. The scalar and vector coefficients in Chapter 15
+are examples of alternate state choices, not evidence that one set of
+states describes the mission from pad to wheel stop.
+
+Keep three pieces of evidence distinct in the write-up: NASA's historical
+milestones, the continuous synthetic bench replay, and the standalone
+rail calculation. For the replay, compare estimates on the same fixes
+and gaps: score prior error and coverage where reference values exist,
+and score innovations only where fixes arrive. Use
+[Chapter 14](14-four-questions-of-consistency.md) to check residual
+structure without bridging missing samples or resets. This draft has no
+launch-to-landing reference or flight innovation results.
 
 ## What remains the same
 

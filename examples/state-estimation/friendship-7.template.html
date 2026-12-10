@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friendship 7 | Engineering study</title>
+<style>
+:root{color-scheme:dark;--bg:#07121d;--panel:#101e2a;--ink:#f0f6f8;--muted:#b1c4cf;--line:#2a4251;--gold:#ffd285;--mint:#8ee6ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(18px,4vw,50px)}h1,h2,p{margin:0}h1{font-size:clamp(38px,8vw,76px);line-height:1.02;letter-spacing:-.05em}
+h2{font-size:clamp(22px,4vw,32px);line-height:1.15}.eyebrow,.badge{font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:var(--mint)}.lead{max-width:65ch;margin-top:12px;color:var(--muted)}
+.fact{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;margin:18px 0 26px;color:var(--gold);font:14px ui-monospace,monospace}.fact a,a{color:var(--mint)}
+.deck{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:14px}.panel{margin-bottom:14px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}canvas{display:block;width:100%;height:auto}.inner{padding:21px}.stack{display:grid;gap:15px}.readout{background:#0a1722;border-radius:10px;padding:12px;color:var(--muted)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px}.nav button,button{border:1px solid #466273;border-radius:9px;background:#182c39;color:var(--ink);font:inherit;padding:9px 12px;min-height:44px;cursor:pointer}.nav button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#362a1e}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:0 14px 14px;color:var(--muted)}input[type=range]{accent-color:var(--gold);width:min(155px,34vw)}.small{color:var(--muted);font-size:.89rem}.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.84rem;padding:0 14px 12px}
+
+
+.phase-grid,.plot-grid{display:grid;gap:10px}.phase-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.phase-grid article,figure{padding:12px;background:#0a1722;border-radius:10px}
+.phase-grid h2{font-size:1rem}.phase-grid p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.plot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0}figcaption{font-weight:650;margin-bottom:4px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.score-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.score-cards article{background:#0a1722;border-radius:10px;padding:14px;font-variant-numeric:tabular-nums}
+.score-cards h3,.score-cards dl,.score-cards dd{margin:0}.score-cards dt{color:var(--muted);font-size:.84rem;margin-top:10px}
+select{border:1px solid #466273;border-radius:8px;padding:6px;min-height:44px;font:inherit}
+
+@media(max-width:730px){.deck{grid-template-columns:1fr}.inner{padding:17px}.score-cards,.phase-grid,.plot-grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header>
+<p class="eyebrow">State estimation · engineering study</p>
+<h1>Friendship 7</h1>
+<p class="lead">Mission phase coverage and synthetic orbital-coast estimator diagnostics. No historical telemetry is used in the scored experiment.</p>
+<p class="fact"><span>20 FEB 1962</span><span>JOHN GLENN</span><span>3 ORBITS</span><span>4 H 55 M 23 S</span><a href="https://www.nasa.gov/mission/mercury-atlas-6-friendship-7/">NASA mission record</a></p>
+</header>
+<section class="panel inner stack" aria-label="Mission phase coverage">
+  <p class="badge">Phase coverage · synthetic engineering study</p>
+  <div class="phase-grid">
+    <article><h2>01 · Launch</h2><p>Pad to orbital insertion. Schematic only. No scored prediction, covariance, or innovation data.</p></article>
+    <article><h2>02 · Orbital coast</h2><p>Three consecutive synthetic laps. Common 3D position fixes, predictions, covariance, and consistency metrics.</p></article>
+    <article><h2>03 · Return and recovery</h2><p>From departure from orbit to Atlantic splashdown. Schematic only. No scored prediction or covariance data.</p></article>
+  </div>
+</section>
+<section id="lab" class="panel inner stack" aria-labelledby="lab-title">
+<p class="badge">Scored simulation · already-orbiting fictional satellite</p>
+<h2 id="lab-title">Orbital-coast results</h2>
+<p class="small">Choose a precomputed scenario, then look at an entire coast or one lap. All models see the same 3D readings within each trial; none resets between laps.</p>
+<div class="tools" style="padding:0">
+<label>Orbit <select id="ecc"><option value="0.04">e = 0.040</option><option value="0.005">e = 0.005</option><option value="0.065">e = 0.065</option></select></label>
+<label>Readout σ <select id="sigma"><option value="1">1.0 km</option><option value="0.3">0.3 km</option><option value="3">3.0 km</option></select></label>
+<label>Fixes <select id="schedule"><option value="gaps">Two outages</option><option value="regular">Regular</option><option value="later">Outages shifted later</option></select></label>
+<label>Window <select id="window"><option value="all">All laps</option><option>lap 1</option><option>lap 2</option><option>lap 3</option></select></label>
+</div>
+<p id="counts" class="small" aria-live="polite"></p>
+<div class="chart-legend" aria-label="Plot legends">
+<span style="color:#b0d4ff">━ CWCV</span><span style="color:#ffc889">━ CWCA</span>
+<span style="color:#8ee6ce">━ Gravity only</span><span>Shaded: no fix</span><span>Dashed: lap boundary or consistency reference</span>
+</div>
+<div class="plot-grid" id="plot-grid">
+<figure><figcaption>Prior position RMSE (km)</figcaption><canvas id="rmse" width="640" height="290" aria-label="Prior position RMSE in kilometers over time"></canvas></figure>
+<figure><figcaption>Reported RMS position spread (km)</figcaption><canvas id="spread" width="640" height="290" aria-label="Reported RMS position spread in kilometers over time"></canvas></figure>
+<figure><figcaption>Mean NIS per dimension</figcaption><canvas id="nis" width="640" height="290" aria-label="Mean NIS per observed dimension over time"></canvas></figure>
+<figure><figcaption>Mean prior position NEES per dimension</figcaption><canvas id="nees" width="640" height="290" aria-label="Mean prior position NEES per dimension over time"></canvas></figure>
+</div>
+<p class="small">All plots share an elapsed coast clock. Vertical axes are logarithmic and paired: error with reported spread, NIS with NEES. Scale is held fixed when changing laps within a preset and recalculated when changing presets. The horizontal reference is 1 on the consistency plots. No NIS line crosses an outage. CSV export includes the 90th-percentile error radius as well.</p>
+<div class="score-cards" id="results" aria-label="Orbital replay scores"></div>
+<p class="small">Intervals are 95% bootstrap intervals across whole-trial means, conditional on this synthetic path. NIS scores only retained fixes. Position NEES uses the 3D position error and its marginal prior covariance; it includes predictions made in gaps. Both are divided by three, so one is the idealized reference value, not a pass/fail rule.</p>
+</section>
+<section id="switch" class="panel inner stack" aria-labelledby="switch-title">
+<p class="badge">Separate experiment · laboratory thermostat</p>
+<h2 id="switch-title">Sensitivity to switch timing</h2>
+<p class="small">A heater switches off at sample 24. Two filters see the same noisy temperature readings: one expects the switch at 24, the other at the selected offset. The vertical rule is the true switch. This does not simulate the capsule’s launch, booster, or entry.</p>
+<div class="tools" style="padding:0">
+<label>Heating <input id="heating" type="range" min="1" max="10" value="5"> <output id="heating-value"></output></label>
+<label>Timing offset <input id="offset" type="range" min="-7" max="7" value="4"> <output id="offset-value"></output></label>
+<label><input id="outage" type="checkbox"> Gap at switch</label>
+</div>
+<canvas id="switch-plot" width="1000" height="290" aria-label="Signed standardized innovation. Cyan is the on-time predictor and orange is the shifted predictor."></canvas>
+<p id="switch-score" class="readout" aria-live="polite"></p>
+<p class="small">For scalar observations, the square of each plotted point is its NIS. The shaded band marks missing readings, not zero error. In the coast experiment, the analogous diagnostic comes from a 3D position update.</p>
+</section>
+<details class="panel inner"><summary>Mission phase schematic</summary>
+<div class="deck">
+<section class="panel" aria-label="Interactive three-dimensional mission schematic">
+<canvas id="globe" width="780" height="540" aria-label="Rotatable three-dimensional schematic of launch, three orbital laps, return and splashdown"></canvas>
+<div class="legend"><span style="color:#ffd285">━ Selected scene</span><span style="color:#8ee6ce">· Fictional position fix</span><span>Dashed: far side</span></div>
+<nav class="nav" aria-label="Mission chapters" id="nav">
+<button type="button" data-stage="0">Launch</button><button type="button" data-stage="1">Orbit 1</button><button type="button" data-stage="2">Orbit 2</button><button type="button" data-stage="3">Orbit 3</button><button type="button" data-stage="4">Return</button>
+</nav>
+<div class="tools">
+<label>Rotate <input id="view" type="range" min="-180" max="180" value="-21" aria-label="Rotate globe"></label>
+<label><input id="show" type="checkbox" checked> Show fixes</label>
+</div>
+</section>
+<section class="panel inner stack" aria-label="Current scene" aria-live="polite">
+<p class="badge" id="eyebrow"></p><h2 id="scene"></h2><p id="narrative"></p>
+<p class="readout" id="evidence"></p><p class="small"><a href="#lab">Open the coast comparison</a> · <a href="#switch">Open the switch lesson</a></p>
+<p class="small">The globe is an illustration, not a ground track. Heights and noise are exaggerated, and phase lengths on the globe do not represent elapsed time. The GPS-like dots are fictional; they are not a Mercury instrument or telemetry.</p>
+</section>
+</div>
+</details>
+</main>
+<script>
+"use strict";
+const scenes=[
+  ["01 / Launch","The first readings","From the capsule, the outside world is moving quickly. A position fix tells us where we probably are, not how acceleration will change between fixes.","Narrative only. No ascent dynamics or filter scores."],
+  ["02 / Orbit 1","The horizon keeps turning","A straight-line prediction misses a simple fact: the path curves. Compare a predictor that models gravity with predictors that extrapolate recent motion.","Runnable lesson: all three predictors see exactly the same position fixes."],
+  ["03 / Orbit 2","A fix goes missing","The predictions keep moving even when no measurement arrives. The clean reference can tell us how far they drifted; the fictional receiver cannot.","Runnable lesson: turn gaps on and off. Noise draws at retained observations stay the same."],
+  ["04 / Orbit 3","The next fix tells a story","Compare the next residual with the uncertainty the model assigned. A small standardized residual does not necessarily mean a small position error.","Runnable lesson: state and covariance are carried through all three laps."],
+  ["05 / Return","The Atlantic fills the window","The capsule is no longer on a repeating path. The story closes at splashdown, where the orbit lesson stops being a useful description of motion.","Narrative only. No entry dynamics, parachute model, or filter scores."]
+];
+const $=id=>document.getElementById(id), TAU=2*Math.PI;
+const coastData=/* COAST_DATA */[];
+let stage=1;
+function ring(angle,r=1.24){
+  return [r*Math.cos(angle),r*Math.sin(angle)*.82,r*Math.sin(angle)*.57236352];
+}
+function schematic(scene,u){
+  if(scene===0) return ring(-.65+.93*u,1+.24*u);
+  if(scene===4) return ring(.85+1.12*u,1.30-.30*u);
+  return ring(.28+(scene-1)*.19+(TAU+.19)*u,1.24+(scene-1+u)*.02);
+}
+function fixedRng(seed){
+  let state=seed>>>0;
+  return ()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return (state+.5)/4294967296;};
+}
+function gaussian(next){return Math.sqrt(-2*Math.log(next()))*Math.cos(TAU*next());}
+function section(scene){
+  const angle=Number($("view").value)*Math.PI/180, points=Array.from({length:181},(_,i)=>schematic(scene,i/180));
+  const project=([x,y,z])=>{
+    const a=x*Math.cos(angle)+z*Math.sin(angle), b=-x*Math.sin(angle)+z*Math.cos(angle);
+    const c=.92*y-.392*b, d=.392*y+.92*b;
+    return [390+177*a,269-177*c,d];
+  };
+  const c=$("globe").getContext("2d");
+  c.fillStyle="#081522";c.fillRect(0,0,780,540);
+  const bg=c.createRadialGradient(365,235,50,390,270,490);
+  bg.addColorStop(0,"#163b50");bg.addColorStop(1,"#07121d");c.fillStyle=bg;c.fillRect(0,0,780,540);
+  const stars=fixedRng(1962);
+  for(let i=0;i<95;i++){const x=780*stars(),y=540*stars(),r=.4+stars();c.fillStyle="#8eaeb981";c.fillRect(x,y,r,r);}
+  const g=c.createRadialGradient(303,172,12,390,269,190);
+  g.addColorStop(0,"#235773");g.addColorStop(1,"#0c2539");
+  c.beginPath(); c.arc(390,269,177,0,TAU);c.fillStyle=g;c.fill(); c.strokeStyle="#5494ad";c.lineWidth=2;c.stroke();
+  function path(list, front, color, width, dash=[]){
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();
+    const p=list.map(project);
+    for(let i=1;i<p.length;i++){
+      const a=p[i-1],b=p[i];
+      if(((a[2]+b[2])/2>=0)!==front)continue;
+      c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);
+    }
+    c.stroke();c.setLineDash([]);
+  }
+  for(let lon=0;lon<12;lon++){
+    path(Array.from({length:73},(_,i)=>{const a=i*Math.PI/72-Math.PI/2,b=lon*TAU/12;return [Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)];}),true,"#6facb745",1);
+  }
+  for(let lat=-3;lat<=3;lat++){
+    path(Array.from({length:145},(_,i)=>{const a=lat*Math.PI/10,b=i*TAU/144;return [Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)];}),true,"#6facb745",1);
+  }
+  for(let other=0;other<5;other++){
+    if(other===scene)continue;
+    const line=Array.from({length:151},(_,i)=>schematic(other,i/150));
+    path(line,false,"#98b6c326",1.6,[4,5]);path(line,true,"#b0d4ff58",1.8);
+  }
+  path(points,false,"#ffd285b0",3,[5,5]);path(points,true,"#ffd285",3.5);
+  if($("show").checked){
+    const random=fixedRng(2107);
+    for(let i=4;i<180;i+=7){
+      const [x,y,z]=project(points[i].map(v=>v+.037*gaussian(random)));
+      c.fillStyle=z<0?"#8ee6ce70":"#8ee6ce";c.beginPath();c.arc(x,y,3.1,0,TAU);c.fill();
+    }
+  }
+  for(const p of [points[0],points.at(-1)]){
+    const [x,y]=project(p);c.fillStyle="#fff4dc";c.beginPath();c.arc(x,y,3.6,0,TAU);c.fill();
+  }
+  c.fillStyle="#b1c4cf";c.font="600 16px system-ui";c.fillText("SCHEMATIC · NOT TO SCALE",23,510);
+}
+function setStage(n){
+  stage=n; $("eyebrow").textContent=scenes[n][0];$("scene").textContent=scenes[n][1];
+  $("narrative").textContent=scenes[n][2];$("evidence").textContent=scenes[n][3];
+  document.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.stage)===n)));
+  section(stage);
+}
+const seriesColors={"CWCV":"#b0d4ff", "CWCA":"#ffc889", "Gravity only":"#8ee6ce"};
+function plotTraces(id, tracks, key, domain, bounds, ratio){
+  const base=tracks[0].columns, times=base.elapsed_min, available=base.fix_present;
+  const [start,end]=domain, lo=times[start], hi=times[end-1], c=$(id).getContext("2d");
+  const left=68, right=617, top=20, bottom=224;
+  const x=t=>left+(t-lo)*(right-left)/(hi-lo);
+  const y=v=>bottom-(Math.log10(Math.max(v,10**bounds[0]))-bounds[0])*(bottom-top)/(bounds[1]-bounds[0]);
+  c.fillStyle="#0a1722";c.fillRect(0,0,640,290);
+  c.save();c.beginPath();c.rect(left,top,right-left,bottom-top);c.clip();
+  for(let i=start;i<end;i++){
+    if(available[i]) continue;
+    const width=x(times[1])-x(times[0]);c.fillStyle="#c6d0e84b";
+    c.fillRect(x(times[i])-width/2,top,width,bottom-top);
+  }
+  c.strokeStyle="#adbcd975";c.lineWidth=1;
+  const logStep=Math.max(1,Math.ceil((bounds[1]-bounds[0])/5));
+  for(let power=bounds[0];power<=bounds[1];power+=logStep){
+    const line=y(10**power);c.beginPath();c.moveTo(left,line);c.lineTo(right,line);c.stroke();
+  }
+  c.setLineDash([5,5]);c.strokeStyle="#d4e2ee";c.lineWidth=1;
+  function guide(x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+  if(ratio)guide(left,y(1),right,y(1));
+  for(const boundary of [times[89],times[179]])if(boundary>lo&&boundary<hi)guide(x(boundary),top,x(boundary),bottom);
+  c.setLineDash([]);
+  for(const track of tracks){
+    c.strokeStyle=seriesColors[track.model];c.lineWidth=2;c.beginPath();
+    let connected=false;
+    for(let i=start;i<end;i++){
+      const value=track.columns[key][i];
+      if(value===null){connected=false;continue;}
+      const px=x(times[i]),py=y(value);
+      if(connected)c.lineTo(px,py);else c.moveTo(px,py);
+      connected=true;
+    }
+    c.stroke();
+  }
+  c.restore();
+  c.font="16px ui-monospace,monospace";c.fillStyle="#edf4fb";c.textAlign="right";
+  for(let power=bounds[0];power<=bounds[1];power+=logStep)
+    c.fillText((10**power).toString(),left-8,y(10**power)+5);
+  c.textAlign="center";
+  for(let i=0;i<=5;i++){const t=lo+(hi-lo)*i/5;c.fillText(t.toFixed(0),x(t),249);}
+  c.fillText("Elapsed coast time (min)",(left+right)/2,278);
+}
+function charts(tracks,window){
+  if(tracks.length!==3)return;
+  const domain={all:[0,270],"lap 1":[0,90],"lap 2":[90,180],"lap 3":[180,270]}[window];
+  function bounds(keys,ratio){
+    const values=tracks.flatMap(r=>keys.flatMap(k=>r.columns[k])).filter(v=>v!==null&&v>0);
+    if(ratio)values.push(1);
+    const low=Math.floor(Math.log10(Math.min(...values))),high=Math.ceil(Math.log10(Math.max(...values)));
+    return [low,Math.max(low+1,high)];
+  }
+  const km=bounds(["rmse_km","reported_rms_km"],false);
+  const ratio=bounds(["mean_nis_per_dimension","mean_position_nees_per_dimension"],true);
+  plotTraces("rmse",tracks,"rmse_km",domain,km,false);
+  plotTraces("spread",tracks,"reported_rms_km",domain,km,false);
+  plotTraces("nis",tracks,"mean_nis_per_dimension",domain,ratio,true);
+  plotTraces("nees",tracks,"mean_position_nees_per_dimension",domain,ratio,true);
+}
+
+function coast(){
+  const applies=r=>r.eccentricity===Number($("ecc").value)&&r.sigma_km===Number($("sigma").value)&&r.schedule===$("schedule").value;
+  const chosen=(coastData.summaries??[]).filter(r=>applies(r)&&r.window===$("window").value);
+  charts((coastData.epochs??[]).filter(applies),$("window").value);
+  const datum=chosen[0];
+  if(!datum){$("counts").textContent="No results embedded. Regenerate the page from the study runner.";return;}
+  $("counts").textContent=datum.trials+" independent noise runs · "+datum.prediction_rows+" predictions and "+datum.fix_rows+" fixes per run";
+  const number=n=>n.toPrecision(3);
+  const interval=s=>s===null?"—":number(s.mean)+" ["+number(s.low)+", "+number(s.high)+"]";
+  $("results").replaceChildren(...chosen.map(row=>{
+    const card=document.createElement("article");
+    const title=document.createElement("h3");title.textContent=row.model;
+    const list=document.createElement("dl");
+    for(const [key,value] of [
+      ["Prior RMSE",number(row.position_rmse_km)+" km"],["Mean NIS / 3",interval(row.nis)],
+      ["Position NEES / 3",interval(row.nees)],["Gap-only position NEES / 3",interval(row.gap_nees)]
+    ]){
+      const label=document.createElement("dt"),reading=document.createElement("dd");
+      label.textContent=key;reading.textContent=value;list.append(label,reading);
+    }
+    card.append(title,list);return card;
+  }));
+}
+function heatReplay(level,offset,outage){
+  const rng=fixedRng(225),a=.91,sd=.35,r=sd**2,q=.006,sw=24;
+  let truth=0;
+  const states=[{mean:0,variance:.3},{mean:0,variance:.3}];
+  return Array.from({length:60},(_,i)=>{
+    truth=a*truth+(i<sw?level:0);
+    const fix=truth+sd*gaussian(rng);
+    const absent=outage&&i>=22&&i<=27;
+    const innovations=states.map((state,j)=>{
+      state.mean=a*state.mean+(i<sw+(j?offset:0)?level:0);
+      state.variance=a*a*state.variance+q;
+      if(absent)return null;
+      const v=state.variance+r,e=fix-state.mean;
+      state.mean+=state.variance*e/v;
+      state.variance*=r/v;
+      return e/Math.sqrt(v);
+    });
+    return {i,innovations};
+  });
+}
+function heatPlot(){
+  const level=Number($("heating").value)/5, offset=Number($("offset").value);
+  $("heating-value").value=level.toFixed(1)+" °C/sample";
+  $("offset-value").value=(offset>0?"+":"")+offset+" samples";
+  const rows=heatReplay(level,offset,$("outage").checked), colors=["#8ee6ce","#ffc889"];
+  const max=Math.max(2,...rows.flatMap(row=>row.innovations.filter(x=>x!==null).map(Math.abs)))*1.12;
+  const ctx=$("switch-plot").getContext("2d");ctx.fillStyle="#0a1722";ctx.fillRect(0,0,1000,290);
+  const x=i=>63+15.3*i,y=value=>135-94*value/max;
+  ctx.fillStyle="#d0dbeb44";
+  rows.forEach(({i,innovations})=>{if(innovations[0]===null)ctx.fillRect(x(i)-7.65,42,15.3,186);});
+  ctx.fillStyle="#b0c2d563";ctx.fillRect(x(24),38,1,201);ctx.fillRect(58,y(0),924,1);
+  ctx.font="18px system-ui";ctx.fillStyle="#e7eef3";ctx.fillText("Heater off",x(24)+8,29);
+  ctx.fillText("Signed standardized innovation",62,29);ctx.fillText("Sample",64,267);
+  [0,12,24,36,48,59].forEach(i=>ctx.fillText(String(i),x(i)-5,245));
+  [-max/2,0,max/2].forEach(value=>ctx.fillText(value.toFixed(1),8,y(value)+5));
+  rows.forEach(({i,innovations})=>innovations.forEach((value,j)=>{
+    if(value===null)return;
+    ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(x(i)+(j?2:-2),y(value),3.5,0,TAU);ctx.fill();
+  }));
+  const window=rows.slice(21,32).filter(row=>row.innovations[0]!==null);
+  const score=j=>window.reduce((a,row)=>a+row.innovations[j]**2,0)/window.length;
+  $("switch-score").textContent="Around the switch (samples 21–31, "+window.length+
+    " fixes): mean NIS "+score(0).toFixed(2)+" on time / "+score(1).toFixed(2)+" shifted.";
+}
+function boot(){
+  for(const b of document.querySelectorAll("[data-stage]"))b.addEventListener("click",()=>setStage(Number(b.dataset.stage)));
+  $("view").addEventListener("input",()=>section(stage));$("show").addEventListener("change",()=>section(stage));
+  for(const id of ["ecc","sigma","schedule","window"])$(id).addEventListener("change",coast);
+  for(const id of ["heating","offset","outage"])$(id).addEventListener("input",heatPlot);
+  setStage(1);coast();heatPlot();
+  if(new URLSearchParams(location.search).has("selftest")){
+    const check=(test,message)=>{if(!test)throw Error(message);};
+    for(const b of document.querySelectorAll("[data-stage]")){
+      b.click();check(b.getAttribute("aria-pressed")==="true","scene selector");
+    }
+    const before=$("results").textContent, firstPlot=$("nees").toDataURL();
+    for(const [id,v] of [["ecc","0.005"],["sigma","3"],["schedule","later"],["window","lap 2"]]){
+      const previous=$("results").textContent;
+      $(id).value=v;$(id).dispatchEvent(new Event("change"));
+      check(previous!==$("results").textContent,id+" changes results");
+    }
+    check(before!==$("results").textContent&&$("results").children.length===3,"complete result cards");
+    check(firstPlot!==$("nees").toDataURL(),"changing conditions redraws coast plot");
+    const off=$("switch-score").textContent; $("outage").click();
+    check(off!==$("switch-score").textContent&&$("switch-score").textContent.includes("5 fixes"),"switch gap");
+    const angle=$("globe").toDataURL();$("view").value="70";$("view").dispatchEvent(new Event("input"));
+    check(angle!==$("globe").toDataURL(),"globe rotation");
+    setStage(1);document.body.dataset.selftest="passed";
+  }
+}
+if(typeof module!=="undefined")module.exports={heatReplay,schematic,coastData};
+if(typeof document!=="undefined")boot();
+</script>
+</html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 415" role="img">
+<title>Same state size, different uncertainty</title><desc>One-second interval. Intensities match at gain 1 m/s².</desc>
+<rect width="940" height="415" rx="12" fill="#fff"/>
+<g font-family="system-ui,sans-serif" fill="#172033" font-size="14">
+<text x="34" y="39" font-size="25" font-weight="700">Same state size, different uncertainty</text>
+<text x="34" y="65">One-second interval. Intensities match at gain 1 m/s².</text>
+<path d="M102 316.00h556" stroke="#d7deeb"/>
+<text x="90" y="321.00" text-anchor="end">0</text>
+<text x="102.00" y="340" text-anchor="middle">0</text>
+<path d="M102 260.00h556" stroke="#d7deeb"/>
+<text x="90" y="265.00" text-anchor="end">0.054</text>
+<text x="241.00" y="340" text-anchor="middle">0.5</text>
+<path d="M102 204.00h556" stroke="#d7deeb"/>
+<text x="90" y="209.00" text-anchor="end">0.108</text>
+<text x="380.00" y="340" text-anchor="middle">1</text>
+<path d="M102 148.00h556" stroke="#d7deeb"/>
+<text x="90" y="153.00" text-anchor="end">0.162</text>
+<text x="519.00" y="340" text-anchor="middle">1.5</text>
+<path d="M102 92.00h556" stroke="#d7deeb"/>
+<text x="90" y="97.00" text-anchor="end">0.216</text>
+<text x="658.00" y="340" text-anchor="middle">2</text>
+<path d="M102 92v224h556" fill="none" stroke="#556179"/>
+<text x="380.0" y="380" text-anchor="middle">Bench gain (m/s² per unit coefficient)</text>
+<text transform="translate(34 204) rotate(-90)" text-anchor="middle">Added position variance (m²)</text>
+<polyline points="102.00,264.15 115.90,264.15 129.80,264.15 143.70,264.15 157.60,264.15 171.50,264.15 185.40,264.15 199.30,264.15 213.20,264.15 227.10,264.15 241.00,264.15 254.90,264.15 268.80,264.15 282.70,264.15 296.60,264.15 310.50,264.15 324.40,264.15 338.30,264.15 352.20,264.15 366.10,264.15 380.00,264.15 393.90,264.15 407.80,264.15 421.70,264.15 435.60,264.15 449.50,264.15 463.40,264.15 477.30,264.15 491.20,264.15 505.10,264.15 519.00,264.15 532.90,264.15 546.80,264.15 560.70,264.15 574.60,264.15 588.50,264.15 602.40,264.15 616.30,264.15 630.20,264.15 644.10,264.15 658.00,264.15" fill="none" stroke="#8d4a14" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M690 119h27" stroke="#8d4a14" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="728" y="124">Acceleration noise</text>
+<polyline points="102.00,316.00 115.90,315.87 129.80,315.48 143.70,314.83 157.60,313.93 171.50,312.76 185.40,311.33 199.30,309.65 213.20,307.70 227.10,305.50 241.00,303.04 254.90,300.31 268.80,297.33 282.70,294.09 296.60,290.59 310.50,286.83 324.40,282.81 338.30,278.54 352.20,274.00 366.10,269.20 380.00,264.15 393.90,258.83 407.80,253.26 421.70,247.43 435.60,241.33 449.50,234.98 463.40,228.37 477.30,221.50 491.20,214.37 505.10,206.98 519.00,199.33 532.90,191.43 546.80,183.26 560.70,174.83 574.60,166.15 588.50,157.20 602.40,148.00 616.30,138.54 630.20,128.81 644.10,118.83 658.00,108.59" fill="none" stroke="#2458a6" stroke-width="3"/>
+<path d="M690 153h27" stroke="#2458a6" stroke-width="3"/>
+<text x="728" y="158">Coefficient noise</text>
+</g></svg>

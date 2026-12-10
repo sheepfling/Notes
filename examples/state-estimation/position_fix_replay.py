@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import repeat
 from math import cos, exp, expm1, fsum, sin, sqrt
@@ -25,6 +26,7 @@ DRIVE = 0.35
 READOUT_SD = 0.30
 R = READOUT_SD**2
 Matrix = list[list[float]]
+StepModel = Callable[[Model, int, float], tuple[Matrix, Matrix, list[float]]]
 
 
 @dataclass(frozen=True)
@@ -97,6 +99,7 @@ def replay(
     start_step: int = 0,
     initial_position_m: float = 0.25,
     initial_position_variance_m2: float = 1.0,
+    step_model: StepModel = dynamics,
 ) -> tuple[Prediction, ...]:
     """Record priors before each fix; start_step is the absolute initial time index."""
     if start_step < 0 or initial_position_variance_m2 <= 0:
@@ -111,7 +114,7 @@ def replay(
             raise ValueError(
                 "this teaching replay requires a uniform clock with explicit missing rows"
             )
-        f, qmat, cmd = dynamics(model, k, q)
+        f, qmat, cmd = step_model(model, k, q)
         x = [cmd[i] + fsum(f[i][j] * x[j] for j in range(n)) for i in range(n)]
         fp = [
             [fsum(f[i][k] * p[k][j] for k in range(n)) for j in range(n)]
