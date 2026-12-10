@@ -49,6 +49,8 @@ It is the worked follow-on to the [Shuttle launch-to-landing study](11-a-receive
 bench with shared fixes, carried state, and an explicit reset control.
 [Friendship 7: what the next fix can tell us](17-mercury-coast.md) uses the
 Mercury narrative to compare gravity-only coast against CWCV and CWCA.
+[When a good innovation score hides a bad prediction](18-mercury-consistency.md)
+compares NIS and position NEES over a grid of coast scenarios.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |

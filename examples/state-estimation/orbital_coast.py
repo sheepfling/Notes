@@ -39,6 +39,7 @@ class Observations:
 @dataclass(frozen=True)
 class Trace:
     prior: Array
+    position_covariance: Array
     nis: Array
 
 
@@ -129,6 +130,7 @@ def replay(obs: Observations, model: Model, sigma: float, q: float) -> Trace:
         p[6:, 6:] = axes
     r = sigma**2 * axes
     prior = np.empty_like(obs.readings)
+    position_covariance = np.empty((len(obs.readings), 3, 3))
     nis = np.full(len(obs.readings), np.nan)
     for k, (z, available) in enumerate(zip(obs.readings, obs.available, strict=True)):
         if model == "Gravity only":
@@ -136,6 +138,7 @@ def replay(obs: Observations, model: Model, sigma: float, q: float) -> Trace:
         else:
             x, p = f @ x, f @ p @ f.T + noise
         prior[k] = x[:3]
+        position_covariance[k] = p[:3, :3]
         if not available:
             continue
         e, s = z - x[:3], p[:3, :3] + r
@@ -146,7 +149,7 @@ def replay(obs: Observations, model: Model, sigma: float, q: float) -> Trace:
         j[:, :3] -= gain
         p = j @ p @ j.T + gain @ r @ gain.T
         p = (p + p.T) / 2
-    return Trace(prior, nis)
+    return Trace(prior, position_covariance, nis)
 
 
 def intensities(times: Array) -> tuple[float, ...]:
