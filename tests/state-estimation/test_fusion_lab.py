@@ -53,8 +53,9 @@ def test_partial_measurement_and_incremental_qr() -> None:
 def test_duplicate_is_not_two_observations() -> None:
     z, h = np.array([10.0, 10.0]), np.ones((2, 1))
     assert information_fusion(z, h, np.eye(2)).covariance.item() == pytest.approx(0.5)
-    with pytest.raises(np.linalg.LinAlgError):
-        qr_information(z, h, np.ones((2, 2)))
+    for scale in (1.0, 2.0, 7.0):
+        with pytest.raises(np.linalg.LinAlgError, match="singular"):
+            qr_information(z, h, scale * np.ones((2, 2)))
     single = Estimate(z[:1], np.eye(1))
     for weight in (0.0, 0.5, 1.0):
         fused = covariance_intersection(single, single, weight)
@@ -88,6 +89,17 @@ def test_floating_point_skew_is_symmetrized_before_whitening() -> None:
     expected = from_factor(*qr_information(z, h, symmetric))
     np.testing.assert_allclose(result.mean, expected.mean)
     np.testing.assert_allclose(result.covariance, expected.covariance)
+
+
+def test_ci_accepts_a_multivariate_information_result() -> None:
+    design = np.array([[1.0, 0.0], [0.0, 1.0], [0.0, 1.0]])
+    values = np.array([10.0, 3.0, 5.0])
+    covariance = np.array([[4.0, 1.0, 0.0], [1.0, 2.0, 0.0], [0.0, 0.0, 1.0]])
+    first = information_fusion(values, design, covariance)
+    assert first.mean[1] == pytest.approx(13.0 / 3.0)
+    fused = covariance_intersection(first, first, 0.5)
+    np.testing.assert_allclose(fused.mean, first.mean)
+    np.testing.assert_allclose(fused.covariance, first.covariance)
 
 
 def test_conditioning_and_reproducible_outputs(tmp_path: Path) -> None:

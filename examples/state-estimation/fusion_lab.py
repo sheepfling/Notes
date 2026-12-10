@@ -38,12 +38,20 @@ def whiten(
     scale = np.sqrt(variances)
     # Check skew in dimensionless correlation units, before symmetrizing roundoff.
     normalized = (covariance / scale[:, None]) / scale[None, :]
+    roundoff = 64 * np.finfo(np.float64).eps
     if not np.isfinite(normalized).all() or np.any(
-        np.abs(normalized - normalized.T) > 64 * np.finfo(np.float64).eps
+        np.abs(normalized - normalized.T) > roundoff
     ):
         raise ValueError("covariance must be symmetric")
-    lower = np.linalg.cholesky(0.5 * covariance + 0.5 * covariance.T)
-    return np.linalg.solve(lower, design), np.linalg.solve(lower, values)
+    correlation = 0.5 * normalized + 0.5 * normalized.T
+    eigenvalues = np.linalg.eigvalsh(correlation)
+    if eigenvalues[0] <= roundoff * eigenvalues[-1]:
+        raise np.linalg.LinAlgError("covariance is numerically singular or indefinite")
+    lower = np.linalg.cholesky(correlation)
+    return (
+        np.linalg.solve(lower, design / scale[:, None]),
+        np.linalg.solve(lower, values / scale),
+    )
 
 
 def information_fusion(

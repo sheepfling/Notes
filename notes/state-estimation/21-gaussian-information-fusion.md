@@ -37,9 +37,10 @@ update, not a prediction step. There's no prior in this first example; a
 proper Gaussian prior would supply one extra quadratic.
 
 For the bench, $H_i=1$, so $Y=1+1/4=1.25$, $y=10+12/4=13$, and
-$\hat x=13/1.25=10.4$. The variance is $0.8\,\mathrm{m}^2$. The code's
-top-left block accumulation is a shortcut for $H_i$ selecting a leading
-subset of the state; it isn't valid for arbitrary coordinate layouts.
+$\hat x=13/1.25=10.4$. The variance is $0.8\,\mathrm{m}^2$. Top-left block
+accumulation is a shortcut when $H_i$ selects a leading subset. The lab
+uses $H_i$ explicitly, so a reading can select any coordinate or linear
+combination of coordinates.
 For example, with state $(p,v)$ a position-only instrument uses $H=[1,0]$.
 It can still move the velocity estimate if the existing covariance couples
 position and velocity. In the runnable example, adding a 12 m position
@@ -157,8 +158,9 @@ python -m pytest tests/state-estimation/test_fusion_lab.py
 ```
 
 The [lab](../../examples/state-estimation/fusion_lab.py) writes an analytic
-CSV and the SVG above. Its SPD and rank checks intentionally reject singular
-or underdetermined examples rather than adding jitter. Try changing the
+CSV and the SVG above. The solver checks the covariance in dimensionless correlation units before
+Cholesky, rejecting eigenvalues at or below a small numerical rank tolerance.
+It also rejects underdetermined designs rather than adding jitter. Try changing the
 cross-covariance in the first fixture: can you predict both weights before
 running it? Then remove the joint covariance and see how far the independence
 assumption moves the result. Finally, compare the incremental QR factor
