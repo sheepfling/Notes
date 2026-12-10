@@ -51,6 +51,8 @@ bench with shared fixes, carried state, and an explicit reset control.
 Mercury narrative to compare gravity-only coast against CWCV and CWCA.
 [When a good innovation score hides a bad prediction](18-mercury-consistency.md)
 compares NIS and position NEES over a grid of coast scenarios.
+The [Mercury engineering view](mercury-engineering.md) adds epoch diagnostics,
+phase coverage, and a larger crossed scenario grid.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |

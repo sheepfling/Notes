@@ -44,3 +44,21 @@ def test_small_grid_treats_missing_fixes_differently_from_missing_truth() -> Non
         for metric in (row["nis"], row["nees"]):
             assert 0 <= metric["low"] <= metric["high"]
     assert len(result["trials"]) == 72
+
+
+def test_epoch_export_preserves_gap_and_physical_units() -> None:
+    from mercury_monte_carlo import epoch_metrics
+    from orbital_coast import LENGTH_KM
+
+    error = np.zeros((3, 2, 3))
+    error[:, :, 0] = 1 / LENGTH_KM
+    covariance = np.repeat((np.eye(3) / LENGTH_KM**2)[None, None], 3, axis=0)
+    covariance = np.repeat(covariance, 2, axis=1)
+    nis = np.tile([1.5, np.nan], (3, 1))
+    nees = np.tile([2.0, 3.0], (3, 1))
+    columns = epoch_metrics(error, covariance, nis, nees, np.array([True, False]))
+    assert columns["rmse_km"] == pytest.approx([1, 1])
+    assert columns["p90_error_km"] == pytest.approx([1, 1])
+    assert columns["reported_rms_km"] == pytest.approx([np.sqrt(3)] * 2)
+    assert columns["mean_nis_per_dimension"] == [1.5, None]
+    assert columns["mean_position_nees_per_dimension"] == [2, 3]

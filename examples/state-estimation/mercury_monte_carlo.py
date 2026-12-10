@@ -16,6 +16,7 @@ from orbital_coast import (
     LENGTH_KM,
     MODELS,
     STEPS,
+    TIME_S,
     intensities,
     observe,
     reference,
@@ -23,7 +24,9 @@ from orbital_coast import (
 )
 
 Array = NDArray[np.float64]
-CASES: Final = tuple(product((0.005, 0.04), (1.0, 3.0), ("regular", "gaps", "later")))
+CASES: Final = tuple(
+    product((0.005, 0.04, 0.065), (0.3, 1.0, 3.0), ("regular", "gaps", "later"))
+)
 WINDOWS: Final = (
     ("all", slice(None)),
     ("lap 1", slice(0, 90)),
@@ -45,6 +48,30 @@ def summarize(trial_means: Array, indices: NDArray[np.int64]) -> dict[str, float
     return {"mean": float(trial_means.mean()), "low": float(low), "high": float(high)}
 
 
+def epoch_metrics(
+    error: Array, covariances: Array, nis: Array, nees: Array, mask: NDArray[np.bool_]
+) -> dict[str, list[object]]:
+    """Across-trial statistics at each coast epoch; missing NIS stays null."""
+    error_km = np.linalg.norm(error, axis=-1) * LENGTH_KM
+    return {
+        "elapsed_min": (
+            np.arange(1, len(mask) + 1, dtype=float) * DT * TIME_S / 60
+        ).tolist(),
+        "fix_present": mask.tolist(),
+        "rmse_km": np.sqrt(np.mean(error_km**2, axis=0)).tolist(),
+        "p90_error_km": np.quantile(error_km, 0.9, axis=0).tolist(),
+        "reported_rms_km": (
+            np.sqrt(np.mean(np.trace(covariances, axis1=-2, axis2=-1), axis=0))
+            * LENGTH_KM
+        ).tolist(),
+        "mean_nis_per_dimension": [
+            float(nis[:, k].mean()) if present else None
+            for k, present in enumerate(mask)
+        ],
+        "mean_position_nees_per_dimension": nees.mean(axis=0).tolist(),
+    }
+
+
 def run(
     trials: int,
     *,
@@ -55,6 +82,7 @@ def run(
     indices = np.random.default_rng(20_003).integers(0, trials, size=(2000, trials))
     rows: list[dict[str, object]] = []
     trial_rows: list[dict[str, object]] = []
+    epoch_groups: list[dict[str, object]] = []
     for eccentricity, sigma_km, schedule in cases:
         positions = reference(times, eccentricity)
         sigma = sigma_km / LENGTH_KM
@@ -75,6 +103,15 @@ def run(
             covariances = np.stack([trace.position_covariance for trace in traces])
             nis = np.stack([trace.nis for trace in traces]) / 3
             nees = position_nees(error, covariances) / 3
+            epoch_groups.append(
+                {
+                    "eccentricity": eccentricity,
+                    "sigma_km": sigma_km,
+                    "schedule": schedule,
+                    "model": model,
+                    "columns": epoch_metrics(error, covariances, nis, nees, mask),
+                }
+            )
             for window, segment in WINDOWS:
                 has_fix = mask[segment]
                 if not has_fix.any():
@@ -123,13 +160,13 @@ def run(
                             "position_mse_km2": float(r2_mean),
                         }
                     )
-    return {"summaries": rows, "trials": trial_rows}
+    return {"summaries": rows, "trials": trial_rows, "epochs": epoch_groups}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--trials", type=int, default=32)
+    parser.add_argument("--trials", type=int, default=64)
     parser.add_argument(
         "--template", type=Path, help="embed results in the offline companion"
     )
@@ -138,7 +175,11 @@ def main() -> None:
         parser.error("use 8..256 independent readout trials per case")
     result = run(args.trials)
     args.out.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(result["summaries"], separators=(",", ":"), allow_nan=False)
+    payload = json.dumps(
+        {"summaries": result["summaries"], "epochs": result["epochs"]},
+        separators=(",", ":"),
+        allow_nan=False,
+    )
     (args.out / "coast-scenario-data.json").write_text(payload + "\n", encoding="utf-8")
     if args.template is not None:
         source = args.template.read_text(encoding="utf-8")
@@ -149,6 +190,17 @@ def main() -> None:
             source.replace(marker, payload.replace("<", "\\u003c")),
             encoding="utf-8",
         )
+    epochs = result["epochs"]
+    assert isinstance(epochs, list)
+    with (args.out / "coast-epochs.csv").open("w", newline="", encoding="utf-8") as fp:
+        writer = csv.writer(fp)
+        for group_index, group in enumerate(epochs):
+            columns = group["columns"]
+            keys = tuple(key for key in group if key != "columns")
+            if group_index == 0:
+                writer.writerow((*keys, *columns))
+            for values in zip(*columns.values(), strict=True):
+                writer.writerow((*(group[key] for key in keys), *values))
     rows = result["trials"]
     assert isinstance(rows, list)
     with (args.out / "coast-trials.csv").open("w", newline="", encoding="utf-8") as fp:
