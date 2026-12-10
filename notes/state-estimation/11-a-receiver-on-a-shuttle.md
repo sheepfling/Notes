@@ -97,6 +97,11 @@ own synthetic data.
 
 ## Follow-on: what persists from launch to landing?
 
+The [continuous bench replay](16-one-clock-three-regimes.md) runs all three
+bench regimes on one clock, with shared fixes and a reset control. It is
+an executable comparison for the process-model lesson, not a Shuttle
+trajectory replay.
+
 [Chapter 15, Beyond Constant Acceleration](15-what-persists.md), is the
 worked follow-on to this case study. Read it after the process-noise
 derivation and the consistency lab. Its question applies across the
