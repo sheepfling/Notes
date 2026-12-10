@@ -102,6 +102,19 @@ def test_ci_accepts_a_multivariate_information_result() -> None:
     np.testing.assert_allclose(fused.covariance, first.covariance)
 
 
+def test_ci_accepts_moderately_ill_conditioned_normal_output() -> None:
+    rng = np.random.default_rng(2)
+    left, _ = np.linalg.qr(rng.normal(size=(6, 4)))
+    right, _ = np.linalg.qr(rng.normal(size=(4, 4)))
+    design = (left * np.geomspace(1.0, 1e-3, 4)) @ right
+    values = design @ np.arange(4.0)
+    estimate = information_fusion(values, design, np.eye(6))
+    np.testing.assert_array_equal(estimate.covariance, estimate.covariance.T)
+    result = covariance_intersection(estimate, estimate, 0.5)
+    np.testing.assert_allclose(result.mean, estimate.mean, atol=1e-9)
+    np.testing.assert_allclose(result.covariance, estimate.covariance, rtol=1e-9)
+
+
 def test_conditioning_and_reproducible_outputs(tmp_path: Path) -> None:
     condition, _, qr_error = conditioning_demo(1e-9)
     assert condition > 1e9

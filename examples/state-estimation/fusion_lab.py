@@ -62,10 +62,10 @@ def information_fusion(
     if np.linalg.matrix_rank(a) != a.shape[1]:
         raise ValueError("observations do not identify every coordinate")
     precision = a.T @ a
-    return Estimate(
-        np.linalg.solve(precision, a.T @ b),
-        np.linalg.solve(precision, np.eye(a.shape[1])),
-    )
+    estimated_covariance = np.linalg.solve(precision, np.eye(a.shape[1]))
+    # A general solve can add skew even when the input precision is symmetric.
+    estimated_covariance = 0.5 * estimated_covariance + 0.5 * estimated_covariance.T
+    return Estimate(np.linalg.solve(precision, a.T @ b), estimated_covariance)
 
 
 def qr_information(
