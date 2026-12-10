@@ -55,6 +55,8 @@ The [Mercury engineering view](mercury-engineering.md) adds epoch diagnostics,
 phase coverage, and a larger crossed scenario grid.
 [Scalar and vector gains](19-scalar-and-vector-gains.md) tests which added
 coefficients improve held-out prediction on a three-axis bench.
+[Nonlinear stiffness](20-nonlinear-process-covariance.md) derives the local
+SDE, transition, and accumulated covariance on a nonlinear spring bench.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
