@@ -130,6 +130,20 @@ def test_normal_rhs_overflow_is_not_a_valid_estimate() -> None:
         information_fusion(np.array([1e308]), np.array([[2.0]]), np.eye(1))
 
 
+def test_materialization_and_whitening_share_a_covariance_tolerance() -> None:
+    factor = np.array([[1.0, 1.0], [0.0, 1e-7]])
+    with pytest.raises(np.linalg.LinAlgError, match="estimate covariance"):
+        from_factor(factor, np.ones(2))
+
+
+def test_qr_rejects_nonfinite_information_vectors() -> None:
+    with pytest.raises(np.linalg.LinAlgError, match="QR information"):
+        qr_information(np.full(2, 1.5e308), np.ones((2, 1)), np.eye(2))
+    with pytest.raises(np.linalg.LinAlgError, match="QR information"):
+        update_factor(np.ones((1, 1)), np.array([1.5e308]), np.array([1.5e308]),
+                      np.ones((1, 1)), np.eye(1))
+
+
 def test_conditioning_and_reproducible_outputs(tmp_path: Path) -> None:
     condition, normal_error, qr_error = conditioning_demo(1e-9)
     assert condition > 1e9

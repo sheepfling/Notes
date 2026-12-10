@@ -32,40 +32,53 @@ def whiten(
         raise ValueError("expected z of size m, H of shape (m,n), and C of shape (m,m)")
     if not all(np.isfinite(a).all() for a in (values, design, covariance)):
         raise ValueError("inputs must be finite")
+    scale, correlation = _correlation(covariance)
+    lower = np.linalg.cholesky(correlation)
+    with np.errstate(over="ignore", invalid="ignore"):
+        a = np.linalg.solve(lower, design / scale[:, None])
+        b = np.linalg.solve(lower, values / scale)
+    if not np.isfinite(a).all() or not np.isfinite(b).all():
+        raise np.linalg.LinAlgError("whitened observations are not finite")
+    return a, b
+
+
+def _correlation(covariance: FloatArray) -> tuple[FloatArray, FloatArray]:
     variances = np.diag(covariance)
     if np.any(variances <= 0.0):
         raise np.linalg.LinAlgError("covariance must be positive definite")
     scale = np.sqrt(variances)
     # Check skew in dimensionless correlation units, before symmetrizing roundoff.
-    normalized = (covariance / scale[:, None]) / scale[None, :]
+    with np.errstate(over="ignore", invalid="ignore"):
+        normalized = (covariance / scale[:, None]) / scale[None, :]
     roundoff = 64 * np.finfo(np.float64).eps
     if not np.isfinite(normalized).all() or np.any(
         np.abs(normalized - normalized.T) > roundoff
     ):
-        raise ValueError("covariance must be symmetric")
+        raise ValueError("covariance must be symmetric and numerically representable")
     correlation = 0.5 * normalized + 0.5 * normalized.T
     eigenvalues = np.linalg.eigvalsh(correlation)
     if eigenvalues[0] <= roundoff * eigenvalues[-1]:
         raise np.linalg.LinAlgError("covariance is numerically singular or indefinite")
-    lower = np.linalg.cholesky(correlation)
-    return (
-        np.linalg.solve(lower, design / scale[:, None]),
-        np.linalg.solve(lower, values / scale),
-    )
+    return scale, correlation
 
 
 def _checked_estimate(mean: FloatArray, covariance: FloatArray) -> Estimate:
     if not np.isfinite(mean).all() or not np.isfinite(covariance).all():
         raise np.linalg.LinAlgError("estimate is not finite")
-    diagonal = np.diag(covariance)
-    if np.any(diagonal <= 0):
-        raise np.linalg.LinAlgError("estimate covariance is not positive definite")
-    scale = np.sqrt(diagonal)
-    normalized = (covariance / scale[:, None]) / scale[None, :]
-    eigenvalues = np.linalg.eigvalsh(0.5 * normalized + 0.5 * normalized.T)
-    if eigenvalues[0] <= mean.size * np.finfo(np.float64).eps * eigenvalues[-1]:
-        raise np.linalg.LinAlgError("estimate covariance lost numerical positive definiteness")
+    try:
+        _correlation(covariance)
+    except (ValueError, np.linalg.LinAlgError) as error:
+        raise np.linalg.LinAlgError("estimate covariance is not numerically positive definite") from error
     return Estimate(mean, covariance)
+
+
+def _factor(a: FloatArray, b: FloatArray) -> tuple[FloatArray, FloatArray]:
+    q, r = np.linalg.qr(a, mode="reduced")
+    with np.errstate(over="ignore", invalid="ignore"):
+        rhs = q.T @ b
+    if not np.isfinite(r).all() or not np.isfinite(rhs).all():
+        raise np.linalg.LinAlgError("QR information factor or right side is not finite")
+    return r, rhs
 
 
 def information_fusion(
@@ -75,7 +88,10 @@ def information_fusion(
     a, b = whiten(values, design, covariance)
     if np.linalg.matrix_rank(a) != a.shape[1]:
         raise ValueError("observations do not identify every coordinate")
-    precision = a.T @ a
+    with np.errstate(over="ignore", invalid="ignore"):
+        precision = a.T @ a
+    if not np.isfinite(precision).all():
+        raise np.linalg.LinAlgError("normal equations are not finite")
     precision_eigenvalues = np.linalg.eigvalsh(precision)
     threshold = a.shape[1] * np.finfo(np.float64).eps * precision_eigenvalues[-1]
     if precision_eigenvalues[0] <= threshold:
@@ -97,8 +113,7 @@ def qr_information(
     a, b = whiten(values, design, covariance)
     if np.linalg.matrix_rank(a) != a.shape[1]:
         raise ValueError("observations do not identify every coordinate")
-    q, r = np.linalg.qr(a, mode="reduced")
-    return r, q.T @ b
+    return _factor(a, b)
 
 
 def update_factor(
@@ -112,8 +127,7 @@ def update_factor(
     a, b = whiten(values, design, covariance)
     if r.shape != (a.shape[1], a.shape[1]) or rhs.shape != (r.shape[0],):
         raise ValueError("factor and new observations must describe the same state")
-    q, updated = np.linalg.qr(np.vstack((r, a)), mode="reduced")
-    return updated, q.T @ np.concatenate((rhs, b))
+    return _factor(np.vstack((r, a)), np.concatenate((rhs, b)))
 
 
 def from_factor(r: FloatArray, rhs: FloatArray) -> Estimate:
@@ -135,8 +149,7 @@ def covariance_intersection(first: Estimate, second: Estimate, weight: float) ->
     a2, b2 = whiten(second.mean, design, second.covariance)
     a = np.vstack((np.sqrt(weight) * a1, np.sqrt(1.0 - weight) * a2))
     b = np.concatenate((np.sqrt(weight) * b1, np.sqrt(1.0 - weight) * b2))
-    q, r = np.linalg.qr(a, mode="reduced")
-    return from_factor(r, q.T @ b)
+    return from_factor(*_factor(a, b))
 
 
 def variance_curve() -> list[tuple[float, float, float, float]]:
