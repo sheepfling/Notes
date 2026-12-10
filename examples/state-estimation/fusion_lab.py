@@ -32,9 +32,17 @@ def whiten(
         raise ValueError("expected z of size m, H of shape (m,n), and C of shape (m,m)")
     if not all(np.isfinite(a).all() for a in (values, design, covariance)):
         raise ValueError("inputs must be finite")
-    if not np.array_equal(covariance, covariance.T):
+    variances = np.diag(covariance)
+    if np.any(variances <= 0.0):
+        raise np.linalg.LinAlgError("covariance must be positive definite")
+    scale = np.sqrt(variances)
+    # Check skew in dimensionless correlation units, before symmetrizing roundoff.
+    normalized = (covariance / scale[:, None]) / scale[None, :]
+    if not np.isfinite(normalized).all() or np.any(
+        np.abs(normalized - normalized.T) > 64 * np.finfo(np.float64).eps
+    ):
         raise ValueError("covariance must be symmetric")
-    lower = np.linalg.cholesky(covariance)
+    lower = np.linalg.cholesky(0.5 * covariance + 0.5 * covariance.T)
     return np.linalg.solve(lower, design), np.linalg.solve(lower, values)
 
 

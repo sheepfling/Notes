@@ -79,6 +79,17 @@ def test_rank_and_symmetry_checks() -> None:
         information_fusion(np.ones(2), np.ones((2, 1)), np.array([[1.0, 0.5], [0.0, 1.0]]))
 
 
+def test_floating_point_skew_is_symmetrized_before_whitening() -> None:
+    z, h = np.array([10.0, 12.0]), np.ones((2, 1))
+    symmetric = np.array([[1.0, 0.5], [0.5, 4.0]])
+    perturbed = symmetric.copy()
+    perturbed[0, 1] = np.nextafter(0.5, 1.0)
+    result = from_factor(*qr_information(z, h, perturbed))
+    expected = from_factor(*qr_information(z, h, symmetric))
+    np.testing.assert_allclose(result.mean, expected.mean)
+    np.testing.assert_allclose(result.covariance, expected.covariance)
+
+
 def test_conditioning_and_reproducible_outputs(tmp_path: Path) -> None:
     condition, _, qr_error = conditioning_demo(1e-9)
     assert condition > 1e9
