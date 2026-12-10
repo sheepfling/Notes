@@ -62,9 +62,15 @@ def information_fusion(
     if np.linalg.matrix_rank(a) != a.shape[1]:
         raise ValueError("observations do not identify every coordinate")
     precision = a.T @ a
+    precision_eigenvalues = np.linalg.eigvalsh(precision)
+    threshold = a.shape[1] * np.finfo(np.float64).eps * precision_eigenvalues[-1]
+    if precision_eigenvalues[0] <= threshold:
+        raise np.linalg.LinAlgError("normal equations lost numerical positive definiteness")
     estimated_covariance = np.linalg.solve(precision, np.eye(a.shape[1]))
     # A general solve can add skew even when the input precision is symmetric.
     estimated_covariance = 0.5 * estimated_covariance + 0.5 * estimated_covariance.T
+    if not np.isfinite(estimated_covariance).all() or np.linalg.eigvalsh(estimated_covariance)[0] <= 0:
+        raise np.linalg.LinAlgError("normal equations produced invalid covariance")
     return Estimate(np.linalg.solve(precision, a.T @ b), estimated_covariance)
 
 
@@ -190,7 +196,7 @@ def main() -> None:
     write_outputs(args.out)
     for eps in (0.1, 1e-5, 1e-9):
         condition, normal, qr = conditioning_demo(eps)
-        normal_text = "singular" if normal is None else f"{normal:.3g}"
+        normal_text = "rejected" if normal is None else f"{normal:.3g}"
         print(f"eps={eps:g} cond(A)={condition:.3g} normal={normal_text} QR={qr:.3g}")
 
 

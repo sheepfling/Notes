@@ -116,8 +116,9 @@ def test_ci_accepts_moderately_ill_conditioned_normal_output() -> None:
 
 
 def test_conditioning_and_reproducible_outputs(tmp_path: Path) -> None:
-    condition, _, qr_error = conditioning_demo(1e-9)
+    condition, normal_error, qr_error = conditioning_demo(1e-9)
     assert condition > 1e9
+    assert normal_error is None
     assert qr_error < 1e-5
     write_outputs(tmp_path / "first")
     write_outputs(tmp_path / "second")

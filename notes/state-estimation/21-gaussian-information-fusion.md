@@ -140,10 +140,12 @@ solution were:
 | ---: | ---: | ---: | ---: |
 | `0.1` | `24.5` | `3.16e-14` | `4.97e-16` |
 | `1e-5` | `2.45e5` | `1.17e-7` | `6.74e-12` |
-| `1e-9` | `2.45e9` | `1.41` | `6.47e-8` |
+| `1e-9` | `2.45e9` | rejected | `6.47e-8` |
 
-These are illustrative, not tolerance targets. A different numeric backend
-may report a singular normal matrix in the last case. QR doesn't make an
+These are illustrative, not tolerance targets. At the smallest spacing,
+forming the normal matrix loses numerical rank, so the baseline refuses
+to report an estimate rather than returning an unreliable covariance.
+QR doesn't make an
 unidentifiable problem identifiable, and it doesn't fix bad assumptions
 about independence. Keep those failures separate when comparing results.
 
