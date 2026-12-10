@@ -53,6 +53,8 @@ Mercury narrative to compare gravity-only coast against CWCV and CWCA.
 compares NIS and position NEES over a grid of coast scenarios.
 The [Mercury engineering view](mercury-engineering.md) adds epoch diagnostics,
 phase coverage, and a larger crossed scenario grid.
+[Scalar and vector gains](19-scalar-and-vector-gains.md) tests which added
+coefficients improve held-out prediction on a three-axis bench.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
