@@ -57,6 +57,8 @@ phase coverage, and a larger crossed scenario grid.
 coefficients improve held-out prediction on a three-axis bench.
 [Nonlinear stiffness](20-nonlinear-process-covariance.md) derives the local
 SDE, transition, and accumulated covariance on a nonlinear spring bench.
+[Why precision adds](21-gaussian-information-fusion.md) compares independent
+fusion, shared evidence, and square-root updates on an instrumented lab stage.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
