@@ -42,6 +42,8 @@ The [phase innovation dashboard](13-innovations-by-phase.md) separates
 truth-based prior error from actual measurement innovations. The
 [statistical consistency lab](14-four-questions-of-consistency.md) adds
 clock-aware lag one, prior coverage, and independent-trial intervals.
+[What persists?](15-what-persists.md) compares holding acceleration with
+holding a physical coefficient and derives the resulting process covariance.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |

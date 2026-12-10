@@ -135,6 +135,9 @@ with `--seed 512`. To study frequentist calibration under an exact model
 instead, design a separate exercise that resamples the initial state and
 process noise from the same law the filter assumes.
 
+Next: [what persists?](15-what-persists.md) changes where the noise enters
+and derives a different covariance before any measurements are processed.
+
 Further reading: [Särkkä and Svensson, Bayesian Filtering and Smoothing][bfs]
 (linear Gaussian filtering), and [the original Wilson score interval][wilson].
 
