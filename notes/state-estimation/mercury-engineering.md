@@ -19,6 +19,8 @@
 This is not a flight reconstruction. The historical framing comes from
 [NASA’s Friendship 7 mission record](https://www.nasa.gov/mission/mercury-atlas-6-friendship-7/).
 The adjustable heater-mode experiment is independent of the flight story.
+The [scalar/vector gain bench](19-scalar-and-vector-gains.md) is also separate.
+It does not exercise CSAC or CVAC aerodynamics on the Mercury scenario.
 
 ## Grid and variation
 
@@ -53,9 +55,23 @@ available in **coast-epochs.csv** and **coast-trials.csv**.
 
 ## Reproduce
 
-From the root of the patched checkout, with NumPy installed:
+From the repository root, use Python 3.12 or later:
 
-    python3 examples/state-estimation/mercury_monte_carlo.py --out /tmp/mercury
+```shell
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install numpy scipy pytest
+python3 -m pytest -q tests/state-estimation
+```
 
-Pass the HTML template with the runner's template option to generate the
-offline view. The template is at **examples/state-estimation/friendship-7.template.html**.
+Generate the HTML and CSVs from the versioned template:
+
+```shell
+python3 examples/state-estimation/mercury_monte_carlo.py --out /tmp/mercury \
+  --template examples/state-estimation/friendship-7.template.html
+```
+
+Open the resulting **/tmp/mercury/Friendship-7.html** in a browser. The
+template itself is not the runnable viewer. Open the viewer with
+**?selftest=1** on its file URL to exercise the page controls; success sets
+the HTML body's **data-selftest** attribute to **passed**.

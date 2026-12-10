@@ -32,7 +32,7 @@ reading when the prediction was furthest off.
   filter performance on powered ascent, atmospheric return, or splashdown.
 
 The optional HTML companion has the full story as a schematic and both
-experiments below it. The 12 coast presets select already-computed outcomes.
+experiments below it. The 27 coast presets select already-computed outcomes.
 The heater controls recalculate their results in the browser. The globe
 is decorative, not the truth trace used by either experiment.
 
@@ -49,9 +49,9 @@ reward or penalize models for having different latent acceleration states.
 
 ![Position error across the three laps](figures/orbital-coast-error.svg)
 
-Report a mean for each whole trial, then average those means. Each of 12
-settings (two orbit shapes, two sensor-noise scales, three fix schedules) has
-32 independent readout-noise trials. All schedules use the same underlying
+Report a mean for each whole trial, then average those means. Each of 27
+settings (three orbit shapes, three sensor-noise scales, three fix schedules)
+has 64 independent readout-noise trials. All schedules use the same underlying
 noise draws for a given seed, with a separate mask. Uncertainty of the
 reported means is shown with percentile intervals from 2,000 bootstrap
 resamples of whole trials. These are conditional on the synthetic path and
@@ -65,11 +65,11 @@ schedule, there are 270 predictions and 237 retained fixes per run:
 
 | Model | Prior position RMSE (km) | Mean NIS / 3 | Position NEES / 3 | Gap-only position NEES / 3 |
 | --- | ---: | ---: | ---: | ---: |
-| CWCV | 1126.19 | 0.00138 | 0.00230 | 0.00899 |
-| CWCA | 595.24 | 1.10 | 1.41 | 3.58 |
-| Gravity only | 1.24 | 0.991 | 1.05 | 1.17 |
+| CWCV | 1126.25 | 0.00138 | 0.00231 | 0.00900 |
+| CWCA | 590.63 | 1.10 | 1.40 | 3.52 |
+| Gravity only | 1.27 | 0.986 | 1.02 | 1.11 |
 
-CWCA's gap-only interval of **3.43 to 3.73** is nowhere near its NIS
+CWCA's gap-only interval of **3.41 to 3.63** is nowhere near its NIS
 interval of **1.09 to 1.11**. They describe different quantities on
 different portions of the clock. The CWCV lane shows another failure of
 intuition: very small normalized scores can accompany enormous errors when
