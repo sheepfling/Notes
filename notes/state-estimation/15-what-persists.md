@@ -17,6 +17,13 @@ disturbances. [Part 14](14-four-questions-of-consistency.md) showed how to
 diagnose a prediction once you have run a filter. Here we go back one step:
 which quantity should get the disturbance in the first place?
 
+This is also the worked follow-on to the
+[Shuttle launch-to-landing study](11-a-receiver-on-a-shuttle.md#follow-on-what-persists-from-launch-to-landing).
+The case study provides the sequence of questions, from a known drive
+through curved coast to a changing environment and ground contact. The
+test rail below isolates one of them without using flight telemetry or
+trying to reproduce the Shuttle's navigation.
+
 ## Three hypotheses on a lab bench
 
 Picture a cart on a straight test rail. At each test setting, a measured,

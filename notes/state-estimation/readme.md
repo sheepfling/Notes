@@ -44,6 +44,7 @@ truth-based prior error from actual measurement innovations. The
 clock-aware lag one, prior coverage, and independent-trial intervals.
 [What persists?](15-what-persists.md) compares holding acceleration with
 holding a physical coefficient and derives the resulting process covariance.
+It is the worked follow-on to the [Shuttle launch-to-landing study](11-a-receiver-on-a-shuttle.md#follow-on-what-persists-from-launch-to-landing).
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
