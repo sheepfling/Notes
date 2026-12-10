@@ -111,6 +111,7 @@ class Curve:
     xs: tuple[float, ...]
     ys: tuple[float, ...]
     dash: str = ""
+    markers_only: bool = False
 
 
 def draw_svg(
@@ -167,9 +168,17 @@ def draw_svg(
         )
         dash = f' stroke-dasharray="{curve.dash}"' if curve.dash else ""
         ly = 119 + i * 34
+        if curve.markers_only:
+            svg.extend(
+                f'<circle cx="{sx(x):.2f}" cy="{sy(y):.2f}" r="2.2" fill="{curve.color}" fill-opacity=".75"/>'
+                for x, y in zip(curve.xs, curve.ys, strict=True)
+            )
+        else:
+            svg.append(
+                f'<polyline points="{points}" fill="none" stroke="{curve.color}" stroke-width="3"{dash}/>'
+            )
         svg.extend(
             (
-                f'<polyline points="{points}" fill="none" stroke="{curve.color}" stroke-width="3"{dash}/>',
                 f'<path d="M690 {ly}h27" stroke="{curve.color}" stroke-width="3"{dash}/>',
                 f'<text x="728" y="{ly + 5}">{escape(curve.label)}</text>',
             )

@@ -47,6 +47,8 @@ holding a physical coefficient and derives the resulting process covariance.
 It is the worked follow-on to the [Shuttle launch-to-landing study](11-a-receiver-on-a-shuttle.md#follow-on-what-persists-from-launch-to-landing).
 [One clock, three regimes](16-one-clock-three-regimes.md) runs the extended
 bench with shared fixes, carried state, and an explicit reset control.
+[Friendship 7: what the next fix can tell us](17-mercury-coast.md) uses the
+Mercury narrative to compare gravity-only coast against CWCV and CWCA.
 
 | Area | Covered here | Still to write |
 | --- | --- | --- |
