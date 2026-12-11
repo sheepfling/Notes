@@ -197,6 +197,7 @@ From the repository root with Python 3.12 or later:
 
 ```shell
 python -m notes.personal_finance.cashback_float
+python -m notes.personal_finance.cashback_float --tables
 python -m pytest tests/personal_finance
 ```
 

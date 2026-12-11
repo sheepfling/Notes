@@ -10,6 +10,7 @@ from notes.personal_finance.cashback_float import (
     break_even_apy,
     holding_periods,
     mean_float_return,
+    print_tables,
 )
 
 
@@ -59,3 +60,12 @@ def test_fixed_day_must_exist_in_every_month() -> None:
 def test_published_chart_matches_the_calendar_model() -> None:
     chart = Path(__file__).resolve().parents[2] / "notes/personal_finance/cashback-by-purchase-date.svg"
     assert chart.read_text(encoding="utf-8") == chart_svg()
+
+
+def test_report_reproduces_sensitivity_tables(capsys: pytest.CaptureFixture[str]) -> None:
+    print_tables(holding_periods(2027))
+    rows = capsys.readouterr().out.splitlines()
+    assert "| 45 | $0.48 | $2.48 | $3.00 |" in rows
+    assert "| 31 | 30 | 45.0 days | 2.4848% |" in rows
+    assert "| $36,500 | $1,095.00 | $907.43 | $187.57 |" in rows
+    assert "| 8.3794% | 3.0000% |" in rows
