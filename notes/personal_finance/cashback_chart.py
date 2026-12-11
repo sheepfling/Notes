@@ -1,8 +1,8 @@
 """Regenerate the baseline cash-back figure from the modeled calendar."""
 
-from calendar import month_abbr
 from datetime import date
 from math import expm1, log1p
+from typing import Final
 
 from notes.personal_finance.cashback_float import (
     APY_DAY_BASIS,
@@ -12,6 +12,10 @@ from notes.personal_finance.cashback_float import (
     YEAR,
     holding_periods,
 )
+
+
+_ENGLISH_MONTHS: Final = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
 def chart_svg() -> str:
@@ -37,9 +41,9 @@ def chart_svg() -> str:
     for reward in (0.022, 0.024, 0.026, 0.028, 0.030):
         yy = y(reward)
         svg.append(f'<path class="grid" d="M58 {yy:.2f}H708"/><text x="50" y="{yy+4:.2f}" text-anchor="end">{reward:.1%}</text>')
-    for month in range(1, 13):
+    for month, label in enumerate(_ENGLISH_MONTHS, start=1):
         xx = x((date(YEAR, month, 15) - date(YEAR, 1, 1)).days)
-        svg.append(f'<text x="{xx:.2f}" y="215" text-anchor="middle">{month_abbr[month]}</text>')
+        svg.append(f'<text x="{xx:.2f}" y="215" text-anchor="middle">{label}</text>')
     svg += [
         f'<path d="M58 {y(DEBIT_REWARD):.2f}H708" stroke="#0a6b57" stroke-width="2.5" stroke-dasharray="8 4"/>',
         f'<polyline points="{points}" fill="none" stroke="#265cab" stroke-width="2.4" stroke-linejoin="round"/>',
