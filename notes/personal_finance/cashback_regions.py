@@ -1,0 +1,170 @@
+"""Draw winner slices and purchase-date contours for the July example."""
+
+from argparse import ArgumentParser
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Final
+
+from notes.personal_finance.cashback_float import BANK_APY, DEBIT_REWARD, mean_float_return
+
+FIRST_FLOAT: Final = 61
+LAST_FLOAT: Final = 31
+APY_LIMIT: Final = 0.10
+DEBIT_FILL: Final = "#dceafa"
+CREDIT_FILL: Final = "#d8eee4"
+TIMING_FILL: Final = "#ffe394"
+
+
+@dataclass(frozen=True)
+class Axes:
+    """Coordinate transform for one chart panel."""
+
+    top: int
+    height: int
+    minimum: float
+    maximum: float
+    width: int = 490
+    left: int = 76
+
+    def x(self, apy: float) -> float:
+        return self.left + (apy / APY_LIMIT) * self.width
+
+    def y(self, value: float) -> float:
+        return self.top + self.height * (self.maximum - value) / (self.maximum - self.minimum)
+
+
+def _svg(height: int, label: str) -> list[str]:
+    return [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 {height}" class="cashback-region" role="img" aria-label="{label}">',
+        f'<rect width="660" height="{height}" rx="9" fill="#f8fafc"/>',
+        '<style>.cashback-region text{font:15px system-ui,sans-serif;fill:#172c3c}.cashback-region .title{font-weight:700}'
+        '.cashback-region .fine{font-size:13px}.cashback-region .grid{stroke:#647785;stroke-opacity:.30}</style>',
+    ]
+
+
+def _label(x: float, y: float, value: str, *, anchor: str = "start", style: str = "") -> str:
+    return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" class="{style}">{value}</text>'
+
+
+def _points(axes: Axes, get_y: Callable[[float], float], *, reverse: bool = False) -> list[str]:
+    indices = range(100, -1, -1) if reverse else range(101)
+    return [
+        f"{axes.x(apy):.2f},{axes.y(get_y(apy)):.2f}"
+        for index in indices
+        for apy in (APY_LIMIT * index / 100,)
+    ]
+
+
+def _band(
+    axes: Axes,
+    high: Callable[[float], float],
+    low: Callable[[float], float],
+    fill: str,
+) -> str:
+    points = " ".join(_points(axes, high) + _points(axes, low, reverse=True))
+    return f'<polygon points="{points}" fill="{fill}"/>'
+
+
+def _grid(axes: Axes, y_ticks: Iterable[float], *, suffix: str = "%") -> list[str]:
+    right = axes.left + axes.width
+    bottom = axes.top + axes.height
+    result = []
+    for y_tick in y_ticks:
+        y = axes.y(y_tick)
+        result.extend([
+            f'<path class="grid" d="M{axes.left} {y:.1f}H{right}"/>',
+            _label(axes.left - 9, y + 4, f"{100 * y_tick:g}{suffix}", anchor="end", style="fine"),
+        ])
+    for rate in range(0, 11, 2):
+        x = axes.x(rate / 100)
+        result.extend([
+            f'<path class="grid" d="M{x:.1f} {axes.top}V{bottom}"/>',
+            _label(x, bottom + 17, f"{rate}%", anchor="middle", style="fine"),
+        ])
+    return result
+
+
+def winner_slices() -> str:
+    svg = _svg(676, "Three winner slices for 1, 2, and 3 percent debit cash back")
+    for x, fill, name in (
+        (75, DEBIT_FILL, "Debit all month"),
+        (254, TIMING_FILL, "Date decides"),
+        (422, CREDIT_FILL, "Credit all month"),
+    ):
+        svg.extend([
+            f'<rect x="{x}" y="20" width="20" height="15" fill="{fill}" stroke="#607080"/>',
+            _label(x + 26, 33, name),
+        ])
+    for index, debit in enumerate((0.01, 0.02, 0.03)):
+        axes = Axes(top=79 + index * 190, height=139, minimum=0, maximum=0.04)
+        svg.append(_label(axes.left, axes.top - 12, f"Debit cash back: {debit:.0%}", style="title"))
+
+        def edge(apy: float, days: int) -> float:
+            return max(axes.minimum, debit - mean_float_return((days,), apy))
+
+        def upper(apy: float) -> float:
+            return edge(apy, LAST_FLOAT)
+
+        def lower(apy: float) -> float:
+            return edge(apy, FIRST_FLOAT)
+
+        svg.extend([
+            _band(axes, lambda _: axes.maximum, upper, CREDIT_FILL),
+            _band(axes, upper, lower, TIMING_FILL),
+            _band(axes, lower, lambda _: axes.minimum, DEBIT_FILL),
+        ])
+        svg.extend(_grid(axes, (0, 0.01, 0.02, 0.03, 0.04)))
+    svg.extend([
+        '<text x="19" y="336" transform="rotate(-90 19 336)" text-anchor="middle">Credit cash back</text>',
+        _label(320, 656, "Bank APY", anchor="middle"),
+        "</svg>",
+    ])
+    return "\n".join(svg) + "\n"
+
+
+def cutoff_contours() -> str:
+    svg = _svg(435, "July cutoff dates as a function of bank APY and the debit minus credit reward gap")
+    axes = Axes(top=55, height=310, minimum=0, maximum=0.017, width=480)
+    svg.extend([
+        _label(axes.left, 27, "Latest July date when credit matches or beats debit", style="title"),
+        _band(axes, lambda _: axes.maximum, lambda apy: mean_float_return((FIRST_FLOAT,), apy), DEBIT_FILL),
+        _band(axes, lambda apy: mean_float_return((FIRST_FLOAT,), apy),
+              lambda apy: mean_float_return((LAST_FLOAT,), apy), TIMING_FILL),
+        _band(axes, lambda apy: mean_float_return((LAST_FLOAT,), apy), lambda _: 0.0, CREDIT_FILL),
+    ])
+    svg.extend(_grid(axes, (0, 0.004, 0.008, 0.012, 0.016), suffix=""))
+    for day in (1, 8, 15, 22, 31):
+        float_days = FIRST_FLOAT - day + 1
+
+        def contour(apy: float) -> float:
+            return mean_float_return((float_days,), apy)
+
+        points = " ".join(_points(axes, contour))
+        svg.extend([
+            f'<polyline points="{points}" fill="none" stroke="#675322" stroke-width="1.2"/>',
+            _label(axes.x(APY_LIMIT) + 9, axes.y(contour(APY_LIMIT)) + 4, f"July {day}", style="fine"),
+        ])
+    example_x = axes.x(BANK_APY)
+    example_y = axes.y(DEBIT_REWARD - 0.025)
+    svg.extend([
+        f'<circle cx="{example_x:.1f}" cy="{example_y:.1f}" r="5" fill="#172c3c" stroke="#fff" stroke-width="2"/>',
+        _label(139, 86, "Debit all month"),
+        _label(378, 348, "Credit all month"),
+        '<text x="19" y="212" transform="rotate(-90 19 212)" text-anchor="middle">Debit minus credit (percentage points)</text>',
+        _label(317, 412, "Bank APY", anchor="middle"),
+        "</svg>",
+    ])
+    return "\n".join(svg) + "\n"
+
+
+def main() -> None:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="existing output directory")
+    args = parser.parse_args()
+    (args.output / "cashback-winner-slices.svg").write_text(winner_slices(), encoding="utf-8")
+    (args.output / "cashback-cutoff-contours.svg").write_text(cutoff_contours(), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

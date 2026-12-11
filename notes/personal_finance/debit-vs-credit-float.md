@@ -142,6 +142,31 @@ Here's what the difference looks like on a **$100 purchase**, before tax. Debit 
 
 At **0.5% APY**, moving a purchase from July 31 to July 1 adds only about **4¢** in bank interest per $100. At **4% APY**, the same shift adds about **32¢**. A **2%** credit card still loses even on July 1, but a **2.5%** card beats debit for purchases made **July 1–15** and falls short from **July 16** onward. On July 16 the credit benefit rounds to $3.00 at the cent level, but it is slightly below $3 before rounding.
 
+### The third axis: debit cash back
+
+The grid above holds debit cash back at 3%. The three slices below use **1%, 2%, and 3% debit**. Each one plots bank APY against credit cash back.
+
+![Three debit cash-back slices. Blue means debit wins all month, green means credit matches or wins all month, and yellow means the purchase date changes which card wins.](cashback-winner-slices.svg)
+
+A higher debit rate shifts the two boundaries up. The yellow band sits between the cash-back rate credit needs on the **first** day and the rate it needs on the **last** day. Outside that band, timing doesn't change the winner. It can still change the margin: an all-month win can be only a few cents per $100. The colors describe whether the winner changes, not how much it wins by.
+
+### Inside the yellow band: find the cutoff date
+
+Subtract credit cash back from debit cash back to get the **reward gap** $g=r_d-r_c$. That difference is all the comparison needs. A 3% debit card versus 2.5% credit has the same cutoff as 2% debit versus 1.5% credit at the same bank APY.
+
+![Cutoff-day contours. The yellow strip is where a July purchase may favor either card. The dot at 4% APY and a 0.5 percentage-point gap falls just below the July 15 contour.](cashback-cutoff-contours.svg)
+
+Move across to your APY and up to your reward gap. Higher in the yellow strip means you need to buy earlier. Each line marks where its labeled July date exactly ties. The dot is the **4% APY, 0.5-point gap** example.
+
+For $a>0$ and $g>0$, the required number of float days is
+
+$$
+d_*=rac{365ln(1+g)}{ln(1+a)}.
+$$
+
+If you buy on July day $j$ and pay August 31, you have $62-j$ days. The latest qualifying purchase date is therefore $lfloor62-d_*
+floor$, capped at 31. A result below 1 means no date qualifies. For a purchase month with $M$ days followed by a repayment month with $N$ days, replace 62 with $M+N$ under the same month-end rule. For any actual statement, compare the days to its actual payment date with $d_*$. If the credit reward already matches or exceeds debit, it needs no positive float to match it; at zero APY, only cash back matters.
+
 ## 6. Full calendar-year results
 
 Enumerating all 365 purchase dates in 2027, including repayment in January 2028 for December purchases, gives the following spending-weighted results. Benefits are attributed to the purchases that generate them, even if the interest is earned in the following year.
@@ -235,4 +260,10 @@ To regenerate the baseline figure (no plotting library needed):
 
 ```shell
 python -m notes.personal_finance.cashback_chart > notes/personal_finance/cashback-by-purchase-date.svg
+```
+
+To regenerate the winner slices and cutoff-day contours:
+
+```shell
+python -m notes.personal_finance.cashback_regions notes/personal_finance
 ```

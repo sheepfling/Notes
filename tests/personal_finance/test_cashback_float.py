@@ -14,6 +14,8 @@ from notes.personal_finance.cashback_float import (
     print_tables,
 )
 
+from notes.personal_finance.cashback_regions import cutoff_contours, winner_slices
+
 
 def test_month_end_calendar_includes_all_days_and_rolls_over() -> None:
     delays = holding_periods(2027)
@@ -83,3 +85,9 @@ def test_july_comparison_cutoffs_and_published_values() -> None:
     prose = note.read_text(encoding="utf-8")
     assert grid in prose
     assert examples in prose
+
+
+def test_published_winner_figures_match_generator() -> None:
+    folder = Path(__file__).resolve().parents[2] / "notes/personal_finance"
+    assert (folder / "cashback-winner-slices.svg").read_text(encoding="utf-8") == winner_slices()
+    assert (folder / "cashback-cutoff-contours.svg").read_text(encoding="utf-8") == cutoff_contours()
