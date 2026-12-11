@@ -1,8 +1,10 @@
 from math import log1p
+from pathlib import Path
 from statistics import mean
 
 import pytest
 
+from notes.personal_finance.cashback_chart import chart_svg
 from notes.personal_finance.cashback_float import (
     APY_DAY_BASIS,
     break_even_apy,
@@ -52,3 +54,8 @@ def test_break_even_with_uneven_delays() -> None:
 def test_fixed_day_must_exist_in_every_month() -> None:
     with pytest.raises(ValueError, match="between 1 and 28"):
         holding_periods(2027, repayment_day=29)
+
+
+def test_published_chart_matches_the_calendar_model() -> None:
+    chart = Path(__file__).resolve().parents[2] / "notes/personal_finance/cashback-by-purchase-date.svg"
+    assert chart.read_text(encoding="utf-8") == chart_svg()

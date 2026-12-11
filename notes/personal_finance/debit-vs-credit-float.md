@@ -201,3 +201,9 @@ python -m pytest tests/personal_finance
 ```
 
 The [calculation](cashback_float.py) uses only the standard library. Tests require `pytest` and check month boundaries, leap day, the shorter payment schedule, and the numerical break-even result.
+
+To regenerate the baseline figure (no plotting library needed):
+
+```shell
+python -m notes.personal_finance.cashback_chart > notes/personal_finance/cashback-by-purchase-date.svg
+```
