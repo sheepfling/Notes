@@ -9,6 +9,7 @@ from notes.personal_finance.cashback_float import (
     APY_DAY_BASIS,
     break_even_apy,
     holding_periods,
+    july_comparison_tables,
     mean_float_return,
     print_tables,
 )
@@ -69,3 +70,16 @@ def test_report_reproduces_sensitivity_tables(capsys: pytest.CaptureFixture[str]
     assert "| 31 | 30 | 45.0 days | 2.4848% |" in rows
     assert "| $36,500 | $1,095.00 | $907.43 | $187.57 |" in rows
     assert "| 8.3794% | 3.0000% |" in rows
+
+
+def test_july_comparison_cutoffs_and_published_values() -> None:
+    grid, examples = july_comparison_tables()
+    assert "| 0.50% | None | None | None | None | All dates |" in grid
+    assert "| 4.00% | None | None | July 15 | All dates | All dates |" in grid
+    assert "| 8.00% | None | July 14 | All dates | All dates | All dates |" in grid
+    assert "July 1 · 61 days | July 16 · 46 days | July 31 · 31 days" in examples
+    assert "| 4.00% | 2.50% | $3.158 | $2.996 | $2.834 |" in examples
+    note = Path(__file__).resolve().parents[2] / "notes/personal_finance/debit-vs-credit-float.md"
+    prose = note.read_text(encoding="utf-8")
+    assert grid in prose
+    assert examples in prose

@@ -9,7 +9,7 @@
 
 A credit card offers something a debit card does not: the money used to make a purchase can remain in an interest-bearing bank account until the credit card bill is due. That interest is an additional economic benefit, on top of cash back. But can it compensate for a full percentage point of forgone rewards?
 
-**At 4% APY, the answer is no.** Under a generous end-of-following-month repayment schedule, a 2% credit card delivers an average effective benefit of **2.4861%**, versus **3%** for debit. The gap is about 51 cents per $100 spent.
+**At 4% APY, the answer is no.** Under a generous end-of-following-month repayment schedule, a 2% credit card delivers an average effective benefit of **2.4861%**, versus **3%** for debit. The gap is about 51 cents per $100 spent. A 2.5% credit card is close enough that [the purchase date can flip the winner](#5-when-does-the-purchase-date-flip-the-winner).
 
 ## 1. Assumptions
 
@@ -114,7 +114,35 @@ For example, paying on the 25th of the following month instead gives a **39.72-d
 
 The repayment month's length matters more: one additional day in that month extends every purchase's float by a day, while one additional day in the purchase month increases the mean float by half a day.
 
-## 5. Full calendar-year results
+## 5. When does the purchase date flip the winner?
+
+Take a July purchase paid on August 31. Buying on **July 1** leaves the money in the bank for **61 days**; buying on **July 16** leaves **46 days**; buying on **July 31** leaves **31 days**. A shorter repayment month or earlier due date reduces all of those delays. The rates below are scenarios, not a history of savings yields or a survey of current cards.
+
+**Read each cell as the latest July purchase date when credit matches or beats 3% debit.** Any earlier July date also qualifies. “None” means debit wins all month. “All dates” means credit matches or beats debit all month.
+
+| Bank APY | 1% | 2% | 2.5% | 2.75% | 3% |
+|--:|--:|--:|--:|--:|--:|
+| 0.50% | None | None | None | None | All dates |
+| 1.00% | None | None | None | None | All dates |
+| 2.00% | None | None | None | July 15 | All dates |
+| 3.00% | None | None | None | All dates | All dates |
+| 4.00% | None | None | July 15 | All dates | All dates |
+| 5.00% | None | None | July 24 | All dates | All dates |
+| 6.00% | None | None | July 30 | All dates | All dates |
+| 8.00% | None | July 14 | All dates | All dates | All dates |
+
+Here's what the difference looks like on a **$100 purchase**, before tax. Debit pays **$3.000** throughout. The third decimal shows close calls before rounding to cents.
+
+| Bank APY | Credit cash back | July 1 · 61 days | July 16 · 46 days | July 31 · 31 days |
+|--:|--:|--:|--:|--:|
+| 0.50% | 2.00% | $2.083 | $2.063 | $2.042 |
+| 0.50% | 2.50% | $2.583 | $2.563 | $2.542 |
+| 4.00% | 2.00% | $2.658 | $2.496 | $2.334 |
+| 4.00% | 2.50% | $3.158 | $2.996 | $2.834 |
+
+At **0.5% APY**, moving a purchase from July 31 to July 1 adds only about **4¢** in bank interest per $100. At **4% APY**, the same shift adds about **32¢**. A **2%** credit card still loses even on July 1, but a **2.5%** card beats debit for purchases made **July 1–15** and falls short from **July 16** onward. On July 16 the credit benefit rounds to $3.00 at the cent level, but it is slightly below $3 before rounding.
+
+## 6. Full calendar-year results
 
 Enumerating all 365 purchase dates in 2027, including repayment in January 2028 for December purchases, gives the following spending-weighted results. Benefits are attributed to the purchases that generate them, even if the interest is earned in the following year.
 
@@ -140,7 +168,7 @@ At $100 spent per day, annual spending is $36,500. Debit produces $1,095.00 in c
 
 These scaled results assume the same purchase-date distribution and are rounded independently.
 
-## 6. The break-even conditions
+## 7. The break-even conditions
 
 For a fixed holding period, credit and debit are equivalent when
 
@@ -176,7 +204,7 @@ $$
 
 Alternatively, holding APY at 4% and retaining the same purchase-date distribution, the credit card would need a cash-back rate of approximately **2.5139%**. A 2.5% credit card would fall short by about 1.4 cents per $100.
 
-## 7. Practical considerations
+## 8. Practical considerations
 
 Credit cards may offer dispute and fraud protections, extended warranties, and cash-flow flexibility. Their value is not included in the calculation. The baseline ignores taxes. If an effective tax rate $t$ applies to interest, replace the interest term with $(1-t)[(1+a)^{d/365}-1]$; this further favors debit.
 

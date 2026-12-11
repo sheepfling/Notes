@@ -13,6 +13,8 @@ BANK_APY: Final = 0.04
 DEBIT_REWARD: Final = 0.03
 CREDIT_REWARD: Final = 0.02
 APY_DAY_BASIS: Final = 365
+GRID_APYS: Final = (0.005, 0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08)
+GRID_REWARDS: Final = (0.01, 0.02, 0.025, 0.0275, 0.03)
 
 
 def holding_periods(year: int, *, repayment_day: int | None = None) -> tuple[int, ...]:
@@ -60,6 +62,43 @@ def break_even_apy(delays: Sequence[int], reward_gap: float) -> float:
     return expm1(APY_DAY_BASIS * (low + high) / 2)
 
 
+def july_comparison_tables() -> tuple[str, str]:
+    """Render the purchase-date grid and dollar examples for the article."""
+    first_day = (date(YEAR, 7, 1) - date(YEAR, 1, 1)).days
+    july = holding_periods(YEAR)[first_day:first_day + monthrange(YEAR, 7)[1]]
+    grid = [
+        "| Bank APY | " + " | ".join(f"{100 * reward:g}%" for reward in GRID_REWARDS) + " |",
+        "|--:|" + "--:|" * len(GRID_REWARDS),
+    ]
+    for apy in GRID_APYS:
+        interest = tuple(mean_float_return((days,), apy) for days in july)
+        cells = []
+        for reward in GRID_REWARDS:
+            latest = max(
+                (day for day, value in enumerate(interest, start=1)
+                 if reward + value >= DEBIT_REWARD),
+                default=0,
+            )
+            cells.append(
+                "None" if latest == 0 else "All dates" if latest == len(july) else f"July {latest}"
+            )
+        grid.append(f"| {apy:.2%} | " + " | ".join(cells) + " |")
+    days = (1, 16, 31)
+    examples = [
+        "| Bank APY | Credit cash back | "
+        + " | ".join(f"July {day} · {july[day - 1]} days" for day in days) + " |",
+        "|--:|--:|--:|--:|--:|",
+    ]
+    for apy in (GRID_APYS[0], BANK_APY):
+        for reward in (CREDIT_REWARD, GRID_REWARDS[2]):
+            amounts = [
+                f"${100 * (reward + mean_float_return((july[day - 1],), apy)):.3f}"
+                for day in days
+            ]
+            examples.append(f"| {apy:.2%} | {reward:.2%} | " + " | ".join(amounts) + " |")
+    return "\n".join(grid), "\n".join(examples)
+
+
 def print_tables(delays: Sequence[int]) -> None:
     """Print Markdown rows for the modeled holding period and sensitivity tables."""
     interest = mean_float_return(delays, BANK_APY)
@@ -88,6 +127,10 @@ def print_tables(delays: Sequence[int]) -> None:
     root = break_even_apy(delays, DEBIT_REWARD - CREDIT_REWARD)
     for apy in (0.0, 0.02, 0.035, BANK_APY, 0.06, 0.08, root, 0.10, 0.12):
         print(f"| {apy:.4%} | {CREDIT_REWARD + mean_float_return(delays, apy):.4%} |")
+
+    for table in july_comparison_tables():
+        print()
+        print(table)
 
 
 def main() -> None:
