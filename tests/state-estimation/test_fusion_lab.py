@@ -133,6 +133,11 @@ def test_normal_rhs_is_scaled(reading: float, slope: float, expected: float) -> 
     assert result.mean.item() == pytest.approx(expected, abs=0)
 
 
+def test_normal_baseline_rejects_scaling_that_would_erase_an_observation() -> None:
+    with pytest.raises(np.linalg.LinAlgError, match="observation range"):
+        information_fusion(np.array([1e300, 1e-300]), np.eye(2), np.eye(2))
+
+
 def test_ci_endpoint_does_not_whiten_the_ignored_input() -> None:
     wanted = Estimate(np.array([3.0]), np.eye(1))
     ignored = Estimate(np.array([1e220]), np.array([[1e-200]]))

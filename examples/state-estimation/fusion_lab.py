@@ -103,7 +103,10 @@ def information_fusion(
     # mean can otherwise have an overflowing or underflowing intermediate RHS.
     observation_scale = float(np.max(np.abs(b))) or 1.0
     with np.errstate(over="ignore", invalid="ignore"):
-        rhs = a.T @ (b / observation_scale)
+        scaled = b / observation_scale
+        if np.any((b != 0) & (np.abs(scaled) < np.finfo(np.float64).tiny)):
+            raise np.linalg.LinAlgError("observation range is too wide for the baseline")
+        rhs = a.T @ scaled
         mean = np.linalg.solve(precision, rhs) * observation_scale
     return _checked_estimate(mean, estimated_covariance)
 
