@@ -168,7 +168,7 @@ $$
 d_*=\frac{365\ln(1+g)}{\ln(1+a)}.
 $$
 
-If you buy on July day $j$ and pay August 31, you have $62-j$ days. The latest qualifying purchase date is therefore $\lfloor62-d_*\rfloor$, capped at 31. A result below 1 means no date qualifies. For a purchase month with $M$ days followed by a repayment month with $N$ days, replace 62 with $M+N$ under the same month-end rule. For any actual statement, compare the days to its actual payment date with $d_*$. If the credit reward already matches or exceeds debit, it needs no positive float to match it; at zero APY, only cash back matters.
+If you buy on July day $j$ and pay August 31, you have $62-j$ days. The latest qualifying purchase date is therefore $\lfloor62-d_*\rfloor$, capped at 31. A result below 1 means no date qualifies. For a purchase month with $M$ days followed by a repayment month with $N$ days, replace 62 with $M+N$ and cap the result at $M$ under the same month-end rule. For any actual statement, compare the days to its actual payment date with $d_*$. If the credit reward already matches or exceeds debit, it needs no positive float to match it; at zero APY, only cash back matters.
 
 ### How much of the month favors credit?
 
