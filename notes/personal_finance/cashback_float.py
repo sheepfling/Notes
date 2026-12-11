@@ -47,15 +47,16 @@ def break_even_apy(delays: Sequence[int], reward_gap: float) -> float:
     if reward_gap <= 0 or not delays or min(delays) <= 0:
         raise ValueError("Expected a positive reward gap and positive delays.")
     low = 0.0
-    # At this APY the shortest holding period alone covers the gap.
-    high = expm1(APY_DAY_BASIS * log1p(reward_gap) / min(delays))
+    # Search on log daily growth to avoid a needlessly wide APY bracket.
+    # The longest purchase alone covers the aggregate gap at the upper bound.
+    high = log1p(len(delays) * reward_gap) / max(delays)
     for _ in range(60):
         mid = (low + high) / 2
-        if mean_float_return(delays, mid) < reward_gap:
+        if mean(expm1(mid * days) for days in delays) < reward_gap:
             low = mid
         else:
             high = mid
-    return (low + high) / 2
+    return expm1(APY_DAY_BASIS * (low + high) / 2)
 
 
 def main() -> None:

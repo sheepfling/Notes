@@ -44,6 +44,11 @@ def test_annual_results_and_break_even() -> None:
     assert max(delays) < days
 
 
+def test_break_even_with_uneven_delays() -> None:
+    delays = (1, 45)
+    assert mean_float_return(delays, break_even_apy(delays, 0.13)) == pytest.approx(0.13)
+
+
 def test_fixed_day_must_exist_in_every_month() -> None:
     with pytest.raises(ValueError, match="between 1 and 28"):
         holding_periods(2027, repayment_day=29)
