@@ -180,6 +180,8 @@ n=\min\!\left(M,\max\!\left(0,\left\lfloor M+N-d_*\right\rfloor\right)\right),
 p=\frac{n}{M}.
 $$
 
+The floor is exact in the mathematical formula. When implementing it in floating point, use it as a starting estimate: check the candidate day and the next day directly against $\operatorname{expm1}(d\,\ln(1+a)/365)\ge g$, or just test every calendar day as the grid does. Near a tie, a value that rounds to just below an integer can otherwise drop the last eligible date. Compare unrounded benefits, not their displayed dollar amounts.
+
 The contour labels show both the cutoff date and that month's qualifying share. At 4% APY and a 0.5-point gap, $n=15$ in July, so credit matches or wins on **15/31 days, or 48.4% of the month**. That's also the probability credit matches or wins if the purchase date is uniformly random. If your spending clusters around payday, use the share of spending on those dates instead; the formula gives the cutoff, not your spending pattern.
 
 For a quick continuous picture of the dividing surface, let $u$ be the fraction of the way through the purchase month, measured from the first day to the last. The modeled float is $d(u)=M+N-1-(M-1)u$, so the boundary is
