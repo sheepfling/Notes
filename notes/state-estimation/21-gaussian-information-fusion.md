@@ -165,7 +165,11 @@ python -m pytest tests/state-estimation/test_fusion_lab.py
 The [lab](../../examples/state-estimation/fusion_lab.py) writes an analytic
 CSV and the SVG above. The solver checks the covariance in dimensionless correlation units before
 Cholesky, rejecting eigenvalues at or below a small numerical rank tolerance.
-It also rejects underdetermined designs rather than adding jitter. Try changing the
+It also rejects underdetermined designs rather than adding jitter. The teaching
+baseline deliberately rejects nonzero observations that would enter the scaled
+dot product as subnormals, even if an individual case would give a representable
+answer. It is not a general-purpose solver for arbitrary dynamic ranges.
+Try changing the
 cross-covariance in the first fixture: can you predict both weights before
 running it? Then remove the joint covariance and see how far the independence
 assumption moves the result. Finally, compare the incremental QR factor

@@ -138,10 +138,12 @@ def test_normal_baseline_rejects_scaling_that_would_erase_an_observation() -> No
         information_fusion(np.array([1e300, 1e-300]), np.eye(2), np.eye(2))
 
 
-def test_exact_subnormal_scaling_preserves_the_observation() -> None:
-    values = np.array([2.0, np.finfo(np.float64).tiny])
-    result = information_fusion(values, np.eye(2), np.eye(2))
-    np.testing.assert_array_equal(result.mean, values)
+def test_normal_baseline_declines_subnormal_dot_products() -> None:
+    smallest = np.nextafter(0.0, 1.0)
+    values = np.array([1.25, smallest])
+    h = np.diag([1.0, 0.5])
+    with pytest.raises(np.linalg.LinAlgError, match="observation range"):
+        information_fusion(values, h, np.eye(2))
 
 
 def test_ci_endpoint_does_not_whiten_the_ignored_input() -> None:

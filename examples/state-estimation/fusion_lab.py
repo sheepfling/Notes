@@ -104,8 +104,8 @@ def information_fusion(
     observation_scale = float(np.max(np.abs(b))) or 1.0
     with np.errstate(over="ignore", invalid="ignore"):
         scaled = b / observation_scale
-        small = np.abs(scaled) < np.finfo(np.float64).tiny
-        if np.any(scaled[small] * observation_scale != b[small]):
+        # This teaching baseline does not attempt subnormal dot products.
+        if np.any((b != 0) & (np.abs(scaled) < np.finfo(np.float64).tiny)):
             raise np.linalg.LinAlgError("observation range is too wide for the baseline")
         rhs = a.T @ scaled
         mean = np.linalg.solve(precision, rhs) * observation_scale
