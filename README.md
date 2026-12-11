@@ -68,6 +68,11 @@ of maintaining a single undifferentiated list.
 - [Graphic design terminology](notes/graphic-design/graphic-design-terminology.md)
   — logo, typography, and color guides
 
+### Personal finance
+
+- [3% debit vs. 2% credit](notes/personal_finance/debit-vs-credit-float.md)
+  — cash back, interest-free float, and break-even math
+
 ### Quaternions
 
 - [Quaternion performance in Python](notes/quaternions/quaternion-performance.md)
