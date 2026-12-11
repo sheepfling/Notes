@@ -141,9 +141,11 @@ def cutoff_contours() -> str:
             return mean_float_return((float_days,), apy)
 
         points = " ".join(_points(axes, contour))
+        share = day / (FIRST_FLOAT - LAST_FLOAT + 1)
         svg.extend([
             f'<polyline points="{points}" fill="none" stroke="#675322" stroke-width="1.2"/>',
-            _label(axes.x(APY_LIMIT) + 9, axes.y(contour(APY_LIMIT)) + 4, f"July {day}", style="fine"),
+            _label(axes.x(APY_LIMIT) + 9, axes.y(contour(APY_LIMIT)) + 4,
+                   f"Jul {day} · {share:.0%}", style="fine"),
         ])
     example_x = axes.x(BANK_APY)
     example_y = axes.y(DEBIT_REWARD - 0.025)
@@ -158,10 +160,92 @@ def cutoff_contours() -> str:
     return "\n".join(svg) + "\n"
 
 
+def winner_volume() -> str:
+    """Project the two binding surfaces and the three volumes into an SVG."""
+    front, back = 0.03, 0.01
+    height = 0.04
+    svg = _svg(462, "Three-dimensional reward space: debit, timing-dependent, and credit regions")
+
+    def point(apy: float, credit: float, debit: float) -> str:
+        width = apy / APY_LIMIT
+        depth = (front - debit) / (front - back)
+        x = 83 + 370 * width + 137 * depth
+        y = 312 + 48 * width - 90 * depth - 174 * credit / height
+        return f"{x:.2f},{y:.2f}"
+
+    def edge(apy: float, debit: float, days: int) -> float:
+        return max(0.0, debit - mean_float_return((days,), apy))
+
+    rates = [APY_LIMIT * index / 100 for index in range(101)]
+
+    def polygon(points: Iterable[str], fill: str, opacity: float = 1.0) -> str:
+        joined = " ".join(points)
+        return (f'<polygon points="{joined}" fill="{fill}" fill-opacity="{opacity}" '
+                'stroke="#4d6670" stroke-opacity=".57" stroke-width=".9"/>')
+
+    def face(debit: float, opacity: float) -> list[str]:
+        rings = [
+            [point(a, 0.0, debit) for a in rates],
+            [point(a, edge(a, debit, FIRST_FLOAT), debit) for a in rates],
+            [point(a, edge(a, debit, LAST_FLOAT), debit) for a in rates],
+            [point(a, height, debit) for a in rates],
+        ]
+        return [
+            polygon(rings[i] + rings[i + 1][::-1], color, opacity)
+            for i, color in enumerate((DEBIT_FILL, TIMING_FILL, CREDIT_FILL))
+        ]
+
+    for x, fill, name in (
+        (83, DEBIT_FILL, "Debit all month"),
+        (264, TIMING_FILL, "Date decides"),
+        (433, CREDIT_FILL, "Credit all month"),
+    ):
+        svg.extend([
+            f'<rect x="{x}" y="17" width="20" height="15" fill="{fill}" stroke="#607080"/>',
+            _label(x + 26, 30, name),
+        ])
+
+    svg.extend(face(back, 0.68))
+    for days, color in ((FIRST_FLOAT, "#eed077"), (LAST_FLOAT, "#fff2bb")):
+        near = [point(a, edge(a, front, days), front) for a in rates]
+        far = [point(a, edge(a, back, days), back) for a in reversed(rates)]
+        svg.append(polygon(near + far, color, 0.63))
+
+    # Expose the three regions at the right-hand boundary: APY = 10%.
+    apy = APY_LIMIT
+    near_bounds = [0.0, edge(apy, front, FIRST_FLOAT), edge(apy, front, LAST_FLOAT), height]
+    far_bounds = [0.0, edge(apy, back, FIRST_FLOAT), edge(apy, back, LAST_FLOAT), height]
+    for i, color in enumerate((DEBIT_FILL, TIMING_FILL, CREDIT_FILL)):
+        svg.append(polygon([
+            point(apy, near_bounds[i], front), point(apy, far_bounds[i], back),
+            point(apy, far_bounds[i + 1], back), point(apy, near_bounds[i + 1], front),
+        ], color, 0.86))
+    svg.extend(face(front, 0.88))
+    svg.append(polygon([point(a, height, d) for a, d in
+                        ((0.0, front), (APY_LIMIT, front), (APY_LIMIT, back), (0.0, back))],
+                       "none"))
+    for tick in range(5):
+        svg.append(_label(75, 317 - 43.5 * tick, f"{tick}%", anchor="end", style="fine"))
+    for tick in range(0, 11, 2):
+        svg.append(_label(83 + 37 * tick, 332 + 4.8 * tick, f"{tick}%", anchor="middle", style="fine"))
+    for tick in range(1, 4):
+        depth = (3 - tick) / 2
+        svg.append(_label(479 + 137 * depth, 380 - 90 * depth, f"{tick}%", style="fine"))
+    svg.extend([
+        '<text x="24" y="227" transform="rotate(-90 24 227)" text-anchor="middle">Credit cash back</text>',
+        _label(264, 399, "Bank APY", anchor="middle"),
+        '<text x="550" y="379" transform="rotate(-33 550 379)" text-anchor="middle">Debit cash back</text>',
+        _label(83, 440, "July purchases · payment on August 31", style="fine"),
+        "</svg>",
+    ])
+    return "\n".join(svg) + "\n"
+
+
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="existing output directory")
     args = parser.parse_args()
+    (args.output / "cashback-winner-volume.svg").write_text(winner_volume(), encoding="utf-8")
     (args.output / "cashback-winner-slices.svg").write_text(winner_slices(), encoding="utf-8")
     (args.output / "cashback-cutoff-contours.svg").write_text(cutoff_contours(), encoding="utf-8")
 

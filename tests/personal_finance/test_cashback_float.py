@@ -14,7 +14,7 @@ from notes.personal_finance.cashback_float import (
     print_tables,
 )
 
-from notes.personal_finance.cashback_regions import cutoff_contours, winner_slices
+from notes.personal_finance.cashback_regions import cutoff_contours, winner_slices, winner_volume
 
 
 def test_month_end_calendar_includes_all_days_and_rolls_over() -> None:
@@ -91,3 +91,9 @@ def test_published_winner_figures_match_generator() -> None:
     folder = Path(__file__).resolve().parents[2] / "notes/personal_finance"
     assert (folder / "cashback-winner-slices.svg").read_text(encoding="utf-8") == winner_slices()
     assert (folder / "cashback-cutoff-contours.svg").read_text(encoding="utf-8") == cutoff_contours()
+
+
+def test_volume_matches_the_published_figure() -> None:
+    folder = Path(__file__).resolve().parents[2] / "notes/personal_finance"
+    assert (folder / "cashback-winner-volume.svg").read_text(encoding="utf-8") == winner_volume()
+    assert "Jul 15 · 48%" in cutoff_contours()

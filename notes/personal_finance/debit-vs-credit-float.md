@@ -144,7 +144,11 @@ At **0.5% APY**, moving a purchase from July 31 to July 1 adds only about **4¢*
 
 ### The third axis: debit cash back
 
-The grid above holds debit cash back at 3%. The three slices below use **1%, 2%, and 3% debit**. Each one plots bank APY against credit cash back.
+The grid above holds debit cash back at 3%, but APY, credit cash back, and debit cash back together fill a three-dimensional space. The two sloping boundaries split it into three volumes: **blue** for debit all month, **green** for credit all month, and **yellow** where the purchase day decides. The front face uses 3% debit; moving back lowers the debit rate to 1%.
+
+![Three-dimensional view of the blue debit, yellow timing-dependent, and green credit regions, with axes for bank APY, credit cash back, and debit cash back.](cashback-winner-volume.svg)
+
+The three slices below cut across that volume at **1%, 2%, and 3% debit**. Each one plots bank APY against credit cash back.
 
 ![Three debit cash-back slices. Blue means debit wins all month, green means credit matches or wins all month, and yellow means the purchase date changes which card wins.](cashback-winner-slices.svg)
 
@@ -165,6 +169,27 @@ d_*=\frac{365\ln(1+g)}{\ln(1+a)}.
 $$
 
 If you buy on July day $j$ and pay August 31, you have $62-j$ days. The latest qualifying purchase date is therefore $\lfloor62-d_*\rfloor$, capped at 31. A result below 1 means no date qualifies. For a purchase month with $M$ days followed by a repayment month with $N$ days, replace 62 with $M+N$ under the same month-end rule. For any actual statement, compare the days to its actual payment date with $d_*$. If the credit reward already matches or exceeds debit, it needs no positive float to match it; at zero APY, only cash back matters.
+
+### How much of the month favors credit?
+
+For a purchase month of $M$ days and a repayment month of $N$ days, the number of qualifying purchase days and their share of the month are
+
+$$
+n=\min\!\left(M,\max\!\left(0,\left\lfloor M+N-d_*\right\rfloor\right)\right),
+\qquad
+p=\frac{n}{M}.
+$$
+
+The contour labels show both the cutoff date and that month's qualifying share. At 4% APY and a 0.5-point gap, $n=15$ in July, so credit matches or wins on **15/31 days, or 48.4% of the month**. That's also the probability credit matches or wins if the purchase date is uniformly random. If your spending clusters around payday, use the share of spending on those dates instead; the formula gives the cutoff, not your spending pattern.
+
+For a quick continuous picture of the dividing surface, let $u$ be the fraction of the way through the purchase month, measured from the first day to the last. The modeled float is $d(u)=M+N-1-(M-1)u$, so the boundary is
+
+$$
+u_*=\frac{M+N-1-d_*}{M-1}.
+$$
+
+Before that boundary credit wins, after it debit wins, and on it the benefits tie. For the July example the continuous crossing is about **49%** of the way from the first day to the last. The discrete **48.4%** is the share of whole eligible dates; the two are not quite the same. The figure uses July as its reference month rather than treating February as a 31-day month.
+
 
 ## 6. Full calendar-year results
 
