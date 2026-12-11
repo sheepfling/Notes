@@ -99,11 +99,13 @@ def information_fusion(
     estimated_covariance = np.linalg.solve(precision, np.eye(a.shape[1]))
     # A general solve can add skew even when the input precision is symmetric.
     estimated_covariance = 0.5 * estimated_covariance + 0.5 * estimated_covariance.T
+    # Normalize the observation vector before the dot product: a representable
+    # mean can otherwise have an overflowing or underflowing intermediate RHS.
+    observation_scale = float(np.max(np.abs(b))) or 1.0
     with np.errstate(over="ignore", invalid="ignore"):
-        rhs = a.T @ b
-    if not np.isfinite(rhs).all():
-        raise np.linalg.LinAlgError("normal-equation right side is not finite")
-    return _checked_estimate(np.linalg.solve(precision, rhs), estimated_covariance)
+        rhs = a.T @ (b / observation_scale)
+        mean = np.linalg.solve(precision, rhs) * observation_scale
+    return _checked_estimate(mean, estimated_covariance)
 
 
 def qr_information(
@@ -144,6 +146,11 @@ def covariance_intersection(first: Estimate, second: Estimate, weight: float) ->
         raise ValueError("CI weight must be between zero and one")
     if first.mean.ndim != 1 or first.mean.shape != second.mean.shape:
         raise ValueError("CI requires matching full-state vectors")
+    if weight in (0.0, 1.0):
+        selected = first if weight == 1.0 else second
+        if selected.mean.size == 0 or selected.covariance.shape != (selected.mean.size,) * 2:
+            raise ValueError("CI requires a covariance for each state coordinate")
+        return _checked_estimate(selected.mean, selected.covariance)
     design = np.eye(first.mean.size)
     a1, b1 = whiten(first.mean, design, first.covariance)
     a2, b2 = whiten(second.mean, design, second.covariance)

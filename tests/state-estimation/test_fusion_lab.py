@@ -125,9 +125,19 @@ def test_materialization_rejects_covariance_lost_to_roundoff() -> None:
         from_factor(factor, rhs)
 
 
-def test_normal_rhs_overflow_is_not_a_valid_estimate() -> None:
-    with pytest.raises(np.linalg.LinAlgError, match="right side"):
-        information_fusion(np.array([1e308]), np.array([[2.0]]), np.eye(1))
+@pytest.mark.parametrize(
+    ("reading", "slope", "expected"), [(1e308, 2.0, 5e307), (1e-230, 1e-100, 1e-130)]
+)
+def test_normal_rhs_is_scaled(reading: float, slope: float, expected: float) -> None:
+    result = information_fusion(np.array([reading]), np.array([[slope]]), np.eye(1))
+    assert result.mean.item() == pytest.approx(expected, abs=0)
+
+
+def test_ci_endpoint_does_not_whiten_the_ignored_input() -> None:
+    wanted = Estimate(np.array([3.0]), np.eye(1))
+    ignored = Estimate(np.array([1e220]), np.array([[1e-200]]))
+    assert covariance_intersection(ignored, wanted, 0.0).mean.item() == 3.0
+    assert covariance_intersection(wanted, ignored, 1.0).mean.item() == 3.0
 
 
 def test_materialization_and_whitening_share_a_covariance_tolerance() -> None:
