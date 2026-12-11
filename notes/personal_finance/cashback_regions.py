@@ -11,6 +11,8 @@ from notes.personal_finance.cashback_float import BANK_APY, DEBIT_REWARD, mean_f
 FIRST_FLOAT: Final = 61
 LAST_FLOAT: Final = 31
 APY_LIMIT: Final = 0.10
+DEBIT_FRONT: Final = 0.03
+DEBIT_BACK: Final = 0.01
 DEBIT_FILL: Final = "#dceafa"
 CREDIT_FILL: Final = "#d8eee4"
 TIMING_FILL: Final = "#ffe394"
@@ -160,9 +162,15 @@ def cutoff_contours() -> str:
     return "\n".join(svg) + "\n"
 
 
+def side_debit_edges(apy: float) -> tuple[float, ...]:
+    """Split the side face wherever a binding surface meets zero credit cash back."""
+    crossings = (mean_float_return((days,), apy) for days in (FIRST_FLOAT, LAST_FLOAT))
+    return (DEBIT_BACK, *sorted(d for d in crossings if DEBIT_BACK < d < DEBIT_FRONT), DEBIT_FRONT)
+
+
 def winner_volume() -> str:
     """Project the two binding surfaces and the three volumes into an SVG."""
-    front, back = 0.03, 0.01
+    front, back = DEBIT_FRONT, DEBIT_BACK
     height = 0.04
     svg = _svg(462, "Three-dimensional reward space: debit, timing-dependent, and credit regions")
 
@@ -208,18 +216,26 @@ def winner_volume() -> str:
     svg.extend(face(back, 0.68))
     for days, color in ((FIRST_FLOAT, "#eed077"), (LAST_FLOAT, "#fff2bb")):
         near = [point(a, edge(a, front, days), front) for a in rates]
-        far = [point(a, edge(a, back, days), back) for a in reversed(rates)]
+        # A surface ends where credit cash back reaches zero. Its far edge
+        # follows that intersection rather than stretching across the floor.
+        far = []
+        for a in reversed(rates):
+            debit = max(back, mean_float_return((days,), a))
+            far.append(point(a, edge(a, debit, days), debit))
         svg.append(polygon(near + far, color, 0.63))
 
-    # Expose the three regions at the right-hand boundary: APY = 10%.
+    # At maximum APY, split the face at each zero-credit crossing so that
+    # interpolation inside each strip stays on one linear piece.
     apy = APY_LIMIT
-    near_bounds = [0.0, edge(apy, front, FIRST_FLOAT), edge(apy, front, LAST_FLOAT), height]
-    far_bounds = [0.0, edge(apy, back, FIRST_FLOAT), edge(apy, back, LAST_FLOAT), height]
-    for i, color in enumerate((DEBIT_FILL, TIMING_FILL, CREDIT_FILL)):
-        svg.append(polygon([
-            point(apy, near_bounds[i], front), point(apy, far_bounds[i], back),
-            point(apy, far_bounds[i + 1], back), point(apy, near_bounds[i + 1], front),
-        ], color, 0.86))
+    edges = side_debit_edges(apy)
+    for near_debit, far_debit in zip(edges[1:], edges):
+        near_bounds = [0.0, edge(apy, near_debit, FIRST_FLOAT), edge(apy, near_debit, LAST_FLOAT), height]
+        far_bounds = [0.0, edge(apy, far_debit, FIRST_FLOAT), edge(apy, far_debit, LAST_FLOAT), height]
+        for i, color in enumerate((DEBIT_FILL, TIMING_FILL, CREDIT_FILL)):
+            svg.append(polygon([
+                point(apy, near_bounds[i], near_debit), point(apy, far_bounds[i], far_debit),
+                point(apy, far_bounds[i + 1], far_debit), point(apy, near_bounds[i + 1], near_debit),
+            ], color, 0.86))
     svg.extend(face(front, 0.88))
     svg.append(polygon([point(a, height, d) for a, d in
                         ((0.0, front), (APY_LIMIT, front), (APY_LIMIT, back), (0.0, back))],

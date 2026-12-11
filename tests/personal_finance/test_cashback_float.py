@@ -14,7 +14,7 @@ from notes.personal_finance.cashback_float import (
     print_tables,
 )
 
-from notes.personal_finance.cashback_regions import cutoff_contours, winner_slices, winner_volume
+from notes.personal_finance.cashback_regions import cutoff_contours, side_debit_edges, winner_slices, winner_volume
 
 
 def test_month_end_calendar_includes_all_days_and_rolls_over() -> None:
@@ -97,3 +97,12 @@ def test_volume_matches_the_published_figure() -> None:
     folder = Path(__file__).resolve().parents[2] / "notes/personal_finance"
     assert (folder / "cashback-winner-volume.svg").read_text(encoding="utf-8") == winner_volume()
     assert "Jul 15 · 48%" in cutoff_contours()
+
+
+def test_volume_side_preserves_zero_credit_kink() -> None:
+    early_interest = mean_float_return((61,), 0.10)
+    edges = side_debit_edges(0.10)
+    assert edges == pytest.approx((0.01, early_interest, 0.03))
+    # Interpolation from the kink yields the same cutoff as the 2% slice.
+    interpolated = (0.02 - edges[1]) * (0.03 - early_interest) / (edges[2] - edges[1])
+    assert interpolated == pytest.approx(0.02 - early_interest)
