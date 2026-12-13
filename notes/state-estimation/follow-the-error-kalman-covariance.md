@@ -1,15 +1,13 @@
-# Follow the Error: Why Kalman Covariance Updates Look the Way They Do
+# Kalman covariance prediction and the Joseph update
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: kalman-filter, covariance, state-estimation, linear-algebra
 
-In the notebook I tried to find the covariance of a corrected estimate by multiplying two long expressions. It worked its way into nine terms, and then I had to work out which ones survived. The nicer derivation starts one step earlier: subtract the estimate from the actual state and follow that difference.
+Derive the linear Kalman covariance equations from $e=x-\hat x$. An uncorrelated process-noise term gives $P^-=FP^+F^\mathsf{T}+Q$. The measurement correction gives the Joseph form, which also applies to a fixed nonoptimal gain under the stated noise assumptions.
 
-The estimate tells you where your best guess is. The **error covariance** tells you how uncertain that guess is and which directions tend to be wrong together. The prediction and correction steps both update it for the same reason: they transform an existing error and add a new source of noise.
-
-## Prediction: move the uncertainty, then add process noise
+## Prediction covariance
 
 Write the current estimation error as $e_k^+=x_k-\hat x_k^+$. The physical model advances the state by $x_{k+1}=F x_k+w_k$, while the estimator advances its guess by $\hat x_{k+1}^-=F\hat x_k^+$. It doesn't know the particular draw of $w_k$. Subtract the two equations:
 
@@ -25,7 +23,7 @@ $$
 
 The $FPF^\mathsf{T}$ on the left page was right for the linear transform alone. The $+Q$ belongs to the noisy model on the right page.
 
-## Correction: use the innovation, then follow what’s left
+## Measurement correction
 
 At measurement time, let $y=Hx+v$, with measurement-noise covariance $R$. The **innovation** $y-H\hat x^-$ is the difference between the actual reading and its prior prediction. It contains two things: the part of the prior state error that the sensor sees, $He^-$, and the sensor noise $v$. The gain $K$ says how much of that innovation to put into the state estimate:
 
@@ -47,7 +45,7 @@ $$
 
 Notice why the minus sign on $Kv$ doesn't survive in its covariance: it is multiplied by a second minus sign. Zero mean alone would not make the cross terms vanish. If prior error and measurement noise are correlated, those terms have to be kept. None of the covariance algebra above requires Gaussian noise; it requires finite second moments and the stated lack of correlation.
 
-## A one-number example
+## Scalar example
 
 Suppose the prior variance is $4$, the sensor directly measures the state ($H=1$), and its noise variance is $1$. For a scalar gain $k$, the corrected variance is
 
@@ -58,7 +56,5 @@ $$
 At $k=0$, we ignore the sensor and keep variance $4$. At $k=1$, we use the sensor reading alone, with variance $1$. The minimum is at $k=4/5$, where $0.16$ of variance comes from the old error and $0.64$ comes from the sensor. The result is $0.80$, lower than either input alone.
 
 This also shows why the familiar short expression $(I-KH)P^-$ needs care. It agrees with the Joseph form in exact arithmetic for the Kalman gain, but not for an arbitrary gain. If we chose $k=1/2$ in this example, the short expression would give $2$; the actual error variance would be $1.25$. The Joseph form also keeps the answer expressed as the sum of two positive-semidefinite terms, rather than hiding the measurement-noise term in a subtraction.
-
-That was the payoff of the notebook calculation. **Prediction and correction use the same covariance rule.** What changes is the error map: $F$ for prediction, $I-KH$ for correction. Once you write down what happens to the error, the covariance update follows without nine terms.
 
 *Further reading: [Kalman’s original filtering paper](https://cs-www.cs.yale.edu/homes/yry/readings/general/Kalman1960.pdf) develops filtering around the covariance of the estimation error.*
