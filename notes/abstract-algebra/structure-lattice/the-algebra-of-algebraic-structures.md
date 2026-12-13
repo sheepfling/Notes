@@ -30,7 +30,7 @@ The notebook labeled the third column “inverse/division.” **Division** is th
 | I, D | Loop | Commutative loop |
 | A, I, D | Group | Abelian group |
 
-A blank in this table means **not required**, not forbidden. Every group is also a monoid, just as every square is a rectangle.
+A property omitted from a row is **not required**, not forbidden. Every group is also a monoid, just as every square is a rectangle.
 
 ![Seven-node lattice of required properties before adding commutativity. From magma, the three first steps are associativity, identity, and division. Monoid and loop lead to group.](algebra-property-lattice.svg)
 
@@ -56,7 +56,7 @@ Order the rows by how much they **require**. To combine two sets of requirements
 
 Take **semigroup** and **quasigroup**. Their shared requirements are just those of a magma. Their combined requirements are A and D, but that forces I, so their join is **group**. The raw union isn't the final answer; you have to close it under implication.
 
-Four switches would give $2^4=16$ exact yes/no patterns. The two patterns where A and D are true but I is false cannot happen, one for each setting of C. The other **14** do occur. Run `python notes/abstract-algebra/structure-lattice/check_properties.py` an explicit finite multiplication table for each one. The seven-node diagram shows the lattice before requiring commutativity; there is a second copy with C required, where each commutative structure also satisfies the corresponding weaker requirements. A commutative monoid is still a monoid.
+Four switches would give $2^4=16$ exact yes/no patterns. The two patterns where A and D are true but I is false cannot happen, one for each setting of C. The other **14** do occur. Run `python notes/abstract-algebra/structure-lattice/check_properties.py` to verify an explicit finite multiplication table for each one. The seven-node diagram shows the lattice before requiring commutativity; there is a second copy with C required, where each commutative structure also satisfies the corresponding weaker requirements. A commutative monoid is still a monoid.
 
 There's even a difference from ordinary set algebra. In this lattice,
 
