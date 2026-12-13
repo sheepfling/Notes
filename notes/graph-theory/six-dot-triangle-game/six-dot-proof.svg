@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" role="img" aria-labelledby="title detail">
+<title id="title">A triangle in either case</title>
+<desc id="detail">From P, three red spokes go to A, B and C. Red AB closes a triangle on the left; on the right, the blue edges make ABC.</desc>
+<rect width="560" height="260" rx="16" fill="#faf6ec"/>
+<g font-family="system-ui,sans-serif" fill="#19263b">
+<path d="M280 30v200" stroke="#d9d1c0" stroke-width="1.5"/>
+<polygon points="140.00,53.00 204.95,90.50 140.00,203.00" fill="#a63729" opacity=".13"/>
+<path d="M140.00 53.00L204.95 90.50" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M140.00 53.00L140.00 203.00" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M140.00 53.00L75.05 90.50" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M140.00 53.00L204.95 165.50" fill="none" stroke="#a29d91" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M140.00 53.00L75.05 165.50" fill="none" stroke="#a29d91" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M204.95 90.50L140.00 203.00" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M204.95 90.50L75.05 90.50" fill="none" stroke="#a29d91" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M140.00 203.00L75.05 90.50" fill="none" stroke="#a29d91" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="140.00" cy="53.00" r="11" fill="#19263b"/><text x="140.00" y="57.00" fill="white" font-size="11" text-anchor="middle">P</text><circle cx="204.95" cy="90.50" r="11" fill="#19263b"/><text x="204.95" y="94.50" fill="white" font-size="11" text-anchor="middle">A</text><circle cx="204.95" cy="165.50" r="11" fill="#19263b"/><text x="204.95" y="169.50" fill="white" font-size="11" text-anchor="middle"> </text><circle cx="140.00" cy="203.00" r="11" fill="#19263b"/><text x="140.00" y="207.00" fill="white" font-size="11" text-anchor="middle">B</text><circle cx="75.05" cy="165.50" r="11" fill="#19263b"/><text x="75.05" y="169.50" fill="white" font-size="11" text-anchor="middle"> </text><circle cx="75.05" cy="90.50" r="11" fill="#19263b"/><text x="75.05" y="94.50" fill="white" font-size="11" text-anchor="middle">C</text>
+<text x="140" y="33" text-anchor="middle" font-size="18" font-weight="700">A red edge exists</text>
+<text x="140" y="236" text-anchor="middle" font-size="15">PAB is red</text>
+<polygon points="484.95,90.50 420.00,203.00 355.05,90.50" fill="#225da5" opacity=".13"/>
+<path d="M420.00 53.00L484.95 90.50" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M420.00 53.00L420.00 203.00" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M420.00 53.00L355.05 90.50" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M420.00 53.00L484.95 165.50" fill="none" stroke="#a29d91" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M420.00 53.00L355.05 165.50" fill="none" stroke="#a29d91" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M484.95 90.50L420.00 203.00" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M484.95 90.50L355.05 90.50" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M420.00 203.00L355.05 90.50" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<circle cx="420.00" cy="53.00" r="11" fill="#19263b"/><text x="420.00" y="57.00" fill="white" font-size="11" text-anchor="middle">P</text><circle cx="484.95" cy="90.50" r="11" fill="#19263b"/><text x="484.95" y="94.50" fill="white" font-size="11" text-anchor="middle">A</text><circle cx="484.95" cy="165.50" r="11" fill="#19263b"/><text x="484.95" y="169.50" fill="white" font-size="11" text-anchor="middle"> </text><circle cx="420.00" cy="203.00" r="11" fill="#19263b"/><text x="420.00" y="207.00" fill="white" font-size="11" text-anchor="middle">B</text><circle cx="355.05" cy="165.50" r="11" fill="#19263b"/><text x="355.05" y="169.50" fill="white" font-size="11" text-anchor="middle"> </text><circle cx="355.05" cy="90.50" r="11" fill="#19263b"/><text x="355.05" y="94.50" fill="white" font-size="11" text-anchor="middle">C</text>
+<text x="420" y="33" text-anchor="middle" font-size="18" font-weight="700">No red edge exists</text>
+<text x="420" y="236" text-anchor="middle" font-size="15">ABC is blue</text>
+</g>
+</svg>

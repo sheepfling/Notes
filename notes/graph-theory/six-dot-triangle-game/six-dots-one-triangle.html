@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Six Dots, One Triangle</title>
+<style>
+:root{--paper:#fbf7ed;--ink:#19263b;--muted:#505c6b;--line:#d9d1c0;--red:#a63729;--blue:#225da5;--white:#fffdf7;--night:#17243b;--tint:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,sans-serif}
+a{color:#245795;text-underline-offset:.16em}
+a:focus-visible,button:focus-visible{outline:3px solid #126171;outline-offset:4px}
+header{padding:clamp(2.2rem,7vw,5rem) max(1.1rem,calc((100vw - 960px)/2));background:var(--night);color:#fff9ec}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(175px,.65fr);align-items:center;gap:1.4rem}
+.kicker,.chapter{display:block;font-weight:750;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.kicker{color:#f7bb91}
+h1,h2{font-family:Georgia,serif;line-height:1.07}
+h1{font-size:clamp(3rem,8vw,6.35rem);letter-spacing:-.055em;margin:.25em 0 .16em}
+h2{font-size:clamp(1.95rem,4.5vw,3.1rem);letter-spacing:-.034em;margin:.2rem 0 .7rem}
+.dek{font-size:clamp(1.05rem,2.25vw,1.27rem);line-height:1.48;color:#e0e5ef;max-width:34rem;margin:0}
+.hero a{color:#ffe0cb;display:inline-block;margin-top:.9rem}
+.hero svg{width:100%;max-width:250px;justify-self:center}
+main{max-width:1000px;padding:0 1.1rem;margin:auto}
+section{padding:2.55rem 0;border-bottom:1px solid var(--line)}
+.chapter{color:#884432}
+.lead{max-width:43rem;margin:.4rem 0 1.25rem}
+.game,.proof,.compare{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:1.6rem;align-items:center}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:clamp(.8rem,2.25vw,1.45rem);min-width:0}
+.game .card{align-self:stretch}
+.board{aspect-ratio:1;width:100%;max-width:355px;margin:auto;position:relative}
+.board svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;transform:translate(-50%,-50%);min-height:44px;min-width:44px;background:var(--night);color:#fff;border:2px solid var(--white);border-radius:50%;font-weight:750;padding:0}
+.dot[aria-pressed="true"]{background:#f4cc7a;color:var(--night);box-shadow:0 0 0 3px var(--night)}
+.dot:disabled{opacity:.8}
+button{font:inherit;cursor:pointer;color:var(--ink);touch-action:manipulation}
+button:disabled{cursor:default;opacity:.54}
+.controls{display:flex;flex-wrap:wrap;gap:.48rem;margin:.4rem 0 1rem}
+.control{border:1px solid #a6a398;border-radius:8px;background:var(--white);min-height:44px;padding:.37rem .72rem;font-weight:650;font-size:.91rem}
+.control[aria-pressed="true"]{background:var(--night);color:#fff;border-color:var(--night)}
+.label{display:block;font-weight:750;font-size:.9rem;margin:.35rem 0 0}
+#status{font-weight:750;padding:.72rem .8rem;background:var(--tint);border-left:4px solid var(--blue);margin:1rem 0 .25rem}
+#status[data-color="red"]{background:#faeee7;border-color:var(--red)}
+#details{margin:.25rem 0 .85rem;color:var(--muted);font-size:.93rem;min-height:2.9em}
+.legend{display:flex;flex-wrap:wrap;gap:.75rem;color:var(--muted);font-size:.87rem;margin:.4rem 0 0}
+.legend b::before{content:"";display:inline-block;width:1.7rem;vertical-align:.2em;border-top:3px solid var(--red);margin-right:.3rem}
+.legend b:last-child::before{border-top:3px dashed var(--blue)}
+figure{margin:0}
+figcaption,.note{color:var(--muted);font-size:.93rem}
+.proof svg,.compare svg{display:block;margin:auto;width:min(100%,320px);height:auto}
+.figure-title{color:var(--ink);display:block;font-weight:750;margin-bottom:.2rem}
+.proofbox{min-height:5.6rem}
+.callout{background:#fff3d9;border-left:4px solid #b36525;padding:.65rem .9rem;margin:1.25rem 0 0}
+footer{max-width:1000px;margin:auto;padding:1.1rem 1.1rem 2.3rem;color:var(--muted);font-size:.88rem}
+.math{font-family:Georgia,serif;font-size:1.12em}
+@media(max-width:675px){.hero{grid-template-columns:1fr;gap:.4rem}.hero svg{display:none}.game,.proof,.compare{grid-template-columns:1fr;gap:1rem}section{padding:2rem 0}.game .card{order:2}.game .board{order:1}.proofbox{min-height:0}}
+@media(prefers-reduced-motion:no-preference){.dot,.control{transition:background-color .15s}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<div>
+<p class="kicker">Notebook mathematics · Graphs &amp; games</p>
+<h1>Six Dots,<br>One Triangle</h1>
+<p class="dek">Two pencils. Fifteen possible lines. A little game with a surprisingly short proof that somebody has to finish a triangle.</p>
+<a href="#play">Play the notebook game ↓</a>
+</div>
+<svg viewBox="0 0 240 240" role="img" aria-label="A hexagon with a terracotta triangle drawn between three alternating vertices">
+<path d="M120 19 207 69 207 171 120 221 33 171 33 69Z" fill="none" stroke="#72849f" stroke-width="2.5"/>
+<path d="M120 19 207 171 33 171Z" fill="#f2a07d" fill-opacity=".18" stroke="#f2a07d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M33 69 207 69 120 221Z" fill="none" stroke="#8cb8ee" stroke-width="3" stroke-dasharray="8 7"/>
+<g fill="#fff9ec"><circle cx="120" cy="19" r="7"/><circle cx="207" cy="69" r="7"/><circle cx="207" cy="171" r="7"/><circle cx="120" cy="221" r="7"/><circle cx="33" cy="171" r="7"/><circle cx="33" cy="69" r="7"/></g>
+</svg>
+</div>
+</header>
+<main>
+<section id="play">
+<span class="chapter">01 / Play</span>
+<h2>Two pencils, one board</h2>
+<p class="lead">Take turns. Tap two original dots to claim the edge between them. A crossing is not a new dot. In the notebook version, the first player to close a triangle in their own color wins. In standard <em>Sim</em>, that player loses.</p>
+<div class="game">
+<div id="board" class="board" role="group" aria-label="Game board: choose two numbered dots"><svg id="lines" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
+<div class="card">
+<div role="group" aria-label="Number of dots">
+<span class="label">Board size</span>
+<div class="controls"><button class="control" data-n="5" aria-pressed="false">5 dots</button><button class="control" data-n="6" aria-pressed="true">6 dots</button></div>
+</div>
+<div role="group" aria-label="Triangle rule">
+<span class="label">What does a triangle do?</span>
+<div class="controls"><button class="control" data-mode="win" aria-pressed="true">Wins</button><button class="control" data-mode="lose" aria-pressed="false">Loses (Sim)</button></div>
+</div>
+<p id="status" role="status" aria-live="polite">Red to move</p>
+<p id="details" aria-live="polite">Choose two dots. Red goes first.</p>
+<div class="controls"><button id="undo" class="control" disabled>Undo</button><button id="reset" class="control">Reset board</button></div>
+<p class="legend"><b>Red, solid</b><b>Blue, dashed</b></p>
+<p class="note">Two players share this board. Changing a rule starts a fresh game.</p>
+<noscript><p>JavaScript is needed for the playable board. The full proof is below.</p></noscript>
+</div>
+</div>
+</section>
+<section>
+<span class="chapter">02 / The argument</span>
+<h2>Pick any dot. Look at its five lines.</h2>
+<p class="lead">Imagine the six-dot board filled in with red and blue. One color must appear on at least three of the five edges from your chosen dot. Call that color red, and call the three neighbors A, B, and C. Now look only at the edges between A, B, and C.</p>
+<div class="proof">
+<figure class="card"><svg id="proof" viewBox="0 0 320 320" role="img" aria-label="Three red spokes from one vertex and the two ways to finish a monochromatic triangle"></svg><figcaption>Only the edges used in the argument are emphasized. Gray edges are irrelevant to the case.</figcaption></figure>
+<div>
+<div class="controls" role="group" aria-label="Proof case">
+<button class="control" data-case="red" aria-pressed="true">A red edge exists</button><button class="control" data-case="blue" aria-pressed="false">No red edges</button>
+</div>
+<p id="prooftext" class="proofbox" aria-live="polite"><strong>A red edge exists.</strong> If A–B is red, it closes a red triangle with the original dot.</p>
+<p><strong>If any edge between the three neighbors is red,</strong> that edge closes a red triangle with the original dot. <strong>If none is red,</strong> all three are blue, so A–B–C itself is a blue triangle.</p>
+</div>
+</div>
+<p class="callout"><strong>Therefore six dots can’t draw.</strong> A filled board must contain a triangle of one color, so someone must make the first one before or on the last edge. This proves a result exists, not which player can force it.</p>
+</section>
+<section>
+<span class="chapter">03 / Change one thing</span>
+<h2>Five dots can get away with it</h2>
+<div class="compare">
+<figure class="card"><svg id="five" viewBox="0 0 320 320" role="img" aria-label="Five dots with a solid red pentagon and dashed blue pentagram; all edges are used and neither color has a triangle"></svg><figcaption>All ten edges are claimed: five in the rim and five in the star.</figcaption></figure>
+<div><p>Color the outside pentagon red and its five diagonals blue. Red makes a five-cycle. Blue makes another five-cycle, drawn as a pentagram. Neither has a triangle: the crossings of the star are not vertices.</p>
+<p>This can happen in a real game. Take turns claiming an unused rim edge in red and an unused star edge in blue. At no point can either color have a triangle that isn’t on the final board.</p>
+<p>The two boards together give the classic Ramsey result <span class="math"><strong>R(3,3) = 6</strong></span>: six is the smallest number of dots that guarantees a triangle of one color, no matter how the edges are colored.</p>
+</div>
+</div>
+</section>
+</main>
+<footer>Adapted from notebook game rules. No notebook photos. For the original triangle-loses rule, see <a href="https://boardgamegeek.com/boardgame/33153/game-sim">Gustavus Simmons’s <em>Sim</em></a>. The board works offline.</footer>
+<script id="engine">
+"use strict";
+function allEdges(n){
+  const out=[];
+  for(let a=0;a<n;a++) for(let b=a+1;b<n;b++) out.push([a,b]);
+  return out;
+}
+function edgeKey(a,b){return a<b ? a+":"+b : b+":"+a;}
+function triangle(n,edges,color){
+  for(let a=0;a<n;a++) for(let b=a+1;b<n;b++) for(let c=b+1;c<n;c++){
+    const sides=[edgeKey(a,b),edgeKey(b,c),edgeKey(a,c)];
+    if(sides.every(key => edges.get(key)===color)) return [a,b,c];
+  }
+  return null;
+}
+function outcome(n,history,mode){
+  const edges=new Map(history.map(m => [edgeKey(m.a,m.b),m.color]));
+  if(!history.length) return {edges,shape:null,winner:null,draw:false};
+  const last=history[history.length-1].color;
+  const shape=triangle(n,edges,last);
+  if(shape) return {edges,shape,winner:mode==="win"?last:other(last),draw:false};
+  return {edges,shape:null,winner:null,draw:history.length===n*(n-1)/2};
+}
+function other(c){return c==="red"?"blue":"red";}
+function fiveColor(a,b){return Math.abs(a-b)===1||Math.abs(a-b)===4?"red":"blue";}
+</script>
+<script>
+"use strict";
+const SVG="http://www.w3.org/2000/svg";
+const colors={red:"#a63729",blue:"#225da5",gray:"#d7d0c1",ink:"#19263b"};
+const btns=selector=>Array.from(document.querySelectorAll(selector));
+const byId=id=>document.getElementById(id);
+const board=byId("board"), lines=byId("lines");
+let n=6,mode="win",history=[],selected=null,dots=[];
+function points(k){
+  return Array.from({length:k},(_,i)=>{
+    const angle=-Math.PI/2+2*Math.PI*i/k;
+    return [160+114*Math.cos(angle),160+114*Math.sin(angle)];
+  });
+}
+function svgEl(parent,name,attrs){
+  const el=document.createElementNS(SVG,name);
+  for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
+  parent.append(el);return el;
+}
+function line(svg,p,a,b,c,width,opacity=1){
+  const [x1,y1]=p[a],[x2,y2]=p[b];
+  const attrs={x1,y1,x2,y2,stroke:colors[c],"stroke-width":width,"stroke-linecap":"round",opacity};
+  if(c==="blue")attrs["stroke-dasharray"]="8 6";
+  svgEl(svg,"line",attrs);
+}
+function fillTriangle(svg,p,shape,color){
+  svgEl(svg,"polygon",{points:shape.map(i=>p[i].join(",")).join(" "),fill:colors[color],opacity:.13});
+}
+function plainDots(svg,p,labels){
+  for(let i=0;i<p.length;i++){
+    const [cx,cy]=p[i];
+    svgEl(svg,"circle",{cx,cy,r:10,fill:colors.ink});
+    if(labels[i])svgEl(svg,"text",{x:cx,y:cy+4,fill:"#fff","text-anchor":"middle","font-size":"10","font-weight":"700"}).textContent=labels[i];
+  }
+}
+function pressed(buttons,current,pick){
+  for(const b of buttons)b.setAttribute("aria-pressed",String(pick(b)===current));
+}
+function initDots(){
+  for(const b of dots)b.remove();
+  dots=points(n).map(([x,y],i)=>{
+    const b=document.createElement("button");b.className="dot";b.type="button";
+    b.textContent=String(i+1);b.setAttribute("aria-label","Dot "+(i+1));
+    b.style.left=(x/3.2)+"%";b.style.top=(y/3.2)+"%";
+    b.addEventListener("click",()=>select(i));board.append(b);return b;
+  });
+}
+function title(c){return c==="red"?"Red":"Blue";}
+function render(message){
+  const o=outcome(n,history,mode),p=points(n);
+  const turn=history.length%2===0?"red":"blue";
+  lines.replaceChildren();
+  if(o.shape)fillTriangle(lines,p,o.shape,history[history.length-1].color);
+  for(const [a,b] of allEdges(n)){
+    const color=o.edges.get(edgeKey(a,b));
+    const onTriangle=o.shape?.includes(a)&&o.shape?.includes(b);
+    line(lines,p,a,b,color||"gray",color?(onTriangle?6:3.8):1,color?(o.shape && !onTriangle ? .44 : 1):.62);
+  }
+  for(const [i,b] of dots.entries()){
+    b.disabled=Boolean(o.winner||o.draw);
+    b.setAttribute("aria-pressed",String(i===selected));
+  }
+  const status=byId("status");
+  status.dataset.color=o.winner||turn;
+  status.textContent=o.winner?title(o.winner)+" wins.":o.draw?"Draw.":title(turn)+" to move.";
+  const last=history[history.length-1];
+  byId("details").textContent=message||(o.winner?
+    title(last.color)+" completed the triangle "+o.shape.map(i=>i+1).join("–")+".":
+    o.draw?"All edges are claimed and neither color has a triangle.":
+    selected===null?"Choose two dots. "+history.length+" of "+n*(n-1)/2+" edges claimed.":"Dot "+(selected+1)+" selected. Choose its partner.");
+  byId("undo").disabled=history.length===0;
+  pressed(btns("[data-n]"),n,b=>Number(b.dataset.n));
+  pressed(btns("[data-mode]"),mode,b=>b.dataset.mode);
+}
+function select(i){
+  const o=outcome(n,history,mode);
+  if(o.winner||o.draw)return;
+  if(selected===null){selected=i;render();return;}
+  if(selected===i){selected=null;render();return;}
+  if(o.edges.has(edgeKey(selected,i))){
+    render("That edge is already claimed. Choose another partner for dot "+(selected+1)+".");return;
+  }
+  history.push({a:selected,b:i,color:history.length%2===0?"red":"blue"});
+  selected=null;render();
+}
+function reset(){history=[];selected=null;render();}
+for(const b of btns("[data-n]"))b.addEventListener("click",()=>{
+  const size=Number(b.dataset.n);if(size===n)return;n=size;initDots();reset();
+});
+for(const b of btns("[data-mode]"))b.addEventListener("click",()=>{
+  if(b.dataset.mode===mode)return;mode=b.dataset.mode;reset();
+});
+byId("reset").addEventListener("click",reset);
+byId("undo").addEventListener("click",()=>{history.pop();selected=null;render();});
+board.addEventListener("keydown",event=>{if(event.key==="Escape"){selected=null;render();}});
+function drawProof(rule){
+  const svg=byId("proof"),p=points(6),chosen=[1,3,5];svg.replaceChildren();
+  fillTriangle(svg,p,rule==="red"?[0,1,3]:chosen,rule);
+  for(let a=1;a<6;a++)line(svg,p,0,a,chosen.includes(a)?"red":"blue",3.8);
+  if(rule==="red"){line(svg,p,1,3,"red",5);line(svg,p,1,5,"gray",1);line(svg,p,3,5,"gray",1);}
+  else for(const [a,b] of [[1,3],[1,5],[3,5]])line(svg,p,a,b,"blue",5);
+  plainDots(svg,p,["•","A","","B","","C"]);
+  pressed(btns("[data-case]"),rule,b=>b.dataset.case);
+  byId("prooftext").textContent=rule==="red"?
+    "A red edge exists. If A–B is red, it closes a red triangle with the original dot.":
+    "No red edges. All three sides between A, B, and C must be blue.";
+}
+for(const b of btns("[data-case]"))b.addEventListener("click",()=>drawProof(b.dataset.case));
+const five=byId("five"),p5=points(5);
+for(const [a,b] of allEdges(5))line(five,p5,a,b,fiveColor(a,b),4.5);
+plainDots(five,p5,["1","2","3","4","5"]);
+initDots();render();drawProof("red");
+</script>
+</body>
+</html>

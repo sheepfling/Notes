@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 266" role="img" aria-labelledby="title detail">
+<title id="title">Five dots can draw</title>
+<desc id="detail">A solid red pentagon and dashed blue pentagram use all ten edges without a monochromatic triangle.</desc>
+<rect width="316" height="266" rx="16" fill="#faf6ec"/>
+<g font-family="system-ui,sans-serif" fill="#19263b">
+<path d="M158.00 32.00L245.50 95.57" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M158.00 32.00L212.08 198.43" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M158.00 32.00L103.92 198.43" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M158.00 32.00L70.50 95.57" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M245.50 95.57L212.08 198.43" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M245.50 95.57L103.92 198.43" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M245.50 95.57L70.50 95.57" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M212.08 198.43L103.92 198.43" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<path d="M212.08 198.43L70.50 95.57" fill="none" stroke="#225da5" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M103.92 198.43L70.50 95.57" fill="none" stroke="#a63729" stroke-width="4" stroke-linecap="round"/>
+<circle cx="158.00" cy="32.00" r="11" fill="#19263b"/><text x="158.00" y="36.00" fill="white" font-size="11" text-anchor="middle">1</text><circle cx="245.50" cy="95.57" r="11" fill="#19263b"/><text x="245.50" y="99.57" fill="white" font-size="11" text-anchor="middle">2</text><circle cx="212.08" cy="198.43" r="11" fill="#19263b"/><text x="212.08" y="202.43" fill="white" font-size="11" text-anchor="middle">3</text><circle cx="103.92" cy="198.43" r="11" fill="#19263b"/><text x="103.92" y="202.43" fill="white" font-size="11" text-anchor="middle">4</text><circle cx="70.50" cy="95.57" r="11" fill="#19263b"/><text x="70.50" y="99.57" fill="white" font-size="11" text-anchor="middle">5</text>
+<text x="158" y="241" text-anchor="middle" font-size="17" font-weight="700">Two five-cycles, zero triangles</text>
+</g>
+</svg>
