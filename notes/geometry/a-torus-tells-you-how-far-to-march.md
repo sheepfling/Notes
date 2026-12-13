@@ -1,18 +1,15 @@
-# A torus tells you how far to march
+# Torus signed distance, gradient, and sphere tracing
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: geometry, signed-distance, sphere-tracing
 
-In an old notebook I had a ring, a few circles, and a derivative
-that ended up looking like the normal of a sphere. The torus has a
-good way to catch that mistake: **on the inner rim, the outward normal
-points into the hole.**
+For a ring torus, the signed distance follows from the distance to the center circle. Its gradient gives the outward normal where differentiable; on the inner wall that normal points into the hole.
 
 ![Cross-section through the torus axis, with two circular tube sections and arrows pointing out of the right-hand tube at both its inner and outer rims.](torus-section-and-normals.svg)
 
-## First find the center ring
+## Signed distance
 
 Take a ring torus around the $z$ axis. Its center ring has radius $R$
 and its tube radius is $r$, with $0<r<R$. At a point $(x,y,z)$, write
@@ -34,7 +31,7 @@ It’s negative inside the tube, zero on the surface, and positive
 outside. There's a **plus** between $q^2$ and $z^2$: they're squared
 lengths of perpendicular legs.
 
-## Keep the radial offset in the derivative
+## Gradient and singularities
 
 For $\rho>0$, the chain rule gives $\nabla\rho=(x/\rho,y/\rho,0)$.
 Differentiate $D$ using $q=\rho-R$:
@@ -52,7 +49,7 @@ gradient has unit length where defined. On the symmetry axis
 but this gradient does not: there isn't a unique nearest surface
 point there. Neither singularity is on the surface of this ring torus.
 
-## March along the ray, not along the gradient
+## Sphere tracing
 
 Take a ray $\mathbf p(t)=\mathbf o+t\mathbf v$, with $\|\mathbf v\|=1$,
 starting outside. If the current distance is $d(\mathbf p)>0$, the
@@ -81,5 +78,4 @@ outside:
 | 2 | 2.381353 | 0.017620 |
 | 3 | 2.363733 | 0.004779 |
 
-The distance chooses the **step size**. The ray chooses the **step
-direction**. Once you hit the torus, the gradient gives the **normal**.
+Use signed distance for the step length, the ray for the step direction, and the gradient for the surface normal.
