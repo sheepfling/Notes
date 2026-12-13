@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Six Dots, One Triangle</title>
+<title>The six-vertex triangle game</title>
 <style>
 :root{--paper:#fbf7ed;--ink:#19263b;--muted:#505c6b;--line:#d9d1c0;--red:#a63729;--blue:#225da5;--white:#fffdf7;--night:#17243b;--tint:#eef3fb}
 *{box-sizing:border-box}
@@ -62,8 +62,8 @@ footer{max-width:1000px;margin:auto;padding:1.1rem 1.1rem 2.3rem;color:var(--mut
 <div class="hero">
 <div>
 <p class="kicker">Notebook mathematics · Graphs &amp; games</p>
-<h1>Six Dots,<br>One Triangle</h1>
-<p class="dek">Two pencils. Fifteen possible lines. A little game with a surprisingly short proof that somebody has to finish a triangle.</p>
+<h1>The six-vertex<br>triangle game</h1>
+<p class="dek">A two-color edge game illustrating the Ramsey number R(3,3) = 6.</p>
 <a href="#play">Play the notebook game ↓</a>
 </div>
 <svg viewBox="0 0 240 240" role="img" aria-label="A hexagon with a terracotta triangle drawn between three alternating vertices">
@@ -77,7 +77,7 @@ footer{max-width:1000px;margin:auto;padding:1.1rem 1.1rem 2.3rem;color:var(--mut
 <main>
 <section id="play">
 <span class="chapter">01 / Play</span>
-<h2>Two pencils, one board</h2>
+<h2>Rules and playable board</h2>
 <p class="lead">Take turns. Tap two original dots to claim the edge between them. A crossing is not a new dot. In the notebook version, the first player to close a triangle in their own color wins. In standard <em>Sim</em>, that player loses.</p>
 <div class="game">
 <div id="board" class="board" role="group" aria-label="Game board: choose two numbered dots"><svg id="lines" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
@@ -101,7 +101,7 @@ footer{max-width:1000px;margin:auto;padding:1.1rem 1.1rem 2.3rem;color:var(--mut
 </section>
 <section>
 <span class="chapter">02 / The argument</span>
-<h2>Pick any dot. Look at its five lines.</h2>
+<h2>Proof for six vertices</h2>
 <p class="lead">Imagine the six-dot board filled in with red and blue. One color must appear on at least three of the five edges from your chosen dot. Call that color red, and call the three neighbors A, B, and C. Now look only at the edges between A, B, and C.</p>
 <div class="proof">
 <figure class="card"><svg id="proof" viewBox="0 0 320 320" role="img" aria-label="Three red spokes from one vertex and the two ways to finish a monochromatic triangle"></svg><figcaption>Only the edges used in the argument are emphasized. Gray edges are irrelevant to the case.</figcaption></figure>
@@ -117,7 +117,7 @@ footer{max-width:1000px;margin:auto;padding:1.1rem 1.1rem 2.3rem;color:var(--mut
 </section>
 <section>
 <span class="chapter">03 / Change one thing</span>
-<h2>Five dots can get away with it</h2>
+<h2>A five-vertex draw</h2>
 <div class="compare">
 <figure class="card"><svg id="five" viewBox="0 0 320 320" role="img" aria-label="Five dots with a solid red pentagon and dashed blue pentagram; all edges are used and neither color has a triangle"></svg><figcaption>All ten edges are claimed: five in the rim and five in the star.</figcaption></figure>
 <div><p>Color the outside pentagon red and its five diagonals blue. Red makes a five-cycle. Blue makes another five-cycle, drawn as a pentagram. Neither has a triangle: the crossings of the star are not vertices.</p>
