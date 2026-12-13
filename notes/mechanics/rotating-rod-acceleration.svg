@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="282" viewBox="0 0 680 282" role="img" aria-labelledby="t desc">
+<title id="t">Acceleration of a bead on a steadily rotating rod</title><desc id="desc">The pivot is at left and the bead is to its right. The inward centripetal arrow points left. The forward Coriolis arrow points up for counterclockwise rotation and outward sliding. The directions are shown, not relative magnitudes.</desc>
+<rect width="680" height="282" rx="20" fill="#faf7ee"/>
+<g fill="#202940" font-family="system-ui,sans-serif">
+<text x="40" y="39" font-size="23" font-weight="750">A bead sliding on a spinning rod</text>
+<text x="40" y="65" font-size="15">Snapshot · steady counterclockwise rotation</text>
+<path d="M104 171H568" stroke="#9ca8ba" stroke-width="8" stroke-linecap="round"/>
+<circle cx="104" cy="171" r="9" fill="#172849"/><circle cx="459" cy="171" r="13" fill="#172849"/>
+<path d="M446 168H293 M459 156V104" stroke="#007f72" stroke-width="4" fill="none"/>
+<path d="M287 168l15-8v16Z M459 98l-8 15h16Z" fill="#007f72"/>
+<path d="M478 186H570" stroke="#9345a3" stroke-width="3" stroke-dasharray="5 4"/><path d="M576 186l-12-7v14Z" fill="#9345a3"/>
+<text x="74" y="205" font-size="15">Pivot</text><text x="418" y="206" font-size="15">Bead</text>
+<text x="290" y="145" font-size="16" font-weight="650" fill="#00695f">Centripetal</text>
+<text x="480" y="111" font-size="16" font-weight="650" fill="#00695f">Coriolis</text>
+<text x="479" y="209" font-size="15" fill="#773388">Sliding outward</text>
+<text x="40" y="249" font-size="14">Arrows show directions, not relative magnitudes.</text>
+</g></svg>
