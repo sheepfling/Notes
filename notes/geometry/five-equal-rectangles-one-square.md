@@ -1,4 +1,4 @@
-# Five equal rectangles, one square
+# Five equal-area rectangles, one square
 
 > Type: reference
 > Status: current
