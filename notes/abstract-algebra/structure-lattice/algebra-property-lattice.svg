@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 425" role="img" aria-labelledby="title desc">
+  <title id="title">The algebraic property lattice</title>
+  <desc id="desc">Properties accumulate upward. The magma branches to semigroup, unital magma, and quasigroup. Their combinations are monoid, loop, and group.</desc>
+  <rect width="740" height="425" rx="20" fill="#f5f7fc"/>
+  <g font-family="system-ui, sans-serif" fill="#18253f">
+    <text x="28" y="38" font-size="24" font-weight="750">What does each structure promise?</text>
+    <text x="28" y="61" font-size="15">Read upward for stronger requirements. Commutativity is a separate switch.</text>
+    <path d="M370 317L125 271 M370 317V271 M370 317L615 271 M125 213L247 190 M370 213L247 190 M370 213L493 190 M615 213L493 190 M247 132L370 123 M493 132L370 123" fill="none" stroke="#7285a5" stroke-width="2.5"/>
+    <g fill="#fff" stroke="#8f9ebb" stroke-width="1.25">
+      <rect x="280" y="317" width="180" height="59" rx="11"/>
+      <rect x="35" y="213" width="180" height="58" rx="11"/>
+      <rect x="280" y="213" width="180" height="58" rx="11"/>
+      <rect x="525" y="213" width="180" height="58" rx="11"/>
+      <rect x="157" y="132" width="180" height="58" rx="11"/>
+      <rect x="403" y="132" width="180" height="58" rx="11"/>
+    </g>
+    <rect x="280" y="76" width="180" height="47" rx="11" fill="#173d78"/>
+    <g font-weight="700" text-anchor="middle" font-size="18">
+      <text x="370" y="98" fill="#fff">Group</text>
+      <text x="247" y="156">Monoid</text><text x="493" y="156">Loop</text>
+      <text x="125" y="237">Semigroup</text><text x="370" y="237">Unital magma</text><text x="615" y="237">Quasigroup</text>
+      <text x="370" y="342">Magma</text>
+    </g>
+    <g text-anchor="middle" font-size="14" fill="#425777">
+      <text x="370" y="115" fill="#dcecff">A + I + D</text>
+      <text x="247" y="178">A + I</text><text x="493" y="178">I + D</text>
+      <text x="125" y="259">A</text><text x="370" y="259">I</text><text x="615" y="259">D</text>
+      <text x="370" y="365">No extra requirement</text>
+    </g>
+    <text x="28" y="405" font-size="15" fill="#425777">A = associativity    ·    I = identity    ·    D = division</text>
+  </g>
+</svg>
