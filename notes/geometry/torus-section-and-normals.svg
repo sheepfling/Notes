@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="280" viewBox="0 0 680 280" role="img" aria-labelledby="title desc">
+<title id="title">Torus cross-section and inner-rim normal</title><desc id="desc">A vertical slice through a ring torus shows two circular sections. On the right-hand tube, the inner normal points left into the hole and the outer normal points right away from the torus.</desc>
+<rect width="680" height="280" rx="20" fill="#fbf8ee"/>
+<g fill="#22273d" font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="340" y="34" font-weight="750" font-size="23">The inside edge still has an outward normal</text>
+<path d="M65 144H615 M340 63V220" fill="none" stroke="#9a9dae" stroke-dasharray="5 5" stroke-width="1.5"/>
+<circle cx="180" cy="144" r="40" fill="#d6e4ff" stroke="#465978" stroke-width="2"/><circle cx="500" cy="144" r="40" fill="#d6e4ff" stroke="#465978" stroke-width="2"/>
+<g fill="#465978"><circle cx="180" cy="144" r="3.5"/><circle cx="500" cy="144" r="3.5"/></g>
+<path d="M458 144H403 M542 144H597" fill="none" stroke="#08796e" stroke-width="3.6"/>
+<path d="M400 144L413 137V151Z M600 144L587 137V151Z" fill="#08796e"/>
+<g font-size="16" font-weight="650"><text x="411" y="124">Inner rim</text><text x="585" y="124">Outer rim</text></g>
+<g font-size="15"><text x="340" y="58">z axis</text><text x="620" y="149">x</text><text x="180" y="207">Tube cross-section</text><text x="500" y="207">Tube cross-section</text><text x="340" y="246">Slice at y = 0 · dots mark the center ring</text></g>
+</g></svg>
