@@ -1,17 +1,13 @@
-# Differentiate the rotation matrix twice
+# Acceleration in a rotating frame
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: mechanics, rotation-matrices, coriolis, reference-frames
 
-A bead slides along a spinning rod. At one instant it's moving outward
-at a constant rate, and the rod is spinning steadily. The bead can
-still be accelerating both inward and sideways. The easiest way I
-found to see why was to write one matrix equation and differentiate
-it twice.
+Differentiate the inertial position $\mathbf x=R(t)\mathbf q(t)$ twice to obtain the relative, Coriolis, angular-acceleration, and centripetal terms. A bead sliding on a rotating rod gives a two-dimensional example.
 
-## Pick a direction for the matrix
+## Rotation convention
 
 Let $R(t)$ map column vectors from the **rotating frame to the inertial
 frame**, with a shared, fixed origin. If $\mathbf q(t)$ is the
@@ -28,7 +24,7 @@ notebook. The order changes because the coordinates of $\boldsymbol\omega$
 change. You can also check that $R^\mathsf{T}\dot R$ is skew-symmetric
 by differentiating $R^\mathsf{T}R=I$.
 
-## Where the two comes from
+## Acceleration derivation
 
 Differentiate $\mathbf x=R\mathbf q$:
 
@@ -58,7 +54,7 @@ in the rotating-frame equation of motion. If the pivot is translating
 as well, add its inertial acceleration to the forward result.
 See also [MIT's rotating-axes treatment](https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/befffaf20475c1a379c3ac52e91a78cb_MIT16_07F09_Lec21.pdf#page=3).
 
-## Put the bead on a rod
+## Example: bead on a rotating rod
 
 For a planar rod, write $\mathbf q=(s,0,0)^\mathsf{T}$, where $s$ is
 the distance along the rod. Let $\omega=\dot\theta$ and
