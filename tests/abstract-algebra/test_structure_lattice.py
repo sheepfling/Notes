@@ -2,6 +2,8 @@
 from itertools import product
 from typing import Sequence
 
+import pytest
+
 TABLES: dict[str, list[list[int]]] = {
     "0000": [[0, 1], [0, 0]],
     "0001": [[1, 0], [0, 0]],
@@ -34,12 +36,14 @@ def flags(t: Sequence[Sequence[int]]) -> str:
     return "".join(str(int(bit)) for bit in (associative, identity, division, commutative))
 
 
-if __name__ == "__main__":
+def test_witnesses_cover_exactly_the_allowed_patterns() -> None:
     expected = {
         "".join(bits) for bits in product("01", repeat=4)
         if bits[:3] != ("1", "0", "1")
     }
     assert len(TABLES) == 14 and set(TABLES) == expected
-    for pattern, table in TABLES.items():
-        assert flags(table) == pattern, pattern
-    print("Verified all 14 realizable A, I, D, C patterns.")
+
+
+@pytest.mark.parametrize("pattern, table", TABLES.items(), ids=list(TABLES))
+def test_witness_has_exact_properties(pattern: str, table: list[list[int]]) -> None:
+    assert flags(table) == pattern
