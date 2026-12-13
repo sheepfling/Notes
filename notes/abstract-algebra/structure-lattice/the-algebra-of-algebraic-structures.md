@@ -1,15 +1,13 @@
-# The Algebra of Algebraic Structures
+# Algebraic structures classified by four laws
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: abstract-algebra, groups, quasigroups, lattices
 
-My notebook had a table of names on the left and properties across the top. What does a monoid have that a semigroup doesn't promise? What makes a loop different from a group? Then the table started to look like an algebra of its own. You could combine two rows and ask what new row you get.
+Classify a binary operation by associativity, identity, unique division, and commutativity. Associativity and unique division imply an identity, so only 14 of the 16 exact property combinations occur.
 
-On the second page I drew an arrow from “associative quasigroup” to “group,” labeling it “identity.” The surprise is that the arrow collapses: **ask for associativity and division, and an identity comes for free.**
-
-## Four questions to ask about one operation
+## Definitions and classification
 
 Start with a nonempty set and a binary operation $*$ that always returns an element of that set. That's a **magma**. Everything else in the table adds a promise:
 
@@ -34,7 +32,7 @@ A property omitted from a row is **not required**, not forbidden. Every group is
 
 ![Seven-node lattice of required properties before adding commutativity. From magma, the three first steps are associativity, identity, and division. Monoid and loop lead to group.](algebra-property-lattice.svg)
 
-## Why associative division forces an identity
+## Associativity and division imply identity
 
 Choose any $a$. Unique solvability of the equation $a*e=a$ gives an $e$. For every $x$,
 
@@ -50,7 +48,7 @@ $$
 
 So $e$ works on both sides. Division now supplies left and right inverses, and associativity makes them equal: if $l*a=e$ and $a*r=e$, then $l=l*(a*r)=(l*a)*r=r$. An associative quasigroup is a group. If it was also commutative, it is an abelian group.
 
-## The algebra hiding in the table
+## The implication lattice
 
 Order the rows by how much they **require**. To combine two sets of requirements, take their union and add anything forced by it. This is the **join**. The **meet** keeps only the requirements common to both. Together they make a **lattice**.
 
@@ -65,4 +63,4 @@ I\wedge(A\vee D)=I,\qquad
 (I\wedge A)\vee(I\wedge D)=\varnothing.
 $$
 
-So it isn't distributive. That's what I like about the original table: after giving names to operations, we'd found a new operation on the names, and it had its own rules.
+The lattice is not distributive.
