@@ -1,17 +1,17 @@
-# Three noises, three kinds of memory
+# Time traces and spectra of three stochastic processes
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: probability, time-series, power-spectra, estimation
 
-White noise jitters, a random walk wanders, and a Gauss–Markov process can do a convincing impression of a random walk until you watch it long enough. My notebook put those three traces next to their spectra. The useful question is what you can see in one view that you might miss in the other.
+Compare discrete white noise, a random walk, and a stationary first-order Gauss–Markov process. The random walk is nonstationary, so its frequency plot uses a finite-record periodogram rather than a stationary power spectrum.
 
 ![Six panels compare a time trace and a frequency plot for each process. White noise has a flat spectrum, the random walk rises toward zero frequency, and Gauss–Markov levels off below its corner.](three-noises.svg)
 
-All three rows use independent Gaussian innovations across time, with mean zero and the same variance $q$. Within each trial, I use the same innovation sequence for all three models where their definitions allow. That makes it easier to see what the update rule does. It does **not** match their output variances.
+All three rows use independent Gaussian innovations across time, with mean zero and the same variance $q$. Within each trial, I use the same innovation sequence for all three models where their definitions allow. The common innovation variance does not match the output variances.
 
-## The time view: what carries over?
+## Time-domain models
 
 **White noise** is a fresh draw each sample: $X_k=\varepsilon_k$. Its variance is $q$, and its covariance is zero at all nonzero lags.
 
@@ -27,7 +27,7 @@ $$
 
 Writing $\phi=e^{-\Delta t/\tau}$ gives a memory time $\tau$: a displacement retains $1/e$ of its value after one $\tau$. This is the sampled stationary Ornstein–Uhlenbeck model when the innovation variance and stationary variance are related as above.
 
-## The frequency view: where does the power go?
+## Power spectra
 
 Use frequency $f$ in cycles per sample and a two-sided power spectral density (PSD) on $[-1/2,1/2]$. The plots show only the positive bins of that convention, without doubling them. For a stationary process the integral over the full interval gives its variance. See [MIT's notes on power spectral density](https://ocw.mit.edu/courses/6-011-introduction-to-communication-control-and-signal-processing-spring-2010/8075041184d566103ce7c3f69afc5e75_MIT6_011S10_chap10.pdf#page=4).
 
@@ -41,7 +41,7 @@ $$
 
 For Gauss–Markov, the first denominator term sets the low-frequency plateau. The second gives an approximate $1/f^2$ rolloff **between** the corner and Nyquist, where it dominates and $\sin(\pi f)\approx\pi f$. The corner is where those two terms are equal, so the spectrum is half its zero-frequency value. In the example, $\phi=e^{-1/12}$ gives a corner at $0.01327$ cycles/sample, or a period of about 75 samples. The *memory time* is 12 samples; the *period at the corner* is about $2\pi$ times longer.
 
-### Why the random-walk curve is labeled differently
+### Expected finite-record random-walk periodogram
 
 Setting $\phi=1$ in the gain describes a formal integrator. It predicts a $1/f^2$ shape near zero, but the integral diverges: it cannot be the stationary PSD of a process whose variance grows with time. You can still take the FFT of a particular record and plot its periodogram.
 
@@ -53,7 +53,7 @@ $$
 
 The factor of two is a boundary effect of this estimator, not a one-sided PSD conversion. For a quick derivation let $z=e^{-2\pi i j/N}$ and index the innovations from $r=0$. The contribution of innovation $r$ to the DFT is $(z^r-1)/(1-z)$. Independence gives a sum of squared coefficients, and at a nonzero Fourier bin $\sum_{r=0}^{N-1}|z^r-1|^2=2N$. Different windowing or detrending changes the expected periodogram. A first difference, by contrast, recovers the white innovations exactly.
 
-## What the plots tell you
+## Effect of record length
 
 A short trace can make the walk and Gauss–Markov look alike. A long enough record can resolve the Gauss–Markov plateau. If the record is too short, the lowest accessible frequency may sit above the corner, so a sloping spectrum alone is weak evidence for a walk. In an estimation model, that's the practical distinction: a walk keeps accumulating uncertainty, while a stationary Gauss–Markov state has a persistence timescale and a finite long-run variance.
 
