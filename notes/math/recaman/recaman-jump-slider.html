@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recamán’s sequence: jump arcs</title>
+<style>
+:root{color-scheme:light;--ink:#17293e;--muted:#44566c;--blue:#244d89;--rust:#9a481e;--line:#ccd7e3;--surface:#f7f9fc;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#edf2f7}
+*{box-sizing:border-box}body{margin:0}main{max-width:55rem;margin:0 auto;padding:clamp(14px,4vw,40px)}h1{font-size:clamp(1.55rem,5vw,2.45rem);line-height:1.14;margin:0 0 .5rem}p{margin:.45rem 0;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,24px);margin-top:1.15rem}.status{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .75rem;min-height:3.3rem}.step{font:700 .85rem system-ui;background:#e9effb;color:var(--blue);padding:.32rem .6rem;border-radius:6px;font-variant-numeric:tabular-nums}.formula{font:700 clamp(1.15rem,4vw,1.55rem) ui-monospace,monospace;color:var(--ink)}svg{display:block;width:100%;height:auto;background:var(--surface);border-radius:10px}.axis{stroke:#71849a;stroke-width:1.5}.tick{stroke:#71849a}.ticktext{fill:var(--muted);font-size:17px}.arc{fill:none;stroke-linecap:round}.target{stroke:white;stroke-width:3}.legend{display:flex;gap:.4rem 1rem;flex-wrap:wrap;margin:.65rem 0;font-size:.85rem}.plus{color:var(--blue)}.minus{color:var(--rust)}.scrub{display:grid;gap:.2rem;margin-top:.6rem}input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--blue)}label,.note{color:var(--muted);font-size:.9rem}.actions{display:flex;flex-wrap:wrap;gap:.45rem}button{font:inherit;font-weight:650;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);min-height:44px;padding:.4rem .65rem;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #086bc5;outline-offset:2px}button:disabled{opacity:.45;cursor:default}#play{background:var(--blue);color:white;border-color:var(--blue);min-width:5rem}#explain{min-height:3em}footer{font-size:.85rem;margin-top:1rem;color:var(--muted)}
+</style></head>
+<body><main><h1>Recamán’s sequence: jump arcs</h1><p>Try subtracting the step number. If the result is negative or already visited, add instead.</p>
+<section class="card" aria-label="Interactive jump diagram">
+<div class="status" id="status" aria-live="off"><span class="step" id="count">Step 0 / 24</span><span class="formula" id="formula">Start at 0</span></div>
+<svg id="plot" viewBox="0 0 664 296" role="img" aria-label="Number line with semicircular jumps above for addition and below for subtraction"><title>Recamán jump arcs</title><g id="ticks"></g><g id="arcs"></g><g id="dots"></g></svg>
+<div class="legend"><span class="plus">↑ Addition</span><span class="minus">↓ Subtraction</span><span>Faded = earlier jump</span></div>
+<div class="scrub"><label for="slider">Scrub through the first 24 jumps</label><input id="slider" type="range" min="0" max="24" value="0" step="1"></div>
+<div class="actions"><button id="play" type="button">Play</button><button id="back" type="button" aria-label="Previous jump">−1</button><button id="next" type="button" aria-label="Next jump">+1</button><button id="first" type="button">First 42</button><button id="again" type="button">42 again</button></div>
+<p id="explain" class="note">Each semicircle’s diameter is the length of the jump.</p>
+<noscript>Turn on JavaScript or open this file in a browser to use the slider.</noscript></section>
+<footer>The slider also works with the arrow keys. Playback stops at step 24.</footer></main>
+<script>
+"use strict";
+const MAX=24, seen=new Set([0]), seq=[0], jumps=[];
+for(let n=1;n<=MAX;n++){
+ const from=seq[n-1], candidate=from-n;
+ const why=candidate<0?"negative":seen.has(candidate)?"visited":"subtract";
+ const to=why==="subtract"?candidate:from+n;
+ jumps.push({from,to,candidate,why,repeat:seen.has(to)});
+ seq.push(to);seen.add(to);
+}
+const el=id=>document.getElementById(id), slider=el("slider"), play=el("play");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const svg="http://www.w3.org/2000/svg", x=n=>27+n*9.75, y=139;
+function shape(tag,attrs,parent){
+ const s=document.createElementNS(svg,tag);
+ for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);
+ parent.appendChild(s);return s;
+}
+shape("line",{x1:x(0),x2:x(63),y1:y,y2:y,class:"axis"},el("ticks"));
+for(let n=0;n<=60;n+=10){
+ shape("line",{x1:x(n),x2:x(n),y1:y-5,y2:y+5,class:"tick"},el("ticks"));
+ shape("text",{x:x(n),y:281,"text-anchor":"middle",class:"ticktext"},el("ticks")).textContent=n;
+}
+let step=0, timer=null;
+function render(n,animate=false){
+ step=n;slider.value=n;slider.setAttribute("aria-valuetext","Step "+n+", position "+seq[n]);
+ el("count").textContent="Step "+n+" / "+MAX;
+ el("arcs").replaceChildren();el("dots").replaceChildren();
+ for(let i=1;i<=n;i++){
+   const {from,to}=jumps[i-1], add=to>from, r=9.75*i/2, active=i===n;
+   const p=shape("path",{d:"M "+x(from)+" "+y+" A "+r+" "+r+" 0 0 1 "+x(to)+" "+y,class:"arc",stroke:active?(add?"#244d89":"#9a481e"):"#91a3ba","stroke-width":active?4.6:1.6,opacity:active?1:0.57,"data-step":i},el("arcs"));
+   if(active&&animate&&!reduced.matches&&typeof p.animate==="function"){
+     const len=p.getTotalLength();
+     p.style.strokeDasharray=String(len);
+     p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:400,easing:"ease-out",fill:"both"});
+   }
+ }
+ for(const value of new Set(seq.slice(0,n+1)))shape("circle",{cx:x(value),cy:y,r:3.2,fill:"#7a8ca3"},el("dots"));
+ shape("circle",{cx:x(seq[n]),cy:y,r:7,fill:"#17293e",class:"target"},el("dots"));
+ if(n===0){
+  el("formula").textContent="Start at 0";el("explain").textContent="Each semicircle’s diameter is the length of the jump.";
+ }else{
+  const {from,to,candidate,why,repeat}=jumps[n-1], add=why!=="subtract";
+  el("formula").textContent=from+(add?" + ":" − ")+n+" = "+to;
+  const reason=why==="subtract"?"The backward candidate "+candidate+" is new.":"The backward candidate "+candidate+(why==="negative"?" is negative.":" was already visited.");
+  el("explain").textContent=reason+(repeat?" This is the first repeat: 42 was also reached at step 20.":n===20?" First arrival at 42.":"");
+ }
+ el("back").disabled=n===0;el("next").disabled=n===MAX;
+}
+function stop(){
+ if(timer!==null){clearTimeout(timer);timer=null;}
+ play.textContent=step===MAX?"Replay":"Play";
+}
+function tick(){
+ render(step+1,true);
+ if(step===MAX){stop();return;}
+ timer=setTimeout(tick,720);
+}
+play.addEventListener("click",()=>{
+ if(timer!==null){stop();return;}
+ if(step===MAX)render(0);
+ play.textContent="Pause";tick();
+});
+function seek(n,animate=false){stop();render(n,animate);stop();}
+slider.addEventListener("input",()=>seek(Number(slider.value)));
+el("back").addEventListener("click",()=>seek(Math.max(0,step-1)));
+el("next").addEventListener("click",()=>seek(Math.min(MAX,step+1),true));
+el("first").addEventListener("click",()=>seek(20,true));
+el("again").addEventListener("click",()=>seek(24,true));
+render(0);
+</script></body></html>
