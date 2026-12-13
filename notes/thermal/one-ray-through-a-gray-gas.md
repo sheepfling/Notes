@@ -1,19 +1,15 @@
-# One ray through a gray gas
+# Single-ray radiative transfer in a gray gas
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: radiative-transfer, gray-gas, numerical-integration
 
-In an old notebook I drew the same slab twice, first with two
-temperature slices and then with three. I wanted the radiance along
-one ray. If I kept subdividing the slab, what should the answer converge
-to? There’s a sharper first test: **splitting a constant-temperature
-slice shouldn't change the answer at all.**
+The layer update is invariant to subdivision when the source radiance is constant. If the source varies, refining the layers approximates the continuous transfer integral.
 
 ![A ray travels from the far boundary through three gas layers toward the observer. Optical depth is measured in the opposite direction, from the observer-facing boundary into the gas.](one-ray-gray-gas.svg)
 
-## A slice transmits and emits
+## Constant-source layer update
 
 Use an idealized gray gas in local thermal equilibrium, with absorption
 and emission but no scattering. Let $I$ be frequency-integrated radiance,
@@ -36,7 +32,7 @@ Every contribution is attenuated by all the gas between its slice and
 the observer. Radiance is already directional; we're not integrating
 it over viewing angles or converting it to watts.
 
-## Two slices? Three? It’s exactly the same, if the temperature is
+## Invariance under subdivision
 
 Split a constant-$B$ layer into two pieces with transmissions $t_1$
 and $t_2$, numbered in the order the ray encounters them. Composing the
@@ -55,7 +51,7 @@ slices it's approximately $\Delta\tau$. A slice that gets thinner must
 emit less. Adding a fixed $B$ for every added slice would be adding
 fictitious emission.
 
-## When source radiance varies, refinement matters
+## Spatially varying source
 
 Measure $\tau$ from the observer-facing boundary into the gas. For
 total ray optical depth $\tau_\ast$ and incident radiance $I_{\rm bg}$
@@ -84,7 +80,4 @@ gives:
 | 16 | 0.89656743 |
 | 32 | 0.89641312 |
 
-The short version: **refine to resolve the gas, not to fix the
-transfer through a uniform layer.** If cutting an isothermal slice in
-half changes your result beyond roundoff, check the layer update before
-adding more slices.
+For a uniform layer, a change under subdivision beyond roundoff indicates an error in the update. For a varying source, compare the refined result with the transfer integral.
