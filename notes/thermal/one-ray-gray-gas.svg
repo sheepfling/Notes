@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="245" viewBox="0 0 690 245" role="img" aria-labelledby="title desc">
+<title id="title">One ray through three gray-gas layers</title><desc id="desc">Radiance travels from the far boundary through layers 3, 2 and 1 toward the observer. The optical-depth coordinate increases the other way, from zero at the observer-facing boundary to total optical depth at the far boundary.</desc>
+<rect width="690" height="245" rx="20" fill="#faf7ef"/>
+<g fill="#152b45" font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="345" y="35" font-size="23" font-weight="750">The ray travels toward the observer</text>
+<rect x="146" y="66" width="126" height="90" fill="#ffd49e"/><rect x="272" y="66" width="126" height="90" fill="#ffdfbd"/><rect x="398" y="66" width="126" height="90" fill="#faead5"/>
+<path d="M146 66H524V156H146Z M272 66V156 M398 66V156" fill="none" stroke="#79654d" stroke-width="1.6"/>
+<g font-size="18" font-weight="700"><text x="209" y="95">Layer 3</text><text x="335" y="95">Layer 2</text><text x="461" y="95">Layer 1</text></g>
+<path d="M59 124H606" stroke="#0c686b" stroke-width="3"/><path d="M610 124L594 116V132Z" fill="#0c686b"/>
+<g font-size="16" font-weight="650"><text x="75" y="108">Far side</text><text x="603" y="108">Observer</text></g>
+<path d="M524 182H149" stroke="#625483" stroke-width="2"/><path d="M146 182L157 176V188Z" fill="#625483"/>
+<g font-size="16"><text x="146" y="208">τ*</text><text x="524" y="208">τ = 0</text><text x="335" y="213" font-weight="700">Optical depth increases into the gas</text></g>
+</g></svg>
