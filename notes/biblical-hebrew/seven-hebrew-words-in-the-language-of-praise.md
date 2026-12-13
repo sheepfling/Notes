@@ -1,17 +1,13 @@
-# Seven Hebrew words in the language of praise
+# Hebrew vocabulary for praise in the Psalms
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: biblical-hebrew, psalms, worship
 
-“Worship is love expressed.” That’s what I wrote at the top of an old
-notebook page. Underneath was a list of seven Hebrew words. I expected to
-have to hunt through seven passages to see them in use. It turns out
-[Psalm 100:4](https://mechon-mamre.org/p/pt/pt26a0.htm) puts four of them
-in a single verse.
+Four of the seven Hebrew terms listed here occur in Psalm 100:4. The others are illustrated with examples from the Psalms.
 
-## Four words at the gate
+## Psalm 100:4
 
 The psalm pictures people entering with **thanksgiving** and **praise**,
 then invites them to **give thanks** and **bless** God’s name. Those
@@ -33,7 +29,7 @@ but it isn't part of what every form of the verb means. Likewise,
 *tehillah* can refer to a song of praise, but it doesn’t by itself tell
 us whether the praise was sung or spoken.
 
-## Two verbs in parallel, and one with a lyre
+## Other Psalm examples
 
 [Psalm 117:1](https://mechon-mamre.org/p/pt/pt26b7.htm) calls on the
 nations to praise God, then makes much the same appeal to the peoples.
@@ -43,12 +39,7 @@ or “commend.” The parallel lines are a good reason not to insist on
 a sharp distinction the verse itself doesn't make.
 
 [Psalm 98:5](https://mechon-mamre.org/p/pt/pt2698.htm) gives us
-**zamar** (זמר), “sing praise” or “make music.” Its invitation to
-make music with the *kinnor*, a lyre, explains why I wrote “strings”
-next to that word. The instrument is named in the verse; it isn't
+**zamar** (זמר), “sing praise” or “make music.” The verse names the *kinnor*, a lyre. The instrument is named in the verse; it isn't
 built into every use of the verb.
 
-That’s the list I had in my notebook. It isn’t an exhaustive vocabulary
-or seven prescribed ways to worship. What makes it worth keeping is
-how quickly the words come alive in context: a crowd at the gate,
-two lines calling out to the nations, and a psalm that picks up a lyre.
+This is a selected vocabulary list, not an exhaustive inventory of Hebrew terms for praise.
