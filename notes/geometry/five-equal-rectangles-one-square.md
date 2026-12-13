@@ -7,6 +7,8 @@
 
 A square is tiled by five rectangles, all with the same area. One blue rectangle runs down the entire right edge. An orange rectangle fills the top of the remaining space and is **2 units tall**. Below it are three rectangles: yellow on the left, and green stacked above red on the right.
 
+![Five equal-area rectangles tile a square. The orange strip at the upper left is 2 units tall.](five-equal-rectangles-one-square.svg)
+
 What’s the area of the square?
 
 ## Compare two blocks
