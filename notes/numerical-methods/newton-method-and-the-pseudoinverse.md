@@ -1,15 +1,13 @@
-# Newton's Method Beyond the Square Jacobian
+# Newton's method and the pseudoinverse
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: numerical-methods, newton-method, pseudoinverse
 
-*From tangent lines and square roots to minimum-norm corrections on implicit curves.*
+For one variable, Newton's method solves the tangent-line equation. For an underdetermined system, the pseudoinverse selects a minimum-norm correction to the linearized equations.
 
-Newton's method is usually introduced as a way to find a root of a scalar function. But what happens when we have one equation and several unknowns? The same geometric idea survives, provided we replace the ordinary inverse of a derivative with an appropriate pseudoinverse of the Jacobian.
-
-## 1. Newton's method as a tangent-line construction
+## Scalar Newton step
 
 Suppose we want to solve $f(x)=0$. At a current estimate $c$, the tangent line is
 
@@ -37,7 +35,7 @@ $$
 
 A more general vector representation uses the normal direction $(-f'(c),1)^T$, which also works when the tangent is horizontal. This normal direction will reappear when we consider an implicitly defined curve.
 
-## 2. A familiar example: square roots
+## Square roots
 
 To compute $\sqrt{a}$ for $a>0$, solve $f(x)=x^2-a=0$. Since $f'(x)=2x$,
 
@@ -52,7 +50,7 @@ $$
 
 Starting with $x_0>0$ selects the positive root. This is the familiar Babylonian square-root iteration. Conversely, solving $\sqrt{x}-a=0$ for $a>0$ finds $x=a^2$; it is not the same square-root computation.
 
-## 3. What if the Jacobian is not square?
+## Nonsquare Jacobians
 
 Consider the implicit equation
 
@@ -147,7 +145,7 @@ $$
 
 The linear part cancels exactly: the remaining error is second order in the previous residual. This explains the local quadratic reduction of the residual without implying a unique solution on the curve.
 
-## 4. Fixing a coordinate changes the problem
+## Fixed-coordinate constraints
 
 Suppose our goal is actually to find $\sqrt{a}$. We must keep $x=a$ fixed; allowing both coordinates to move solves a different problem.
 
@@ -171,7 +169,7 @@ For example, start at $(x,y)=(4,1)$. The unrestricted pseudoinverse step moves t
 
 All three constructions use local derivative information, but they solve different linearized problems. The choice of which variables are free is part of the mathematics, not an implementation detail.
 
-## Conclusion
+## Summary
 
 The scalar Newton step finds the zero of a tangent line. The pseudoinverse Newton step finds the closest zero of a linearized residual in the space of free variables. Both are instances of the same construction:
 
@@ -179,4 +177,4 @@ $$
 F(\mathbf z)+J(\mathbf z)\,\delta\mathbf z\approx 0.
 $$
 
-For underdetermined systems, the pseudoinverse chooses a minimum-norm correction. If a coordinate must remain fixed, that restriction belongs in the linearized problem itself. In other words, the inverse answers how to move; the formulation determines what problem the movement solves.
+For underdetermined systems, the pseudoinverse chooses a minimum-norm correction. If a coordinate must remain fixed, that restriction belongs in the linearized problem itself.
