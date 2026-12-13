@@ -30,3 +30,5 @@ $$
 Each piece must have area $64/5=12.8$. The blue strip is 8 units tall, so it’s $12.8/8=1.6$ units wide. That leaves $8-1.6=6.4$ units for the orange strip, whose area is indeed $6.4\times2=12.8$.
 
 My old notes worked through the individual widths and heights. The shorter route is to compare two blocks with the same width: one rectangle’s worth of area above, three below. In this layout, whatever the orange height $h$ is, the square’s side is $4h$.
+
+A published version of the same puzzle appears in [Five Rectangles in a Square](https://www.puzzleprime.com/lessons/five-rectangles-in-a-square/).
