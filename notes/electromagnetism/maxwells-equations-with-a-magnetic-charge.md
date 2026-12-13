@@ -1,13 +1,13 @@
-# Maxwell’s equations with a magnetic charge
+# Maxwell's equations with electric and magnetic sources
 
 > Type: reference
 > Status: current
-> Updated: 2026-12-12
+> Updated: 2026-12-13
 > Tags: electromagnetism, maxwell-equations, dimensional-analysis, duality
 
-I had written two versions of Maxwell’s equations next to each other. In one, magnetic field lines have no sources. In the other, I gave them a source and immediately had a units question: **if electric charge comes in coulombs, what would magnetic charge come in?** The answer depends on how you define magnetic charge. The units in the margin tell us which convention I was using.
+This note uses SI units to derive the vacuum equations and Lorentz force with hypothetical magnetic sources. The magnetic charge convention is magnetic flux in webers; rescaling the fields and sources makes electric–magnetic duality explicit.
 
-## 1. Start with ordinary vacuum electromagnetism
+## Vacuum equations with electric sources
 
 In SI, with electric charge density $\rho_e$ and current density $\mathbf J_e$,
 
@@ -29,7 +29,7 @@ $$
 
 That’s already a units check. Multiplying $\mathbf B$ by a speed makes $\mathbf v\times\mathbf B$ the same kind of quantity as $\mathbf E$: force per coulomb. In vacuum we can also write $\mathbf D=\epsilon_0\mathbf E$ and $\mathbf H=\mathbf B/\mu_0$, so $\nabla\cdot\mathbf D=\rho_e$.
 
-## 2. Make the units do some work
+## SI units
 
 The short unit chain in the notebook was right: $\mathrm C=\mathrm{A\,s}$, $\mathrm{Wb}=\mathrm{V\,s}$, $\mathrm F=\mathrm{C/V}$, and $\mathrm H=\mathrm{Wb/A}$. The last two are the farad and henry; bold $\mathbf H$ is a field, not the unit symbol. These identities follow the [BIPM SI Brochure](https://www.bipm.org/en/si-brochure-9).
 
@@ -50,7 +50,7 @@ One margin check was Gauss’s law: taking a divergence adds a factor of $1/\mat
 
 The product $\mu_0\epsilon_0$ has units $\mathrm{s^2/m^2}$, as it must: $\mu_0\epsilon_0=c^{-2}$. Their ratio gives a second useful conversion, the [vacuum impedance](https://physics.nist.gov/cuu/pdf/all.pdf) $Z_0=\sqrt{\mu_0/\epsilon_0}=\mu_0c$, about $377\,\Omega$.
 
-## 3. Add the hypothetical source
+## Magnetic charge and current
 
 Keep the exact convention from the notebook: define the magnetic charge $g$ by the total outward $\mathbf B$ flux through a closed surface,
 
@@ -69,7 +69,7 @@ The minus sign ensures $\partial_t\rho_m+\nabla\cdot\mathbf J_m=0$: taking the d
 
 You may see magnetic pole strength measured in **ampere-meters** instead. That convention uses $g/\mu_0$, with $\nabla\cdot\mathbf B=\mu_0$ times the corresponding density. The difference is normalization, not a competing physical prediction.
 
-## 4. Rotate the two columns, not physical space
+## Electric–magnetic duality
 
 You can’t add a volt per meter to a tesla. You *can* mix $\mathbf E$ with $c\mathbf B$, and you can mix $q_e$ with $g/Z_0$ because both are in coulombs. Let $\mathbf G=c\mathbf B$, $\rho_*=\rho_m/Z_0$, and $\mathbf J_*=\mathbf J_m/Z_0$. The equations now pair up:
 
@@ -102,4 +102,4 @@ At $\theta=\pi/2$, a positive pure electric charge maps to a **negative** pure m
 
 This is **electric–magnetic duality**, not the usual electromagnetic gauge freedom. A gauge transformation changes the potentials while leaving $\mathbf E$ and $\mathbf B$ unchanged; duality mixes the fields themselves. It’s a continuous classical symmetry of the source-free vacuum equations, or of the extended equations with both source types transformed together. Holding a nonzero electric-only source fixed breaks that symmetry. See [David Tong’s electromagnetism notes](https://www.damtp.cam.ac.uk/user/tong/justem) for gauge transformations and monopoles, and his [discussion of electromagnetic duality](https://www.damtp.cam.ac.uk/user/tong/susy/susy6.pdf#page=54).
 
-That’s what the unit conversions were buying us: **$c$ puts the two fields on the same scale, and $Z_0$ puts the two charges on the same scale.** Only then does the rotation make sense.
+The factors $c$ and $Z_0$ put the field and charge pairs, respectively, in common units.
