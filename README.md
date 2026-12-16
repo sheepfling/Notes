@@ -68,6 +68,11 @@ of maintaining a single undifferentiated list.
 - [Graphic design terminology](notes/graphic-design/graphic-design-terminology.md)
   — logo, typography, and color guides
 
+### Math and estimation
+
+- [Li and Jilkov on motion models for tracking](notes/math/li-jilkov-motion-model-survey/li-jilkov-motion-model-survey.md)
+  — survey reading notes and a civilian satellite example
+
 ### Quaternions
 
 - [Quaternion performance in Python](notes/quaternions/quaternion-performance.md)
