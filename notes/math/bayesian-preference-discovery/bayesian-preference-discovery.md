@@ -151,6 +151,79 @@ $\Delta z>0$ tests $d/b$ against $\Delta x/\Delta z$. Repeating one
 menu estimates a single tail probability. Varying that ratio across
 menus lets us estimate the population distribution at multiple thresholds.
 
+## Simulation: one menu cannot identify a taste distribution
+
+Let $r=d/b$ for $b>0$. A person chooses to avoid discomfort when
+$r$ exceeds the extra benefit per unit of discomfort. Represent the
+population by three possible ratios, $r\in\{0.5,1,2\}$, with unknown
+masses $p=(p_1,p_2,p_3)$. Our low-threshold menu tests $r>0.75$ and
+our high-threshold menu tests $r>1.5$. Each person answers one menu.
+
+| Threshold | Probability of choosing to avoid discomfort |
+| --- | --- |
+| Low | $p_2+p_3$ |
+| High | $p_3$ |
+
+With just the low threshold, populations $(0.20,0.65,0.15)$ and
+$(0.20,0.15,0.65)$ look **identical**: 80% choose avoidance.
+Even infinitely many independent answers reveal only $p_2+p_3=0.80$.
+Under a symmetric Dirichlet prior, the posterior still splits that mass
+evenly *in expectation*, so the predicted high-threshold choice rate
+converges to 40%, not 15%. That is an identification failure, not sampling
+noise.
+
+### Exact posterior for the comparison
+
+Use $p\sim\operatorname{Dirichlet}(1,1,1)$. With yes/no counts
+$L_y,L_n$ at the low threshold and $H_y,H_n$ at the high threshold,
+the likelihood is proportional to
+
+$$
+(p_2+p_3)^{L_y}p_1^{L_n}p_3^{H_y}(p_1+p_2)^{H_n}.
+$$
+
+Expand the two sums with the binomial theorem. Every term has the
+form $a\prod_j p_j^{n_j}$ and updates the prior to a
+$\operatorname{Dirichlet}(1+n_1,1+n_2,1+n_3)$ component. Its weight
+is proportional to $a\prod_j n_j!$ because the total count is the
+same in every component. The posterior prediction is the weighted
+mean of $p_3$. This sums over possible unobserved tastes rather than
+assigning each chooser to a guessed taste class.
+
+### Results on a simulated population
+
+The true masses were $(0.20,0.65,0.15)$. At each sample size, 240
+replications used the same latent people for both designs: one asked
+only the low-threshold question; the other split people evenly between
+the two menus. The target was the true high-threshold choice probability,
+15%. Error is the root mean squared deviation of the posterior
+prediction from 15%, across replications.
+
+| Training choices | One menu (pp RMSE) | Varied menus (pp RMSE) |
+| ---: | ---: | ---: |
+| 12 | 24.36 | 12.10 |
+| 36 | 25.01 | 8.91 |
+| 100 | 24.74 | 5.26 |
+| 200 | 24.97 | 3.62 |
+
+![The repeated-menu error stays near 25 percentage points. The varied-menu error falls from 12.10 to 3.62 points as sample size grows from 12 to 200.](menu-design-rmse.svg)
+
+This is a controlled three-type experiment, not a claim about how real
+people answer or how wide any real taste distribution is. In the varied
+design, the high-threshold menu is present in training; prediction is
+for a **new person**, not an unseen menu. With continuous tastes, two
+thresholds identify at most two tail probabilities. To learn more of
+the distribution, vary the threshold more widely; to learn several taste
+dimensions, vary the direction of the feature tradeoff as well.
+
+Reproduce the simulation from the repository root with Python 3:
+
+~~~sh
+python notes/math/bayesian-preference-discovery/simulate_menu_design.py \
+    --seed 701 --replicates 240 \
+    --svg notes/math/bayesian-preference-discovery/menu-design-rmse.svg
+~~~
+
 ## Dirty Santa: taking something versus opening something
 
 The open gifts are visible, but only legal steals belong in the menu. Opening

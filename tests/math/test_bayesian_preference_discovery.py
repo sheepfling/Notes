@@ -81,3 +81,22 @@ def test_same_conditional_arc_different_choice_evidence() -> None:
     assert quadrant == pytest.approx(0.44675, abs=0.00001)
     assert circle == pytest.approx(0.11169, abs=0.00001)
     assert quadrant / circle == 4
+
+
+def test_exact_menu_design_posterior() -> None:
+    from runpy import run_path
+
+    root = Path(__file__).resolve().parents[2]
+    path = root / "notes/math/bayesian-preference-discovery/simulate_menu_design.py"
+    posterior_mean = run_path(str(path))["posterior_mean"]
+
+    assert posterior_mean(0, 0, 0, 0) == pytest.approx((1 / 3,) * 3)
+    assert posterior_mean(1, 0, 0, 0) == pytest.approx((1 / 4, 3 / 8, 3 / 8))
+    assert posterior_mean(0, 0, 1, 0) == pytest.approx((1 / 4, 1 / 4, 1 / 2))
+    # Four likelihood terms have weights 1:2:1:1 after integration.
+    assert posterior_mean(1, 0, 0, 1) == pytest.approx((7 / 25, 11 / 25, 7 / 25))
+
+    p1, p2, p3 = posterior_mean(80, 20, 0, 0)
+    assert p1 == pytest.approx(21 / 103)
+    assert p2 == pytest.approx(p3)
+    assert p1 + p2 + p3 == pytest.approx(1)

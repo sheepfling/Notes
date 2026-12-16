@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 385" role="img" aria-labelledby="title desc">
+<title id="title">Learning a taste distribution by varying the menu</title>
+<desc id="desc">RMSE of high-threshold choice predictions. The single-menu line levels off near 25 percentage points as the varied-menu line approaches zero.</desc>
+<rect width="680" height="385" rx="12" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" fill="#172033">
+<text x="30" y="32" font-size="22" font-weight="700">A hundred answers to the same question</text>
+<text x="30" y="53" font-size="14">High-threshold prediction error (RMSE, percentage points)</text>
+<path d="M85 310.0 H565" stroke="#d6dee8"/>
+<text x="72" y="314.0" text-anchor="end" font-size="12">0</text>
+<path d="M85 270.3 H565" stroke="#d6dee8"/>
+<text x="72" y="274.3" text-anchor="end" font-size="12">5</text>
+<path d="M85 230.7 H565" stroke="#d6dee8"/>
+<text x="72" y="234.7" text-anchor="end" font-size="12">10</text>
+<path d="M85 191.0 H565" stroke="#d6dee8"/>
+<text x="72" y="195.0" text-anchor="end" font-size="12">15</text>
+<path d="M85 151.3 H565" stroke="#d6dee8"/>
+<text x="72" y="155.3" text-anchor="end" font-size="12">20</text>
+<path d="M85 111.7 H565" stroke="#d6dee8"/>
+<text x="72" y="115.7" text-anchor="end" font-size="12">25</text>
+<path d="M85 72.0 H565" stroke="#d6dee8"/>
+<text x="72" y="76.0" text-anchor="end" font-size="12">30</text>
+<text x="85" y="332" text-anchor="middle" font-size="13">12</text>
+<text x="245" y="332" text-anchor="middle" font-size="13">36</text>
+<text x="405" y="332" text-anchor="middle" font-size="13">100</text>
+<text x="565" y="332" text-anchor="middle" font-size="13">200</text>
+<text x="325" y="358" text-anchor="middle" font-size="14">Training choices per design</text>
+<polyline points="85,116.7 245,111.6 405,113.7 565,111.9" fill="none" stroke="#9a3412" stroke-width="3"/>
+<circle cx="85" cy="116.7" r="4.5" fill="#9a3412"/>
+<circle cx="245" cy="111.6" r="4.5" fill="#9a3412"/>
+<circle cx="405" cy="113.7" r="4.5" fill="#9a3412"/>
+<circle cx="565" cy="111.9" r="4.5" fill="#9a3412"/>
+<text x="575" y="115.9" fill="#9a3412" font-size="14">One menu</text>
+<polyline points="85,214.0 245,239.3 405,268.3 565,281.3" fill="none" stroke="#075985" stroke-width="3"/>
+<circle cx="85" cy="214.0" r="4.5" fill="#075985"/>
+<circle cx="245" cy="239.3" r="4.5" fill="#075985"/>
+<circle cx="405" cy="268.3" r="4.5" fill="#075985"/>
+<circle cx="565" cy="281.3" r="4.5" fill="#075985"/>
+<text x="575" y="285.3" fill="#075985" font-size="14">Varied menus</text>
+</g></svg>
