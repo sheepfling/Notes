@@ -60,6 +60,43 @@ or **33.3%**, to about **12.7%**. No exact taste vector was recovered.
 
 ![The prior spans zero to ninety degrees. The lottery choice narrows it to about twenty-five to sixty-five degrees, reducing the probability of a taste below thirty degrees.](preference-posterior.svg)
 
+## Learning a preference prior from one choice
+
+Suppose we know the menu and the chosen option, but not the chooser's
+unit taste vector $w$. Start with deterministic linear utility and assume
+the menu itself tells us nothing about taste, as with an assigned menu.
+The chosen option $a$ then identifies the region $C_a$ of vectors that
+prefer it to **every** available alternative. It does not tell us how
+the rejected options rank against one another. With a fixed prior, we
+just restrict it to $C_a$ and renormalize.
+
+To learn about the **prior itself**, give the group's taste distribution
+a parameter $\theta$: draw $\theta$ once, then draw each person's taste
+independently from $p(w\mid\theta)$ conditional on $\theta$. For a single
+observed choice, the likelihood of $\theta$ is the mass its taste
+distribution puts in the winning region:
+
+$$
+P(a\mid M,\theta)=\int_{C_a}p(w\mid\theta)\,dw,\qquad
+p(\theta\mid M,a)\propto P(a\mid M,\theta)\,p(\theta).
+$$
+
+Here $M$ is the observed menu, and the integral is over taste directions.
+For a first approximation, put weights on a small grid of unit vectors
+and sum the weights of the vectors for which $a$ wins. Assign ties
+consistently before doing the sum.
+
+For the menu above, suppose two candidate group priors give the lottery's
+winning region masses of $0.60$ and $0.20$. Under equal prior odds, observing
+one person choose the lottery shifts the odds to $3:1$. For a **different**
+person drawn from the same group and offered the same menu, the predicted
+chance of choosing the lottery moves from $0.40$ to
+$0.75(0.60)+0.25(0.20)=0.50$.
+
+A single choice distinguishes priors only through the mass they assign
+to its winning region. Priors with equal mass there keep their previous
+odds, even if they put that mass on very different taste vectors.
+
 ## Dirty Santa: taking something versus opening something
 
 The open gifts are visible, but only legal steals belong in the menu. Opening
