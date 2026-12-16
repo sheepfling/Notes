@@ -97,6 +97,60 @@ A single choice distinguishes priors only through the mass they assign
 to its winning region. Priors with equal mass there keep their previous
 odds, even if they put that mass on very different taste vectors.
 
+## One choice updates an unknown taste distribution
+
+Let the unit taste vector be $(b,d)$, with $b,d\ge0$, and give an
+option with benefit $x$ and an unpleasant feature $z$ utility $bx-dz$.
+Between $A=(2,1)$ and $B=(1,0)$, choosing $B$ reveals that $d\ge b$
+(if ties go to $B$). Call this region $C$. The choice reveals a
+tradeoff, not the exact strength of the aversion.
+
+Let $H$ be a base distribution over taste directions, and let $q$ be
+the unknown fraction of the population in $C$. Use the prior
+
+$$
+q\sim\operatorname{Beta}(cH(C),c[1-H(C)]),\qquad c>0,
+$$
+
+assuming $0<H(C)<1$. The concentration $c$ controls how strongly the
+prior is centered on $H(C)$. An independently sampled person's choice
+of $B$ has likelihood $q$, so the posterior adds one to the first Beta
+parameter. For $H(C)=1/4$ and $c=4$, this is
+$\operatorname{Beta}(1,3)\to\operatorname{Beta}(2,3)$.
+The prediction for a new person on this menu goes from **25% to 40%**.
+No individual taste weight was observed.
+
+The same result extends across menus. Put a
+[Dirichlet-process prior](https://doi.org/10.1214/aos/1176342360) with
+base $H$ and concentration $c$ on the population distribution. On a grid
+of unit directions this is just a Dirichlet prior on their unknown
+frequencies, with parameters $c$ times the base probabilities. Given the
+first person's exact direction $w_1$, the next-person predictive
+distribution is $(cH+\delta_{w_1})/(c+1)$. But the observed choice
+only puts $w_1$ in $C$, so average over $w_1\sim H(\cdot\mid C)$:
+
+$$
+P(w_2\in D\mid w_1\in C)=
+\frac{cH(D)+H(D\mid C)}{c+1}.
+$$
+
+Here $D$ can be the winning region of an option in a **different** menu.
+If choices are noisy, replace $H(\cdot\mid C)$ with $H$ reweighted by the
+observed choice's likelihood. This is a one-observation result, not a
+rule for adding fractional counts as if all subsequent tastes were known.
+
+Notice that two base priors can agree on the chooser's posterior and
+disagree on how surprising the choice was. In the lottery example,
+uniform directions on the first quadrant or on the whole circle give
+the same conditional arc. But they assign the choice about **44.7%**
+and **11.2%** probability, respectively, a Bayes factor of **4** in favor
+of the quadrant prior.
+
+With $b>0$, offering extra benefit $\Delta x$ at extra discomfort
+$\Delta z>0$ tests $d/b$ against $\Delta x/\Delta z$. Repeating one
+menu estimates a single tail probability. Varying that ratio across
+menus lets us estimate the population distribution at multiple thresholds.
+
 ## Dirty Santa: taking something versus opening something
 
 The open gifts are visible, but only legal steals belong in the menu. Opening

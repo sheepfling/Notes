@@ -55,3 +55,29 @@ def test_single_choice_updates_group_prior() -> None:
     posterior = tuple(val / sum(likelihoods) for val in likelihoods)
     assert posterior == (Fraction(3, 4), Fraction(1, 4))
     assert sum(p * val for p, val in zip(posterior, likelihoods)) == Fraction(1, 2)
+
+
+def test_unknown_population_prior_predicts_a_different_menu() -> None:
+    # Three taste directions: only the first wins the original menu;
+    # the first two win the next menu. Unit Dirichlet parameters sum to 4.
+    alpha = (1, 1, 2)
+    total = sum(alpha)
+
+    # Compute the prior joint likelihood of the two choices via Dirichlet
+    # second moments, then divide by the first choice's prior probability.
+    joint = sum(
+        Fraction(alpha[0] * (alpha[j] + (j == 0)), total * (total + 1))
+        for j in (0, 1)
+    )
+    evidence = Fraction(alpha[0], total)
+    assert joint / evidence == Fraction(3, 5)
+    assert Fraction(alpha[0] + 1, total + 1) == Fraction(2, 5)
+
+
+def test_same_conditional_arc_different_choice_evidence() -> None:
+    width = pi / 2 - 2 * atan(2 * sqrt(3) - 3)
+    quadrant = width / (pi / 2)
+    circle = width / (2 * pi)
+    assert quadrant == pytest.approx(0.44675, abs=0.00001)
+    assert circle == pytest.approx(0.11169, abs=0.00001)
+    assert quadrant / circle == 4
