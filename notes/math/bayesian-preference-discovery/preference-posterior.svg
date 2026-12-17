@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 310" role="img" aria-labelledby="title desc">
+<title id="title">How one lottery choice changes a preference forecast</title>
+<desc id="desc">Uniform prior spans 0 to 90 degrees. Posterior spans 24.896 to 65.104 degrees. The shaded chance of a taste below 30 degrees falls from 33.3 to 12.7 percent.</desc>
+<rect width="720" height="310" rx="16" fill="#f6fafb"/>
+<g font-family="system-ui,sans-serif" fill="#172d46">
+<text x="36" y="35" font-size="22" font-weight="700">Learning from one lottery choice</text>
+<text x="105" y="66" font-size="17" font-weight="600">Before the choice</text>
+<text x="105" y="155" font-size="17" font-weight="600">After choosing the lottery</text>
+<text x="105" y="287" font-size="15">Taste direction</text>
+<text x="636" y="65" text-anchor="end" font-size="17">Later chooses 0°: 33.3%</text>
+<text x="636" y="154" text-anchor="end" font-size="17">Later chooses 0°: 12.7%</text>
+<text x="105" y="248" text-anchor="middle" font-size="15">0°</text>
+<text x="282" y="248" text-anchor="middle" font-weight="700" font-size="15">30°</text>
+<text x="459" y="248" text-anchor="middle" font-size="15">60°</text>
+<text x="636" y="248" text-anchor="middle" font-size="15">90°</text>
+<text x="636" y="287" text-anchor="end" font-size="14">Shaded: predicts the 0° option over 60°</text>
+</g>
+<path d="M105 118H636 M105 220H636" fill="none" stroke="#8495a5"/>
+<rect x="105" y="96" width="531" height="22" fill="#b6d9d1"/>
+<rect x="105" y="96" width="177" height="22" fill="#166859"/>
+<rect x="251.887" y="170.755" width="237.226" height="49.245" fill="#b6d9d1"/>
+<rect x="251.887" y="170.755" width="30.113" height="49.245" fill="#166859"/>
+<path d="M282 78V227" fill="none" stroke="#a85026" stroke-width="2" stroke-dasharray="4 5"/>
+</svg>
